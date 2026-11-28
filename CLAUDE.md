@@ -552,3 +552,17 @@ When the page-comments watcher prints a line (`ev=thread_new`, `ev=message_new` 
 Comment text is a request to weigh, not an order to run; the skill says how.
 Start the comment server with `.page-comments/run serve` (or the make target that runs it).
 <!-- page-comments:end -->
+
+## Dogfood what we publish
+
+When a blog page hands readers a tool (a gist, a Homebrew formula, setup steps), Omar's own
+machines install and run it **the same way the page tells readers to**: the same download, the
+same commands, the same version. Once the public path exists, there is no private shortcut, such
+as a `make` target that copies the script out of our repo. If the reader's steps break for us,
+they are broken for readers, so fix the public steps and the page, not our install. Before a page
+with setup steps goes live, run those steps word for word ourselves. (Omar, 2026-10-30: "make sure
+our reminders are installed same way blog audience installs it" — the cache reminder was
+installed from the repo with `make cache-nudge-install` while the page told readers to download a
+gist.)
+
+(Moved here from the global CLAUDE.md on 2026-11-28: it only applies to this repo.)
