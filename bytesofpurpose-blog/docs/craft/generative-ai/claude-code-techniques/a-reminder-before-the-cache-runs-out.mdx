@@ -161,6 +161,9 @@ gets you updates with `brew upgrade`.
    ```
 
    Sessions that are already open pick up the hook only after you restart them.
+
+   If `brew services start` says `Bootstrap failed: 5`, run `brew services restart claude-cache-nudge`
+   instead. It happens when the tap was removed and the formula installed again.
 3. **Try it once from an iTerm tab.** This lines up a reminder for the tab you're in, so you can see
    the box and press **Go there**:
 
