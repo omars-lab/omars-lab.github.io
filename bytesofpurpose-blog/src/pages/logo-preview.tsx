@@ -12,7 +12,7 @@ const box: React.CSSProperties = {
 };
 const label: React.CSSProperties = {fontSize: '0.85rem', opacity: 0.7, marginBottom: '0.75rem'};
 
-export default function LogoPreview(): JSX.Element {
+export default function LogoPreview(): React.JSX.Element {
   return (
     <Layout title="Logo preview" description="Inscribed PURPOSE logo preview">
       <main className="container margin-vert--lg">

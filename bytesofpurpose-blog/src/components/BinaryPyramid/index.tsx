@@ -32,7 +32,7 @@ export default function BinaryPyramid({
   height,
   className,
   title,
-}: BinaryPyramidProps): JSX.Element {
+}: BinaryPyramidProps): React.JSX.Element {
   // Memoize so we only re-run the generator when inputs change.
   const svg = useMemo(
     () => generateLogoSvg(config, fill),
