@@ -81,7 +81,10 @@ build-blog-ui: ## Rebuild the @omars-lab/blog-ui package so its dist/ is current
 	@# the file: dep so the blog's node_modules copy is fresh. This is a prerequisite of `build`
 	@# and `deploy` so the published site always has the current components (fail-closed: you can
 	@# never deploy stale blog-ui by forgetting to rebuild it).
-	( cd packages/blog-ui && yarn build )
+	@# A fresh clone or a new worktree has no node_modules here, so tsup is missing and the build
+	@# fails (#296 in the social hub's backlog). Install from the lockfile as it stands when they're
+	@# missing; --frozen-lockfile stops if the lockfile and package.json disagree.
+	( cd packages/blog-ui && { [ -d node_modules ] || yarn install --frozen-lockfile; } && yarn build )
 	( cd ${SITEROOT} && yarn add @omars-lab/blog-ui@file:../packages/blog-ui )
 
 init-site: ## Initialize a new Docusaurus site
