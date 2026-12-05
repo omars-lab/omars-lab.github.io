@@ -63,7 +63,7 @@ export default function DocItemContent({
           <ShareButton surface="doc-title" title={shareTitle} description={shareDescription} />
         </div>
       )}
-      <PostQuestions questions={frontMatter.questions} />
+      <PostQuestions questions={(frontMatter as {questions?: unknown}).questions} />
       <MDXContent>{children}</MDXContent>
     </div>
   );

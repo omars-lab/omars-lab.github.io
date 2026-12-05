@@ -57,7 +57,7 @@ export function Slide({
   notes,
   className,
   align = 'center',
-}: SlideProps): JSX.Element {
+}: SlideProps): React.JSX.Element {
   return (
     <section
       className={clsx(styles.slide, styles[`bg_${bg}`], styles[`align_${align}`], className)}
@@ -70,7 +70,7 @@ export function Slide({
 }
 
 /** Uppercase tracked eyebrow — the editorial kicker above a slide title. */
-export function SlideEyebrow({children}: {children: React.ReactNode}): JSX.Element {
+export function SlideEyebrow({children}: {children: React.ReactNode}): React.JSX.Element {
   return <div className={styles.eyebrow}>{children}</div>;
 }
 
@@ -82,7 +82,7 @@ export function SlideTitle({
   children: React.ReactNode;
   /** `xl` for cover/CTA, `md` for content slides. */
   size?: 'xl' | 'md';
-}): JSX.Element {
+}): React.JSX.Element {
   return <h2 className={clsx(styles.title, styles[`title_${size}`])}>{children}</h2>;
 }
 
@@ -92,7 +92,7 @@ export function SlideTitle({
  * inside a <p> is invalid HTML (a hydration error). A block <div> styled as a
  * paragraph nests cleanly.
  */
-export function SlideLede({children}: {children: React.ReactNode}): JSX.Element {
+export function SlideLede({children}: {children: React.ReactNode}): React.JSX.Element {
   return <div className={styles.lede}>{children}</div>;
 }
 
@@ -103,7 +103,7 @@ export interface Pillar {
 }
 
 /** Three-up card grid of illustrated pillars (slide 3 layout). */
-export function PillarGrid({items}: {items: Pillar[]}): JSX.Element {
+export function PillarGrid({items}: {items: Pillar[]}): React.JSX.Element {
   return (
     <div className={styles.pillarGrid}>
       {items.map((p) => (
@@ -129,7 +129,7 @@ export interface FormatRow {
 }
 
 /** Stacked icon + label + body rows (slide 4 layout). */
-export function FormatList({items}: {items: FormatRow[]}): JSX.Element {
+export function FormatList({items}: {items: FormatRow[]}): React.JSX.Element {
   return (
     <div className={styles.formatList}>
       {items.map((r) => (
@@ -149,7 +149,7 @@ export function FormatList({items}: {items: FormatRow[]}): JSX.Element {
 }
 
 /** A row of pastel accent pills (accent fills only; --tea-ink is the only ink on them). */
-export function Pastels({items}: {items: string[]}): JSX.Element {
+export function Pastels({items}: {items: string[]}): React.JSX.Element {
   // Cycle the three brand pastels; discipline: pastels are fills, never text color.
   const tones = ['pink', 'mint', 'green'] as const;
   return (
@@ -170,7 +170,7 @@ export interface SlideDeckProps {
   height?: number;
 }
 
-function SlideDeckImpl({children, width = 1280, height = 720}: SlideDeckProps): JSX.Element {
+function SlideDeckImpl({children, width = 1280, height = 720}: SlideDeckProps): React.JSX.Element {
   const deckRef = useRef<HTMLDivElement>(null);
   const revealRef = useRef<any>(null);
 
@@ -257,7 +257,7 @@ function SlideDeckImpl({children, width = 1280, height = 720}: SlideDeckProps): 
  * fallback is a lightweight placeholder so the post still has layout height
  * before hydration.
  */
-export default function SlideDeck(props: SlideDeckProps): JSX.Element {
+export default function SlideDeck(props: SlideDeckProps): React.JSX.Element {
   return (
     <BrowserOnly fallback={<div className={styles.deckFallback} aria-hidden />}>
       {() => <SlideDeckImpl {...props} />}

@@ -78,10 +78,10 @@ export function currentTagSlug(pathname: string): string | null {
  * Scope sidebar items to the active tag when on a tag page; otherwise return them unchanged.
  * So the left "Posts" list matches the tag-filtered main area instead of showing everything.
  */
-export function useTagScopedItems(
-  items: BlogSidebarItem[],
+export function useTagScopedItems<T extends BlogSidebarItem>(
+  items: T[],
   pathname: string,
-): {items: BlogSidebarItem[]; tag: string | null} {
+): {items: T[]; tag: string | null} {
   const tagMap = useBlogPostTags();
   const tag = currentTagSlug(pathname);
   const scoped = React.useMemo(() => {
@@ -97,11 +97,13 @@ export function useTagScopedItems(
  * Split sidebar items into [pinned, rest]. Pinned items keep their source order; rest is
  * left untouched for the normal year grouping. Use in the BlogSidebar swizzle.
  */
-export function usePartitionedBlogItems(items: BlogSidebarItem[]): [BlogSidebarItem[], BlogSidebarItem[]] {
+// Generic, so the Docusaurus item type a caller passes in (with its `date` and `unlisted`)
+// comes back out and can go on to BlogSidebarContent.
+export function usePartitionedBlogItems<T extends BlogSidebarItem>(items: T[]): [T[], T[]] {
   const pinned = useBlogPinnedPermalinks();
   return React.useMemo(() => {
-    const top: BlogSidebarItem[] = [];
-    const rest: BlogSidebarItem[] = [];
+    const top: T[] = [];
+    const rest: T[] = [];
     for (const item of items) {
       (pinned.has(normalize(item.permalink)) ? top : rest).push(item);
     }

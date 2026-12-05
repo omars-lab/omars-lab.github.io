@@ -102,11 +102,13 @@ if (ExecutionEnvironment.canUseDOM) {
         // person) and, when the Worker flags the email internal, register
         // is_internal so PostHog's internal-user filter hides our own traffic. The
         // roster lives in the Worker (workers/access-gate), NOT the public bundle.
-        // Anonymous visitors get a 401 (Access redirects before the Worker runs)
-        // and no-op here. In dev the /api/* proxy forwards to the real Worker via a
-        // service token, so this works on localhost too. See the
-        // premium-content-gating design + manage-infrastructure.
-        fetch('/api/me', {credentials: 'include'})
+        // Anonymous visitors get a 302 to the Access login (Access answers before
+        // the Worker runs) and no-op here. redirect: 'manual' keeps the browser from
+        // following it to the login's origin, which it would block and log as a
+        // CORS error on every page (see src/lib/auth.tsx). In dev the /api/* proxy
+        // forwards to the real Worker via a service token, so this works on
+        // localhost too. See the premium-content-gating design + manage-infrastructure.
+        fetch('/api/me', {credentials: 'include', redirect: 'manual'})
           .then((r) => (r.ok ? r.json() : null))
           .then((d) => {
             if (!d?.email) return;

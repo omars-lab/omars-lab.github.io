@@ -1,6 +1,6 @@
 ---
 title: 'Skills, or a Team of Agents?'
-description: 'The same work done by one agent loading skills and by a lead handing it to specialist subagents. The team cost 3.2 times as much, took 2.6 times as long, and the work came out about even.'
+description: 'One agent with skills against a lead with specialist subagents: the team cost 3.2 times as much, took 2.6 times as long, and the work came out about even.'
 slug: /generative-ai/claude-code-techniques/skills-or-a-team-of-agents
 kind: technique
 usefulness: 4 # 1 to 5: how much a typical Claude Code user gets from it; the sidebar follows it

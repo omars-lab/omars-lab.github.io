@@ -7,10 +7,15 @@ import React from 'react';
 // premium page gate, the <Premium> block, and the sign-in modal all read the
 // result through useAuth() instead of each firing their own request.
 //
-// Graceful degradation is the contract: anonymous visitors get a 401 (Access
-// redirects before the Worker runs), so we resolve to {status:'anonymous'} and
-// the UI shows the signed-out affordances. Nothing here ever throws into the
-// React tree.
+// Graceful degradation is the contract: Access answers an anonymous visitor with a
+// 302 to its login page before the Worker runs, so we resolve to
+// {status:'anonymous'} and the UI shows the signed-out affordances. Nothing here
+// ever throws into the React tree.
+//
+// Every /api/* probe uses API_FETCH (redirect: 'manual'). Followed, that 302 goes to
+// the Access login on another origin, which the browser blocks as a CORS error and
+// logs twice in the console on every page, for every signed-out reader. Not
+// followed, it comes back as an opaque redirect (ok false), which reads as anonymous.
 //
 // Dev/prod parity: `make start` proxies localhost/api/* → the real prod Worker
 // (plugins/dev-api-proxy), so /api/* is reachable in dev too, with no localhost
@@ -29,6 +34,9 @@ import React from 'react';
 // design ("Workers & API endpoints").
 export const ACCESS_LOGIN_PATH = '/api/redirect';
 export const ACCESS_LOGOUT_PATH = '/cdn-cgi/access/logout';
+
+/** Options for every /api/* data probe; see "Graceful degradation" above. */
+export const API_FETCH: RequestInit = {credentials: 'include', redirect: 'manual'};
 
 // Client-side mirror of the Worker's safeRedirectPath(): coerce `next` to a
 // same-origin path before putting it in the sign-in URL. Defense in depth: the
@@ -96,7 +104,7 @@ export function signOut(): void {
  */
 async function fetchMe(): Promise<AuthUser | null> {
   try {
-    const r = await fetch('/api/me', {credentials: 'include'});
+    const r = await fetch('/api/me', API_FETCH);
     if (!r.ok) return null;
     const ct = r.headers.get('content-type') || '';
     // Only trust a JSON response from the real Worker (a non-JSON body would be
@@ -153,7 +161,7 @@ export function useAuth(): AuthState {
  */
 export async function fetchUnlockKey(): Promise<string | null> {
   try {
-    const r = await fetch('/api/unlock-key', {credentials: 'include'});
+    const r = await fetch('/api/unlock-key', API_FETCH);
     if (!r.ok) return null;
     const ct = r.headers.get('content-type') || '';
     // The Worker returns the passphrase as JSON {passphrase} (see
