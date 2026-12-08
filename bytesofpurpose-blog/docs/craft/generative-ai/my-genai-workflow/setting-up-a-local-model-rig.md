@@ -5,7 +5,7 @@ description: 'Eight ways to run Qwen models for Claude Code on a Mac Studio, mea
 authors: [oeid]
 tags: [llm, local, claude-code, lmstudio, mlx]
 date: 2026-12-08T10:00
-draft: true
+draft: false
 questions:
   - Is Qwen4 better than Qwen 3.6 at the work I give it?
   - Which server runs a local model fastest for Claude Code on a Mac?
