@@ -21,6 +21,9 @@ at home. When Qwen4 came out, I wanted to know two things: should I switch to it
 still the best way to run it? Over two days I ran eight setups through the same tests. This page
 has what I ran, the numbers, and the configuration I ended up with.
 
+Setting up your own rig? Start with [the key takeaways](#key-takeaways-for-your-own-rig): what to
+test and what to consider before you buy.
+
 ## The rig
 
 - **Machine:** Mac Studio, M3 Ultra (28-core CPU, 60-core GPU), 96 GB of shared memory.
