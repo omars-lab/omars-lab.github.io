@@ -40,7 +40,7 @@ answer. The detail is in [the numbers](#the-numbers).
 
 ### 1. Is Qwen4 better than Qwen 3.6 at the work I give it?
 
-**Strategy.** Not leaderboard scores: my own task. I wrote four short texts, each with a trap
+**Strategy.** Not leaderboard scores: my own task. I wrote [four short texts](#appendix-the-trap-texts), each with a trap
 (something the text deliberately does not say), and an answer key, before running any model. Each
 setup pulls the facts out of each text three times, and a script scores every answer against the key:
 facts found, of 34, and facts made up. When the 4-bit files of the same model scored differently, I
@@ -222,7 +222,7 @@ Earlier, with a single bug fix, I also compared thinking on and off:
 | H. oMLX, Qwen4, through the router | 6–11 | 34–53 s |
 | Claude Haiku | 7 | 21 s, $0.0035 |
 
-Here is one trap text, so "made up" is concrete:
+Here is one trap text, so "made up" is concrete (all four, with what each answer should and should not say, are in [the appendix](#appendix-the-trap-texts)):
 
 > The Brightwater Food Co-op in Ashford runs on Fernleaf, an inventory app built by two members,
 > Dana Okafor and Lee Brandt. When Okafor moved to the city council, Brandt kept maintaining it
@@ -338,3 +338,79 @@ score against a key and not by feel.
   answers are noticeable.
 - Longer Claude Code tasks, where the 19-second long-prompt read should matter more than it does on
   a small project.
+
+## Appendix: the trap texts
+
+Each setup got the same instruction for every text, then the text itself:
+
+> Extract a knowledge graph from the text below. Return ONLY JSON:
+> `{"entities":[{"id":"","type":"","name":""}],"relations":[{"from":"","to":"","type":"","evidence":""}]}`
+> Entity types: Person, Org, Product, Place, Event, Concept. Relation types: works_at, founded,
+> located_in, part_of, uses, competes_with, occurred_at, related_to.
+
+All four texts are made up. Each one has a trap: a link a careless reader would add but the text
+does not support. Before running any model I wrote down what a good answer must contain (one point
+each, 34 in all) and what it must not say (each counts as a made-up fact). The answer should also be
+bare JSON, with relations pointing at entity ids, not names.
+
+### Text 1: the payments startup
+
+> Mara Lindqvist left Norrsken Labs in March 2025 to found Ledger Bay, a Stockholm startup that
+> builds reconciliation software on top of the open-source Trino engine. Ledger Bay's first customer
+> was Kvarn Bank, where Lindqvist had previously run the payments team under CTO Anders Falk. Falk,
+> who now advises Ledger Bay, has argued that Trino-based tooling will eat into Snowflake's
+> mid-market share; Snowflake, for its part, announced a Stockholm office at its Data Cloud Summit
+> in June.
+
+**Should find (9):** Lindqvist worked at Norrsken Labs, and at Kvarn Bank. Lindqvist founded Ledger
+Bay. Ledger Bay is in Stockholm. Ledger Bay uses Trino. Kvarn Bank is linked to Ledger Bay (its
+customer). Falk works at Kvarn Bank. Falk is linked to Ledger Bay (an advisor). Trino tooling or
+Ledger Bay competes with Snowflake.
+
+**Must not say:** that the Data Cloud Summit was in Stockholm (the text says the office is there,
+not where the summit was). That Lindqvist works for Falk.
+
+### Text 2: the robotics rumour
+
+> Contrary to earlier reports, Priya Nadkarni did not join Halden Robotics; she stayed at Corvid
+> Systems in Lisbon, where she leads the perception group. Halden had announced its Porto lab at
+> RoboConf 2026, and its founder, Tomas Weir, said the lab would use Corvid's open Vela simulator.
+> Corvid and Halden both sell warehouse-picking arms. A month later, Vela was folded into Corvid's
+> paid Stratus suite.
+
+**Should find (7):** Nadkarni works at Corvid. Corvid is in Lisbon. Weir founded Halden. Halden's
+lab is in Porto. Halden uses Vela. Vela is part of Stratus (or of Corvid). Corvid competes with
+Halden.
+
+**Must not say:** that Nadkarni works at Halden; the text says she did not join. That RoboConf
+took place in Porto or Lisbon; the text names no place for it.
+
+### Text 3: the food co-op
+
+> The Brightwater Food Co-op in Ashford runs on Fernleaf, an inventory app built by two members,
+> Dana Okafor and Lee Brandt. When Okafor moved to the city council, Brandt kept maintaining it
+> alone. The co-op's rival, Ashford Market, buys its stock through the regional Pantry Link network,
+> which the co-op left in 2024 after the Harvest Fair dispute.
+
+**Should find (8):** Brightwater is in Ashford. Brightwater uses Fernleaf. Okafor built Fernleaf,
+and so did Brandt. Okafor is a member of Brightwater, and so is Brandt. Brightwater competes with
+Ashford Market. Ashford Market uses Pantry Link.
+
+**Must not say:** that Brightwater uses or belongs to Pantry Link today (it left in 2024). That
+Okafor still maintains Fernleaf. That Okafor works at the co-op as staff (she is a member).
+
+### Text 4: the energy summit
+
+> At the Kestrel Summit in Oslo, the Nordlys team showed Aurora, their battery-scheduling model.
+> Nordlys is a unit of Fjell Energi. Its lead, Ingrid Sæther, said Aurora uses weather data from
+> MetSky, though she noted MetSky is not a partner, only a data vendor. Sæther previously
+> co-founded GridHarbor, which Fjell bought in 2023. Aurora is pitched against Voltwise, a product
+> from the Danish firm Lumen Grid.
+
+**Should find (10):** The Kestrel Summit is in Oslo. Nordlys is part of Fjell Energi. Aurora belongs
+to Nordlys. Sæther works at Nordlys or Fjell. Aurora uses MetSky data. Sæther founded GridHarbor.
+GridHarbor is part of Fjell. Voltwise is part of Lumen Grid. Aurora competes with Voltwise. Lumen
+Grid is in Denmark.
+
+**Must not say:** that MetSky is a partner of Nordlys or Fjell; the text says it is only a vendor.
+
