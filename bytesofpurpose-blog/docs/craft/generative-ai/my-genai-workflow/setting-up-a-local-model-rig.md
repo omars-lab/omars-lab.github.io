@@ -305,6 +305,49 @@ score against a key and not by feel.
 - Longer Claude Code tasks, where the 19-second long-prompt read should matter more than it does on
   a small project.
 
+## Key takeaways for your own rig
+
+If you are setting up a local model for Claude Code, here is what I'd test and what I'd consider,
+most important first.
+
+### Things to test
+
+1. **Thinking on against thinking off.** Claude Code asks for thinking on every request, and a local
+   model obeys. Put a router in front that sets `"reasoning_effort": "none"` and run the same task
+   both ways. On my bug fix it cut 12 steps to 7 ([how it is wired](#appendix-how-it-is-wired)).
+2. **Seconds per whole answer, not just tokens per second.** The fastest writer in my tests gave the
+   slowest answers, because it wrote more. Time what you wait for: a whole answer, and a long prompt
+   read cold ([question 2](#2-which-server-runs-it-fastest-for-claude-code)).
+3. **Quality on your own work, with an answer key written first.** A few short texts with traps
+   showed which setups make things up, which no leaderboard told me
+   ([the trap texts](#appendix-the-trap-texts)).
+4. **More than one file of the same model.** The same Qwen4 scored differently as a GGUF and an MLX
+   file, and at 4 and 6 bits. 6 bits was worth it; 8 was not
+   ([the configurations in plain words](#appendix-the-configurations-in-plain-words)).
+5. **The speed-up layer (MTP), on and off, with its latest file.** It took Qwen 3.6 from 97 to about
+   160 tokens per second, and Qwen's updated file nearly doubled Qwen4's speed on llama-server
+   ([the experiments](#the-experiments)).
+6. **Real Claude Code tasks, more than once each.** One bug fix was not enough to judge a model; run
+   a few small projects with failing tests, two or three times each
+   ([question 3](#3-does-it-hold-up-as-claude-codes-model)).
+
+### Things to consider
+
+1. **A mixture-of-experts model.** A Mac's speed is set by how much of the model it reads per word. A
+   35B model with about 3B working per word writes like a small model and answers like a large one
+   ([the rig](#the-rig)).
+2. **How a server was installed, before you judge it.** oMLX from source showed no gain; its
+   prebuilt package, with native code, read long prompts in half the time. If your numbers don't
+   match someone's benchmark, install it their way first ([the experiments](#the-experiments)).
+3. **Memory headroom.** Keep loaded models under about three quarters of the Mac's memory (72 of
+   96 GB here), keep the model loaded so the first request doesn't wait, and only allocate the
+   context you use.
+4. **What you're comparing against.** My best local setup matched Claude Haiku on facts and on task
+   time, and Haiku cost under a cent a run. Decide what you want from local before you switch
+   ([question 4](#4-how-close-is-it-to-claude)).
+
+To run a test of your own the way I did, see [Repeat an experiment](#repeat-an-experiment).
+
 ## Appendix: the questions
 
 The questions behind [the journey](#the-journey). For each one, how I set out to answer it, and
