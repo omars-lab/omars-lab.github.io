@@ -31,7 +31,7 @@ has what I ran, the numbers, and the configuration I ended up with.
   second, smaller model (I keep an embedding model loaded too) and for long conversations.
 - **How Claude Code reaches it:** through [Claude Code Router](https://github.com/musistudio/claude-code-router),
   a small proxy. Claude Code thinks it is talking to Anthropic's API, and the router passes the
-  request to the local server.
+  request to the local server. How the pieces connect is in [the appendix](#appendix-how-it-is-wired).
 
 ## The questions
 
@@ -83,41 +83,6 @@ thinking on or off, the memory format for long conversations, and the model file
 
 **Short answer.** Thinking off and the speed-up layer matter most. The memory format changed nothing
 I could measure. The bit size matters for quality: 6 bits beat 4, and 8 did no better than 6.
-
-## How it is wired
-
-```mermaid
-flowchart LR
-  subgraph laptop["Laptop"]
-    cc["Claude Code<br/>asks for thinking<br/>on every request"]
-    router["Claude Code Router<br/>adds reasoning_effort: none"]
-  end
-  subgraph studio["Mac Studio"]
-    server["Model server on port 1234<br/>LM Studio, llama-server or oMLX"]
-    chat[("Chat model<br/>Qwen 3.6 or Qwen4<br/>4 to 6 bits, 23 to 46 GB")]
-    embed[("Embedding model<br/>for my notes search")]
-    warm["Keep-loaded job<br/>at login and every 15 min"]
-  end
-  cc --> router --> server
-  server --> chat
-  server --> embed
-  warm -. reloads .-> server
-```
-
-Only one program can own port 1234 at a time. To try a different server, I stop LM Studio, start the
-other server on the same port under the same model name, and the router never notices the swap.
-
-```mermaid
-sequenceDiagram
-  participant CC as Claude Code
-  participant R as Router
-  participant S as Model server
-  CC->>R: request, effort "medium"
-  R->>S: same request + reasoning_effort "none"
-  S-->>R: answer, no thinking
-  R-->>CC: answer in Anthropic's format
-  Note over CC,S: Without the router, the server sees "medium" and thinks first
-```
 
 ## How each setup was tested
 
@@ -338,6 +303,41 @@ score against a key and not by feel.
   answers are noticeable.
 - Longer Claude Code tasks, where the 19-second long-prompt read should matter more than it does on
   a small project.
+
+## Appendix: how it is wired
+
+```mermaid
+flowchart LR
+  subgraph laptop["Laptop"]
+    cc["Claude Code<br/>asks for thinking<br/>on every request"]
+    router["Claude Code Router<br/>adds reasoning_effort: none"]
+  end
+  subgraph studio["Mac Studio"]
+    server["Model server on port 1234<br/>LM Studio, llama-server or oMLX"]
+    chat[("Chat model<br/>Qwen 3.6 or Qwen4<br/>4 to 6 bits, 23 to 46 GB")]
+    embed[("Embedding model<br/>for my notes search")]
+    warm["Keep-loaded job<br/>at login and every 15 min"]
+  end
+  cc --> router --> server
+  server --> chat
+  server --> embed
+  warm -. reloads .-> server
+```
+
+Only one program can own port 1234 at a time. To try a different server, I stop LM Studio, start the
+other server on the same port under the same model name, and the router never notices the swap.
+
+```mermaid
+sequenceDiagram
+  participant CC as Claude Code
+  participant R as Router
+  participant S as Model server
+  CC->>R: request, effort "medium"
+  R->>S: same request + reasoning_effort "none"
+  S-->>R: answer, no thinking
+  R-->>CC: answer in Anthropic's format
+  Note over CC,S: Without the router, the server sees "medium" and thinks first
+```
 
 ## Appendix: the configurations in plain words
 
