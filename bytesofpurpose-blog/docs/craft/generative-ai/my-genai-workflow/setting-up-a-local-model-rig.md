@@ -1,7 +1,7 @@
 ---
 slug: /generative-ai/my-genai-workflow/setting-up-a-local-model-rig
-title: '🖥️ Local Models for Claude Code: Seven Setups Measured on a Mac Studio'
-description: 'Seven ways to run Qwen models for Claude Code on a Mac Studio, measured on speed and quality, and the configuration that came out on top.'
+title: '🖥️ Local Models for Claude Code: Eight Setups Measured on a Mac Studio'
+description: 'Eight ways to run Qwen models for Claude Code on a Mac Studio, measured on speed and quality, and the configuration that came out on top.'
 authors: [oeid]
 tags: [llm, local, claude-code, lmstudio, mlx]
 date: 2026-12-08T10:00
@@ -12,11 +12,11 @@ questions:
   - What settings should a local model rig for Claude Code use?
 ---
 
-# Local Models for Claude Code: Seven Setups Measured on a Mac Studio
+# Local Models for Claude Code: Eight Setups Measured on a Mac Studio
 
 I use Claude Code with a local model as well as with Claude. The local model runs on a Mac Studio
 at home. When Qwen4 came out, I wanted to know two things: should I switch to it, and is LM Studio
-still the best way to run it? Over two days I ran seven setups through the same tests. This page
+still the best way to run it? Over two days I ran eight setups through the same tests. This page
 has what I ran, the numbers, and the configuration I ended up with.
 
 ## The rig
@@ -105,6 +105,7 @@ flowchart TD
 | D, E | llama-server + Qwen4, with an old, then an updated speed-up file | Qwen published an updated speed-up layer on Dec 7 | 77 → 147 tokens/s. Its guesses were accepted 96–99% of the time, against 69% with the old file |
 | G | oMLX + Qwen4, installed from source | A community benchmark on the same Mac said oMLX reads prompts twice as fast | 36 s for the long prompt: no gain |
 | H | oMLX + Qwen4, installed from the prebuilt package | The source install skips oMLX's native code | **19 s** for the long prompt: twice as fast as everything else |
+| I | oMLX + Qwen4 at 6 and 8 bits instead of 4 | The 4-bit MLX file found fewer facts than the 4-bit GGUF file | At 6 bits it found the most facts of any local setup and kept the 19 s long prompt; writing dropped to 132 tokens/s |
 
 
 How the experiments branched from each other:
@@ -115,6 +116,7 @@ flowchart LR
   A --> B["B. LM Studio<br/>Qwen4"] --> D["D. llama-server<br/>Qwen4, old layer"] --> E["E. updated<br/>speed-up file"]
   B --> G["G. oMLX from source<br/>Qwen4"] --> H["H. oMLX prebuilt<br/>native code on"]
   H --> H2["H + 8-bit memory<br/>+ speed-up layer:<br/>no change"]
+  H --> I["I. 6-bit and 8-bit<br/>Qwen4 files"]
 ```
 
 On H I also tried oMLX's 8-bit memory format for long conversations and its speed-up layer. Neither
@@ -129,17 +131,35 @@ changed anything I could measure.
 | A. LM Studio, Qwen 3.6 | 155–162 | **3.8–4.0** | 37 s | 0.8 s | 10.0–11.6 s |
 | C+. llama-server, Qwen 3.6, MTP | **172–175** | 4.3–4.9 | 37 s | 0.8 s | 10.3–14.1 s |
 | E. llama-server, Qwen4, new MTP file | 147 | 5.2 | 33 s | 0.8 s | 12.2 s |
-| H. oMLX (prebuilt), Qwen4 | 160–164 | 4.2–4.4 | **19 s** | 0.4–2.2 s | **8.7–10.6 s** |
+| H. oMLX (prebuilt), Qwen4 | 160–164 | 4.2–4.4 | **19 s** | 0.4–2.2 s | **8.6–10.6 s** |
+| I. oMLX, Qwen4 at 6 bits | 132 | 6.2 | 19.6 s | 0.4 s | 14.1 s |
+| I. oMLX, Qwen4 at 8 bits | 124 | 7.4 | 19.2 s | 0.4 s | 13.2 s |
 
 **Quality** (four trap texts, 34 facts; Claude as Claude Code ships it, for reference):
 
-| | Qwen 3.6, LM Studio | Qwen4, oMLX | Qwen4, llama-server | Claude Haiku | Claude Sonnet |
-|---|---|---|---|---|---|
-| Facts found (of 34) | 26.0 | 26.5 | 30.3 | 31.3 | 33.7 |
-| Facts made up, per 4 texts | 3.0 | 1.0 | 0.3 | 0.8 | 0.5 |
-| Found the fact hidden in 40,600 tokens | yes | yes | yes | yes | yes |
+| | Qwen 3.6, LM Studio | Qwen4 4-bit, oMLX | Qwen4 6-bit, oMLX | Qwen4 8-bit, oMLX | Qwen4 4-bit, llama-server | Claude Haiku | Claude Sonnet |
+|---|---|---|---|---|---|---|---|
+| Facts found (of 34) | 26.0 | 26.5–27.0 | **31.3** | 30.3 | 30.3 | 31.3 | 33.7 |
+| Facts made up, per 4 texts | 3.0 | 1.0–1.3 | **0.3** | 1.0 | 0.3 | 0.8 | 0.5 |
+| Found the fact hidden in 40,600 tokens | yes | yes | not run | not run | yes | yes | yes |
 
-**Claude Code bug fix** (passed in every setup that could run it):
+**Claude Code tasks.** Three small Python projects with failing tests: one bug in one file, bugs
+spread over two files, and a function the tests need that doesn't exist yet. Claude Code gets "make
+the tests pass, don't edit the tests". Every run below passed and left the tests alone. Seconds per
+run, through the router, thinking off:
+
+| Setup | Runs per task | One-file bug | Bugs in two files | Missing function | Memory, about |
+|---|---|---|---|---|---|
+| A. LM Studio, Qwen 3.6 | 3 | 28–39 s | 37–49 s | 29–34 s | 26 GB |
+| H. oMLX, Qwen4 4-bit | 3 | 30–32 s | **26 s** | 28–85 s | 33 GB |
+| I. oMLX, Qwen4 6-bit | 2 | 29–30 s | 28–33 s | 33–44 s | 46 GB |
+| I. oMLX, Qwen4 8-bit | 2 | 29–36 s | 31–38 s | 32–47 s | 59 GB |
+| Claude Haiku | 2 | **24–26 s** | 30–32 s | **26–35 s** | under 1 cent a run |
+
+The 85 s run was one where the model went round in circles for 18 steps before it got there. Two or
+three runs per task is still a small sample: read these as "about the same", not as a ranking.
+
+Earlier, with a single bug fix, I also compared thinking on and off:
 
 | Setup | Steps | Time |
 |---|---|---|
@@ -161,12 +181,12 @@ Okafor works at the co-op, when she is a member. Claude Sonnet found all eight f
 
 ## The configuration I arrived at
 
-For everyday Claude Code work, the fastest answers and agent steps still come from what I had:
+For everyday Claude Code work, the fastest single answers still come from what I had:
 
 | Setting | Value | Why |
 |---|---|---|
 | Server | LM Studio | Faster per answer than llama-server (3.8–4.0 s against 4.3–4.9); keeps the embedding model and my tools on one server |
-| Model | Qwen 3.6 35B-A3B, 4-bit GGUF (Q4_K_M) | Fastest per answer and per agent step |
+| Model | Qwen 3.6 35B-A3B, 4-bit GGUF (Q4_K_M) | Fastest per answer, and the least memory |
 | Speed-up layer (MTP) | On | 97 → ~160 tokens/s on this model |
 | Context | 131,072 tokens | Enough for long sessions; more only costs memory |
 | Parallel requests | 4 | Claude Code's helpers run at once |
@@ -182,10 +202,12 @@ python -c "from omlx.custom_kernels import native_kernel_status; print(native_ke
 omlx serve --model-dir <models> --port 1234 --api-key <key> --headless
 ```
 
-It reads a 40,000-token prompt in 19 seconds instead of 37, makes up fewer facts, and handles four
-requests at once fastest. It finds no more facts than Qwen 3.6, and its agent steps were slower on
-the one task I ran, so I have not switched yet. If I go with Qwen4, oMLX is the server I'd use for
-it, reached through the router so thinking stays off.
+Use the **6-bit** Qwen4 file (`mlx-community/Qwen4-35B-A3B-6bit`, 43 GB on disk). It reads a
+40,000-token prompt in 19.6 seconds instead of 37. It finds as many facts as Claude Haiku (31.3 of 34)
+and makes up the fewest of any local setup. On the three Claude Code tasks it was about as fast as my
+everyday setup. What it costs: each single answer takes longer (6.2 s against 3.8–4.0), and it holds
+46 GB of memory instead of about 26. I have not switched yet. If I do, this is the setup I'd switch to,
+reached through the router so thinking stays off.
 
 ## Repeat an experiment
 
@@ -251,11 +273,15 @@ score against a key and not by feel.
 3. **Claude Code turns thinking on.** It sends an effort level with every request, and most local
    servers obey it. A router that turns thinking off saved 5 steps and about 16 seconds on one bug fix.
 4. **The file matters as much as the model.** The same Qwen4 at 4 bits found 30.3 facts as a GGUF
-   file on llama-server and 26.5 as an MLX file on oMLX.
-5. **Local is not Claude.** The best local setup found 30 of 34 facts; Sonnet found 34. Haiku fixed
-   the bug faster than any local setup, for a third of a cent.
+   file on llama-server and about 27 as an MLX file on oMLX. At 6 bits the MLX file found 31.3, and
+   8 bits did no better than 6.
+5. **Local is close to Haiku, not to Sonnet.** The best local setup found 31.3 of 34 facts, the same
+   as Haiku; Sonnet found 33.7. On the coding tasks Haiku and the local setups took about the same
+   time, and Haiku cost under a cent a run.
 
 ## What I'd test next
 
-- More real Claude Code tasks on Qwen4 + oMLX: one bug fix is not enough to call agent speed.
-- An 8-bit MLX version of Qwen4, to see if oMLX can keep its speed and match the GGUF file's quality.
+- Use the 6-bit Qwen4 on oMLX for a week of real Claude Code work, and see whether the longer single
+  answers are noticeable.
+- Longer Claude Code tasks, where the 19-second long-prompt read should matter more than it does on
+  a small project.
