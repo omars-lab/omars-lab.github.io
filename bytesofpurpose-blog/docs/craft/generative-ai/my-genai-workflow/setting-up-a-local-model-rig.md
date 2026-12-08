@@ -35,16 +35,17 @@ has what I ran, the numbers, and the configuration I ended up with.
 
 ## The journey
 
-Qwen4 came out on December 3, and my first question was the obvious one: should I switch? I loaded
-it in LM Studio, the server I already used, and ran my usual speed check.
+Qwen4 came out on December 3, and my first question was simple: is it better than the model I run
+today, Qwen 3.6? I loaded it in LM Studio, the server I already used, and ran my usual speed check.
 
-Those numbers raised a second question: was I measuring the model, or the server running it? To pull
-the two apart, I ran the model I already knew, Qwen 3.6, on llama-server, the open-source engine
-underneath LM Studio. That led to a third: does the model's built-in speed-up layer (MTP) behave the
-same on both? I ran each server with it off and on.
+Those numbers raised a broader question: is there a better way to run these models at all? Were there
+servers, settings or configurations I was overlooking? I started with the server. LM Studio runs models
+on llama.cpp, an open-source engine that has its own server, llama-server, so I ran the model I
+already knew, Qwen 3.6, on that too. Then a setting: both models ship a built-in speed-up layer (MTP), so I ran
+each server with it off and with it on.
 
-Along the way I noticed that Claude Code asks for thinking on every request. I wondered what that
-costs on a local model, so I ran the same coding task with thinking on and with it off.
+Another setting I had been overlooking: Claude Code asks for thinking on every request. I wondered
+what that costs on a local model, so I ran the same coding task with thinking on and with it off.
 
 Then Qwen published an updated speed-up file for Qwen4, and I asked whether it changed the picture.
 I ran Qwen4 on llama-server with the old file and with the new one.

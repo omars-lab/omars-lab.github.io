@@ -32,6 +32,9 @@ to answer it. Six to ten questions is typical; merge any that were answered by o
 
 ## Write the section
 
+- **Ask the questions the reader would ask, in their words.** "Is it better than the model I run
+  today?" and "is there a better way to run these models, settings I was overlooking?", not a
+  method question like "was I measuring the model or the server?". The method goes in what was done.
 - **First person, past tense, one question per paragraph.** "Those numbers raised a second question:
   was I measuring the model, or the server running it?"
 - **Name the trigger without its result.** "Those numbers raised a question" or "when my first
