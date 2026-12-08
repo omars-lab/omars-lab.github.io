@@ -31,6 +31,41 @@ has what I ran, the numbers, and the configuration I ended up with.
   a small proxy. Claude Code thinks it is talking to Anthropic's API, and the router passes the
   request to the local server.
 
+## How it is wired
+
+```mermaid
+flowchart LR
+  subgraph laptop["Laptop"]
+    cc["Claude Code<br/>asks for thinking<br/>on every request"]
+    router["Claude Code Router<br/>adds reasoning_effort: none"]
+  end
+  subgraph studio["Mac Studio"]
+    server["Model server on port 1234<br/>LM Studio, llama-server or oMLX"]
+    chat[("Chat model<br/>Qwen 3.6 or Qwen4<br/>4-bit, 20 to 30 GB")]
+    embed[("Embedding model<br/>for my notes search")]
+    warm["Keep-loaded job<br/>at login and every 15 min"]
+  end
+  cc --> router --> server
+  server --> chat
+  server --> embed
+  warm -. reloads .-> server
+```
+
+Only one program can own port 1234 at a time. To try a different server, I stop LM Studio, start the
+other server on the same port under the same model name, and the router never notices the swap.
+
+```mermaid
+sequenceDiagram
+  participant CC as Claude Code
+  participant R as Router
+  participant S as Model server
+  CC->>R: request, effort "medium"
+  R->>S: same request + reasoning_effort "none"
+  S-->>R: answer, no thinking
+  R-->>CC: answer in Anthropic's format
+  Note over CC,S: Without the router, the server sees "medium" and thinks first
+```
+
 ## How each setup was tested
 
 Every setup ran the same script against the same prompts, at temperature 0:
@@ -46,6 +81,19 @@ Every setup ran the same script against the same prompts, at temperature 0:
    say). Each setup pulls out who works where, who founded what, and so on. A script checks every
    answer against a key: facts found, of 34, and facts made up.
 
+Each test ran in a short window with the everyday setup taken down and put back after:
+
+```mermaid
+flowchart TD
+  a["Stop the keep-loaded job<br/>unload models, stop LM Studio's server"] --> b["Start the candidate server<br/>on port 1234, under the router's model name"]
+  b --> c["Run the speed script<br/>answers, long prompt, four at once"]
+  c --> d["Run the extraction texts<br/>and one Claude Code bug fix"]
+  d --> e["Stop the candidate by its real process name<br/>check port 1234 is free"]
+  e --> f["Start LM Studio's server<br/>reload both models, restart the job"]
+  c -. "watch: memory over 60 GB,<br/>errors, stalls" .-> w["Stop early"]
+  w --> e
+```
+
 ## The experiments
 
 | # | What I tried | Why | What happened |
@@ -57,6 +105,17 @@ Every setup ran the same script against the same prompts, at temperature 0:
 | D, E | llama-server + Qwen4, with an old, then an updated speed-up file | Qwen published an updated speed-up layer on Dec 7 | 77 → 147 tokens/s. Its guesses were accepted 96–99% of the time, against 69% with the old file |
 | G | oMLX + Qwen4, installed from source | A community benchmark on the same Mac said oMLX reads prompts twice as fast | 36 s for the long prompt: no gain |
 | H | oMLX + Qwen4, installed from the prebuilt package | The source install skips oMLX's native code | **19 s** for the long prompt: twice as fast as everything else |
+
+
+How the experiments branched from each other:
+
+```mermaid
+flowchart LR
+  A["A. LM Studio<br/>Qwen 3.6"] --> C["C. llama-server<br/>Qwen 3.6"] --> Cp["C+. add the<br/>speed-up layer"]
+  A --> B["B. LM Studio<br/>Qwen4"] --> D["D. llama-server<br/>Qwen4, old layer"] --> E["E. updated<br/>speed-up file"]
+  B --> G["G. oMLX from source<br/>Qwen4"] --> H["H. oMLX prebuilt<br/>native code on"]
+  H --> H2["H + 8-bit memory<br/>+ speed-up layer:<br/>no change"]
+```
 
 On H I also tried oMLX's 8-bit memory format for long conversations and its speed-up layer. Neither
 changed anything I could measure.
@@ -127,6 +186,60 @@ It reads a 40,000-token prompt in 19 seconds instead of 37, makes up fewer facts
 requests at once fastest. It finds no more facts than Qwen 3.6, and its agent steps were slower on
 the one task I ran, so I have not switched yet. If I go with Qwen4, oMLX is the server I'd use for
 it, reached through the router so thinking stays off.
+
+## Repeat an experiment
+
+Everything below runs on macOS on Apple Silicon. Replace `<mac>` with your Mac's name on your
+network and `<key>` with a key of your choosing.
+
+**1. LM Studio (setups A and B).** Install the app, download the model in it, then load it from the
+command line with the settings above:
+
+```bash
+lms load <model-key> -c 131072 --parallel 4 --identifier my-local-model
+lms server start --port 1234 --bind 0.0.0.0
+```
+
+**2. llama-server (setups C to E).** Take the Mac build from llama.cpp's
+[releases page](https://github.com/ggml-org/llama.cpp/releases) (`llama-<tag>-bin-macos-arm64.tar.gz`),
+unpack it, and start it with the same context and parallel settings:
+
+```bash
+llama-server -m <model.gguf> --alias my-local-model -c 131072 -np 4 --kv-unified -ngl 999 -fa on \
+  --reasoning off --host 0.0.0.0 --port 1234
+# speed-up layer for Qwen 3.6 (built into its file):   add  --spec-type draft-mtp
+# speed-up layer for Qwen4 (a separate file):          add  -md mtp-Qwen4-35B-A3B-Q8_0.gguf --spec-type draft-mtp
+```
+
+`--reasoning off` wins over Claude Code's request, so llama-server with Qwen 3.6 works without the
+router. Qwen4's chat template refuses that combination, so Qwen4 needs the router.
+
+**3. oMLX (setups G and H).** Install from the prebuilt package on oMLX's
+[releases page](https://github.com/jundot/omlx/releases), not from source, and check its native code
+loaded:
+
+```bash
+uv venv -p 3.12 && uv pip install omlx-<version>-cp312-cp312-macosx_15_0_universal2.whl
+.venv/bin/python -c "from omlx.custom_kernels import native_kernel_status as s; print({k: v['available'] for k, v in s().items()})"
+mkdir -p ~/models/serve && ln -s ~/models/Qwen4-35B-A3B-4bit ~/models/serve/my-local-model
+.venv/bin/omlx serve --model-dir ~/models/serve --host 0.0.0.0 --port 1234 --api-key <key> --headless
+```
+
+The folder name becomes the model name. oMLX refuses network requests without a key, and it saves
+any flag you pass as a default for next time, so always pass `--port`. It runs as a process named
+`omlx-server`: stop it with `pkill -f omlx-server`, not by the command you typed.
+
+**4. Point Claude Code at it.** Through the router: give it a provider whose address is
+`http://<mac>:1234/v1/chat/completions`, whose model is `my-local-model`, and which adds
+`"reasoning_effort": "none"` to every request. Or directly, thinking left on:
+
+```bash
+ANTHROPIC_BASE_URL=http://<mac>:1234 ANTHROPIC_AUTH_TOKEN=<key> claude --model my-local-model
+```
+
+**5. Measure.** Time whole answers on your own task, a long prompt read cold and again, four
+requests at once, and one real Claude Code task. Write the expected answers down first, so you
+score against a key and not by feel.
 
 ## What surprised me
 
