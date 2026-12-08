@@ -35,40 +35,55 @@ has what I ran, the numbers, and the configuration I ended up with.
 
 ## The journey
 
+This is the story behind [the questions in the appendix](#appendix-the-questions): what I asked, in
+the order it came up, what I did, and what I noticed along the way.
+
 Qwen4 came out on December 3, and my first question was simple: is it better than the model I run
 today, Qwen 3.6? I loaded it in LM Studio, the server I already used, and ran my usual speed check.
+**It wrote at half the speed of Qwen 3.6** ([experiment B](#the-experiments)). A newer model of the
+same size shouldn't be slower, so I began to doubt the setup more than the model.
 
-Those numbers raised a broader question: is there a better way to run these models at all? Were there
-servers, settings or configurations I was overlooking? I started with the server. LM Studio runs models
-on llama.cpp, an open-source engine that has its own server, llama-server, so I ran the model I
-already knew, Qwen 3.6, on that too. Then a setting: both models ship a built-in speed-up layer (MTP), so I ran
-each server with it off and with it on.
+That raised a broader question: is there a better way to run these models at all? Were there
+servers, settings or configurations I was overlooking? I started with the server. LM Studio runs
+models on llama.cpp, an open-source engine that has its own server, llama-server, so I ran the model
+I already knew, Qwen 3.6, on that too, with the model's built-in speed-up layer (MTP) off and on.
+**With the speed-up layer on, llama-server wrote faster than anything else, yet its answers still
+took longer**, because it laid the same JSON out over more lines. From then on I timed whole
+answers, not just writing speed ([question 2](#2-which-server-runs-it-fastest-for-claude-code)).
 
-Another setting I had been overlooking: Claude Code asks for thinking on every request. I wondered
-what that costs on a local model, so I ran the same coding task with thinking on and with it off.
+Another setting I had been overlooking: Claude Code asks for thinking on every request. I ran the
+same bug fix with thinking on and with it off. **With thinking off, the fix took fewer steps and
+less time**, so every later run went through a router that turns it off
+([how it is wired](#appendix-how-it-is-wired), [question 5](#5-which-settings-matter)).
 
 Then Qwen published an updated speed-up file for Qwen4, and I asked whether it changed the picture.
-I ran Qwen4 on llama-server with the old file and with the new one.
+I ran Qwen4 on llama-server with the old file and with the new one. **The new file nearly doubled
+its writing speed**, because the speed-up layer's guesses were now accepted almost every time
+([experiments D and E](#the-experiments)).
 
 While reading how others run these models on the same Mac, I found a benchmark saying a third server,
-oMLX, reads long prompts twice as fast. Would that hold on my machine? When my first install's
-numbers came in, I asked whether I had installed it the way the benchmark had, and tried again with
-its prebuilt package.
+oMLX, reads long prompts twice as fast. Would that hold on my machine? My first install, from source,
+showed no gain. I asked whether I had installed it the way the benchmark had, and tried its prebuilt
+package. **That one did read long prompts in half the time: the install mattered more than the
+server** ([experiments G and H](#the-experiments), [question 2](#2-which-server-runs-it-fastest-for-claude-code)).
 
-Speed alone couldn't settle a switch, so I asked whether Qwen4 is actually better at the work I give
-it. Before running any model, I wrote four short texts with traps and an answer key, and a script to
-score answers against the key. I ran Claude Haiku and Sonnet on the same texts, so the local numbers
-had a reference point.
+Speed alone couldn't settle a switch, so I came back to the first question: is Qwen4 actually better
+at the work I give it? Before running any model, I wrote [four short texts with traps](#appendix-the-trap-texts)
+and an answer key, and a script to score answers against the key. I ran Claude Haiku and Sonnet on
+the same texts as a reference. **As a GGUF file on llama-server, Qwen4 found more facts and made up
+fewer. As an MLX file on oMLX, it made up fewer but found barely more than Qwen 3.6**
+([question 1](#1-is-qwen4-better-than-qwen-36-at-the-work-i-give-it), [question 4](#4-how-close-is-it-to-claude)).
 
-The scores raised another question: the same Qwen4 scored differently as a GGUF file and as an MLX
-file. Was the file the cause? I tried the MLX file at 6 and at 8 bits.
+That made me ask whether the file was the cause. I tried the MLX file at 6 and at 8 bits. **At 6
+bits it found the most facts of any local setup, as many as Haiku, and 8 bits did no better**
+([the configurations in plain words](#appendix-the-configurations-in-plain-words)).
 
-Last, I asked whether one bug fix was enough to judge a model as Claude Code's engine. One run felt
-thin, so I wrote two more coding tasks and ran each of them two or three times on every setup still
-in the running.
+Last, I asked whether one bug fix was enough to judge a model as Claude Code's engine. It wasn't, so
+I wrote two more coding tasks and ran each of them two or three times on every setup still in the
+running. **Every setup passed every run, in about the same time as Haiku** ([question 3](#3-does-it-hold-up-as-claude-codes-model)).
 
-What I found is in [the numbers](#the-numbers). Each question, with how I set out to answer it, is in
-[the appendix](#appendix-the-questions).
+Where that left me is in [the configuration I arrived at](#the-configuration-i-arrived-at), and the
+measurements are in [the numbers](#the-numbers).
 
 ## How each setup was tested
 
@@ -292,8 +307,8 @@ score against a key and not by feel.
 
 ## Appendix: the questions
 
-The journey above, as five questions. For each one, how I set out to answer it, and the short
-answer. The detail is in [the numbers](#the-numbers).
+The questions behind [the journey](#the-journey). For each one, how I set out to answer it, and
+the short answer. The detail is in [the numbers](#the-numbers).
 
 ### 1. Is Qwen4 better than Qwen 3.6 at the work I give it?
 

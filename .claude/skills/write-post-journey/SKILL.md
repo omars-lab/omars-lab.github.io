@@ -1,15 +1,14 @@
 ---
 name: write-post-journey
-description: Write "The journey" section of an experiment or comparison post — a short first-person narrative of the questions the author asked, in the order they came up, and what he did to answer each, WITHOUT giving the answers — plus the matching "Appendix: the questions" (each question's strategy and short answer). Use when a post covers several rounds of testing or proof-of-concept work ("seven setups measured", "what I tried"), when asked to "add a journey section", "tell the story of the questions", "narrate how we got here", or when lmstudio-tuning's step 5b writes up a round. Not the /journey docs home or discover-my-journey (those are about the author's own drivers, not one post's line of inquiry).
+description: Write "The journey" section of an experiment or comparison post — the first-person story behind the post's appendix sections, in the order things happened: each question the author asked, what he did to answer it, and the key observation it led to, in words, linked to the appendix section or table that shows it — plus the matching "Appendix: the questions" (each question's strategy and short answer). Use when a post covers several rounds of testing or proof-of-concept work ("seven setups measured", "what I tried"), when asked to "add a journey section", "tell the story of the questions", "narrate how we got here", or when lmstudio-tuning's step 5b writes up a round. Not the /journey docs home or discover-my-journey (those are about the author's own drivers, not one post's line of inquiry).
 ---
 
 # Write a post's journey
 
-An experiment post has two jobs: tell the reader how the inquiry went, and give them the numbers.
-Mixing the two makes the story hard to follow and the numbers hard to find. So the post opens with
-**The journey**: the questions, in the order they came up, and what was done to answer each. The
-answers wait for **The numbers**. Each question's strategy and short answer go in **Appendix: the
-questions** for the reader who wants them side by side.
+An experiment post has two jobs: tell the reader how the inquiry went, and give them the evidence.
+**The journey** tells the story. The **appendix** sections and **the numbers** hold the evidence.
+The journey is the story behind the appendix: each step links to the section that shows it. A reader
+can follow the story alone, or jump from any step to its proof.
 
 Example in this repo: `bytesofpurpose-blog/docs/craft/generative-ai/my-genai-workflow/setting-up-a-local-model-rig.md`.
 
@@ -17,9 +16,9 @@ Example in this repo: `bytesofpurpose-blog/docs/craft/generative-ai/my-genai-wor
 
 | Script | What it does | When to use | Command |
 |---|---|---|---|
-| `scripts/check-journey.py` | Reads the post's `## The journey` section sentence by sentence and flags any that gives an answer away: numbers with units (s, GB, tok/s, %), result words (faster, slower, better, won, beat, doubled) and scores. Questions and claims others made ("a benchmark saying…") are allowed. Exit 1 when it flags anything | After writing or editing the section, before committing | `.claude/skills/write-post-journey/scripts/check-journey.py <post.md>`; `--test` runs its self-tests |
+| `scripts/check-journey.py` | Reads the post's `## The journey` section and flags two things. First, numbers with units or scores (s, GB, tok/s, %, "31 of 34"): they belong in the tables, and the journey says it in words ("half the speed"). Second, any paragraph with no link to a section of the post. Exit 1 when it flags anything | After writing or editing the section, before committing | `.claude/skills/write-post-journey/scripts/check-journey.py <post.md>`; `--test` runs its self-tests |
 
-## Gather the questions, in order
+## Gather the steps, in order
 
 Work from what actually happened, not a tidy outline written afterwards:
 
@@ -27,25 +26,32 @@ Work from what actually happened, not a tidy outline written afterwards:
 - `git log` on the records and the post;
 - the session's own notes: what result, release, reader's claim or doubt set off the next round.
 
-For each question, write down three things: what set it off, the question itself, and what was done
-to answer it. Six to ten questions is typical; merge any that were answered by one run.
+For each step, write down four things:
+- what set it off;
+- the question;
+- what was done;
+- the key observation, and which appendix section or table shows it.
+
+Six to ten steps is typical. Merge any that one run answered.
 
 ## Write the section
 
+- **Open with one line** saying this is the story behind the appendix's questions, with a link.
 - **Ask the questions the reader would ask, in their words.** "Is it better than the model I run
   today?" and "is there a better way to run these models, settings I was overlooking?", not a
   method question like "was I measuring the model or the server?". The method goes in what was done.
-- **First person, past tense, one question per paragraph.** "Those numbers raised a second question:
-  was I measuring the model, or the server running it?"
-- **Name the trigger without its result.** "Those numbers raised a question" or "when my first
-  install's numbers came in" tells the reader something happened without saying what. Never
-  "it was slow" or "it won".
-- **Say what was done, concretely**: what was installed, run, written or compared, in plain words.
-  Name each tool once, with a few words on what it is.
-- **No numbers, scores or verdicts.** Dates are fine.
-- **Keep the order true**, including detours ("along the way I noticed…").
-- **End with two links:** to `#the-numbers` for what was found, and to `#appendix-the-questions` for
-  each question with its strategy.
+- **One step per paragraph, first person, past tense:** what set it off, the question, what was done,
+  then the key observation in **bold**.
+- **Observations in words, numbers in the tables.** "It wrote at half the speed", "the fix took fewer
+  steps", "as many facts as Haiku". Each must match the tables exactly, so check every one against
+  them.
+- **Link every observation** to where it is shown: an appendix section, a numbered appendix question,
+  an experiment row, or the numbers. The observation is the reason for the next question, so the
+  link lets the reader check the turn in the story.
+- **Name each tool once**, with a few words on what it is.
+- **Keep the order true**, including detours ("another setting I had been overlooking…").
+- **End with where it left you**, linking to the post's conclusion (for example "The configuration I
+  arrived at") and to the numbers.
 - Place it right after the post's opening context (for example "The rig"), before the test method.
 
 ## Write the appendix
@@ -57,16 +63,19 @@ journey, then one `###` per question, numbered, each with:
   measured, what reference was used).
 - **Short answer.** One to three sentences, with the key numbers, linking to where the detail is.
 
-The post's front-matter `questions:` list holds the same questions, in the same order.
+The post's front-matter `questions:` list holds the same questions, in the same order. The journey
+links to each numbered question by its heading's id (Docusaurus drops the dot and punctuation:
+`### 1. Is Qwen4 better…` becomes `#1-is-qwen4-better-…`); check every link in the browser.
 
 ## Check
 
-1. Run `scripts/check-journey.py <post.md>` and reword anything it flags.
-2. Read the journey with the rest of the page hidden: could a reader guess any result? If so, reword.
-3. The blog's own checks: `make validate-structure`, and look at the page through the local preview.
+1. Run `scripts/check-journey.py <post.md>` and fix anything it flags.
+2. Check every bold observation against the table it links to.
+3. In the browser, click every link in the journey: each must land on its section.
+4. The blog's own checks: `make validate-structure`.
 
 ## Don't
 
-- Don't summarise findings at the end of the journey; that is what the numbers and "What surprised
-  me" are for.
+- Don't put numbers in the journey; say it in words and link to the table.
+- Don't add an observation the tables don't show.
 - Don't invent a cleaner order than the real one, or questions that were never asked.

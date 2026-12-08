@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""check-journey.py: flag lines in a post's "## The journey" section that give an answer away.
+"""check-journey.py: check a post's "## The journey" section.
 
-The journey tells the questions and what was done, never the results. This flags numbers with
-units (s, GB, tok/s, %, x), score-like "N of M", and result words (faster, slower, better, won...).
-Dates and counts of things done ("four short texts", "two or three times") are allowed.
+The journey is the story behind the post's appendix: each step says what was asked, what was done
+and the key observation, in words, linked to the section that shows it. This flags:
+  - numbers with units or scores (s, GB, tok/s, %, x, "31 of 34"): they belong in the tables;
+  - a paragraph with no link to a section of the post (#anchor).
+Dates and counts of things done ("four short texts", "6 bits") are allowed.
 
   check-journey.py <post.md>     exit 0 clean, 1 flagged, 2 no journey section
   check-journey.py --test
@@ -12,9 +14,7 @@ import re, sys
 
 UNITS = re.compile(r"\b\d+(?:[.,]\d+)?\s*(?:s|sec|seconds?|ms|minutes?|GB|GiB|MB|tok/s|tokens/s|tokens per second|%|x|×)(?![a-z])", re.I)
 SCORE = re.compile(r"\b\d+(?:\.\d+)?\s+(?:of|out of)\s+\d+\b", re.I)
-WORDS = re.compile(r"\b(faster|slower|quicker|better|worse|best|worst|won|wins|beat|beats|lost|doubled|halved|twice as|half the|fastest|slowest)\b", re.I)
-# A claim someone else made is a trigger, not our result: "a benchmark saying ... twice as fast".
-REPORTED = re.compile(r"\b(saying|said|says|claimed|claims|reported|reports)\b", re.I)
+LINK = re.compile(r"\]\(#[^)]+\)")
 
 
 def section(text):
@@ -22,35 +22,29 @@ def section(text):
     return m.group(1) if m else None
 
 
-def sentences(body):
-    """Sentences of the section, joined across line breaks, so a reported claim or a question that
-    wraps onto the next line is read whole."""
-    text = " ".join(l.strip() for l in body.splitlines() if l.strip())
-    return [x.strip() for x in re.split(r"(?<=[.?!])\s+", text) if x.strip()]
+def paragraphs(body):
+    return [" ".join(l.strip() for l in p.splitlines()) for p in re.split(r"\n\s*\n", body) if p.strip()]
 
 
 def flags(body):
     out = []
-    for n, sent in enumerate(sentences(body), 1):
-        hits = UNITS.findall(sent) + SCORE.findall(sent)
-        # A question, or a claim someone else made, is a trigger, not our result.
-        asking = sent.endswith("?") or re.search(r"\b(whether|asked|wondered)\b", sent, re.I)
-        if not (asking or REPORTED.search(sent)):
-            hits += WORDS.findall(sent)
+    for n, para in enumerate(paragraphs(body), 1):
+        hits = UNITS.findall(para) + SCORE.findall(para)
         if hits:
-            out.append((n, sent, hits))
+            out.append((n, f"numbers belong in the tables: {hits}", para))
+        if not LINK.search(para):
+            out.append((n, "no link to the section that shows it", para))
     return out
 
 
 def selftest():
-    assert flags("It read the prompt in 19 s.") and flags("found 31 of 34 facts") and flags("it was faster")
-    assert not flags("I wrote four short texts and ran each two or three times.")
-    assert not flags("Qwen4 came out on December 3.")
-    assert not flags("I found a benchmark saying oMLX reads long prompts twice as fast.")
-    assert not flags("I asked whether Qwen4 is actually better\nat the work I give it.")
-    assert flags("The new server was\nfaster than the old one.")
-    assert section("# t\n## The journey\nabc\n## Next\nx") .strip() == "abc"
-    print("ok: 7 self-tests passed")
+    assert flags("It read the prompt in 19 s ([x](#a)).") and flags("found 31 of 34 facts ([x](#a))")
+    assert flags("It wrote at half the speed.")  # no link
+    assert not flags("I wrote four short texts. **It wrote at half the speed** ([B](#the-experiments)).")
+    assert not flags("Qwen4 came out on December 3, and I tried 6 bits ([q](#q)).")
+    assert len(paragraphs("a\nb\n\nc")) == 2
+    assert section("# t\n## The journey\nabc\n## Next\nx").strip() == "abc"
+    print("ok: 6 self-tests passed")
 
 
 def main():
@@ -63,9 +57,9 @@ def main():
         print("check-journey: no '## The journey' section", file=sys.stderr)
         sys.exit(2)
     f = flags(body)
-    for n, line, hits in f:
-        print(f"journey sentence {n}: {hits} :: {line[:140]}")
-    print(f"check-journey: {'clean' if not f else f'{len(f)} line(s) give a result away'}")
+    for n, why, para in f:
+        print(f"journey paragraph {n}: {why} :: {para[:120]}")
+    print(f"check-journey: {'clean' if not f else f'{len(f)} problem(s)'}")
     sys.exit(1 if f else 0)
 
 
