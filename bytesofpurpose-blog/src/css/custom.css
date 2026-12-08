@@ -618,7 +618,25 @@ html[data-theme='dark'] .docusaurus-highlight-code-line {
   .footer__link-item {
     display: inline-flex;
     align-items: center;
+    gap: 0.25rem;
     min-height: 44px;
+    white-space: nowrap;
+  }
+  /* Below 997px Docusaurus stacks the footer columns full width and puts every link on its own
+     row, which made the footer a tall, mostly empty strip. Keep the columns side by side and let
+     the links flow along a row instead (Omar, page comment t_000155). */
+  .footer__links > .row {
+    flex-wrap: nowrap;
+  }
+  .footer__links .footer__col {
+    flex: 1 1 0;
+    max-width: none;
+    margin-bottom: 0.5rem;
+  }
+  .footer__items {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.25rem;
   }
 }
 
