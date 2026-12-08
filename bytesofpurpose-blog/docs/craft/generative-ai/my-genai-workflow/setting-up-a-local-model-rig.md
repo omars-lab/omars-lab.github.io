@@ -100,9 +100,10 @@ eight facts and made none up.
 
 ## Takeaways
 
-1. **Compare seconds per answer, not tokens per second.** One server wrote 8% more tokens per
+1. **Compare seconds per answer, not tokens per second.** One server wrote about 9% more tokens per
    second than another, but its answers were longer for the same content (it laid the same JSON
-   out one field per line), so each answer took longer, not shorter.
+   out one field per line). So its answers took longer in every run: 4.3 to 4.9 seconds against
+   3.8 to 4.0.
 2. **Check the install before you believe a benchmark.** oMLX built from source read the 40,000-token
    prompt in 36 seconds. The prebuilt package, which includes its native code, took 19 seconds:
    the same speed a published benchmark on the same Mac reported. If your numbers are far off
