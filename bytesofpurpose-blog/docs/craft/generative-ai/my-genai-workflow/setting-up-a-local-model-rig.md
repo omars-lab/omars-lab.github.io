@@ -1,127 +1,148 @@
 ---
 slug: /generative-ai/my-genai-workflow/setting-up-a-local-model-rig
-title: '🖥️ Before You Buy a Machine to Run AI Models at Home'
-description: 'What a Mac Studio running local models gives you, how to set it up for Claude Code, and how to measure it before you trust it.'
+title: '🖥️ Local Models for Claude Code: Seven Setups Measured on a Mac Studio'
+description: 'Seven ways to run Qwen models for Claude Code on a Mac Studio, measured on speed and quality, and the configuration that came out on top.'
 authors: [oeid]
 tags: [llm, local, claude-code, lmstudio, mlx]
 date: 2026-12-08T10:00
 draft: true
 questions:
-  - Is a machine for running AI models at home worth it?
-  - How do I set up a local model so Claude Code can use it?
-  - How do I tell which local setup is actually fastest and best?
+  - Which server runs local models fastest on a Mac for Claude Code?
+  - How good are local Qwen models compared with Claude Haiku and Sonnet?
+  - What settings should a local model rig for Claude Code use?
 ---
 
-# Before You Buy a Machine to Run AI Models at Home
+# Local Models for Claude Code: Seven Setups Measured on a Mac Studio
 
-I run open models on a Mac Studio at home and use them from Claude Code. Over two days I measured
-seven ways of running them, on the same tasks, and scored their answers against a key. This page
-is what I would want to know before spending the money: what the machine gives you, how to set it
-up, how to measure it, and what surprised me.
+I use Claude Code with a local model as well as with Claude. The local model runs on a Mac Studio
+at home. When Qwen4 came out, I wanted to know two things: should I switch to it, and is LM Studio
+still the best way to run it? Over two days I ran seven setups through the same tests. This page
+has what I ran, the numbers, and the configuration I ended up with.
 
-## The machine, and what it costs
+## The rig
 
-- **The rig:** a Mac Studio with the M3 Ultra chip (28-core CPU, 60-core GPU) and 96 GB of memory.
-  It was listed at $3,999 when it launched in March 2025. Apple has since added a newer model, so
-  check today's price before you plan around that number.
-- **Why that much memory:** on a Mac the graphics chip shares the main memory. A 35-billion-parameter
-  model at 4 bits takes 20 to 30 GB, and its working memory for a long conversation adds more. 96 GB
-  holds one big model, a small helper model, and room to spare.
-- **Which models fit well:** "mixture of experts" models. Qwen 3.6 35B-A3B and Qwen4 35B-A3B have 35
-  billion parameters but use only about 3 billion for each word they write. So they write about as
-  fast as a small model, while knowing about as much as a large one.
+- **Machine:** Mac Studio, M3 Ultra (28-core CPU, 60-core GPU), 96 GB of shared memory.
+- **Models:** Qwen 3.6 35B-A3B, which I already ran, and the new Qwen4 35B-A3B. Both are "mixture of
+  experts" models: 35 billion parameters, of which only about 3 billion work on each word. That
+  makes them write about as fast as a small model.
+- **Size:** each model at 4 bits takes 20 to 30 GB, which leaves room for a second, smaller model
+  (I keep an embedding model loaded too) and for long conversations.
+- **How Claude Code reaches it:** through [Claude Code Router](https://github.com/musistudio/claude-code-router),
+  a small proxy. Claude Code thinks it is talking to Anthropic's API, and the router passes the
+  request to the local server.
 
-## Picking the program that runs the model
+## How each setup was tested
 
-A model file needs a server: a program that loads it and answers requests. I tried three.
+Every setup ran the same script against the same prompts, at temperature 0:
 
-| Server | What it is | Good at | Watch out for |
+1. **Seconds per answer:** a short extraction task, answered three times.
+2. **A long prompt read cold:** 40,600 tokens of my notes with one fact hidden in it. This is the
+   wait at the start of a Claude Code session.
+3. **The long prompt read again** with a new question. Good servers reuse their earlier work; this
+   is what each later step in a session feels like.
+4. **Four requests at once**, since Claude Code runs helpers in parallel.
+5. **A real task:** a small bug fix, with tests, done by Claude Code end to end.
+6. **Quality:** four short made-up texts, each with a trap (something the text deliberately does not
+   say). Each setup pulls out who works where, who founded what, and so on. A script checks every
+   answer against a key: facts found, of 34, and facts made up.
+
+## The experiments
+
+| # | What I tried | Why | What happened |
 |---|---|---|---|
-| **LM Studio** | A desktop app with a built-in server | Easiest start; loads both common model formats | Updates to its engine arrive a few weeks after the open-source ones |
-| **llama-server** | The server from the open-source llama.cpp project | New models and features the day they ship | You run and restart it yourself |
-| **oMLX** | A server built on Apple's own MLX library | Reading long prompts fastest on a Mac | Install the prebuilt package, not from source (see below) |
+| A | **LM Studio + Qwen 3.6** (my everyday setup) | The baseline | 155–162 tokens/s, 3.8–4.0 s per answer, 37 s for the long prompt |
+| B | LM Studio + Qwen4 | The obvious upgrade | Only 75 tokens/s (95–102 with its speed-up layer); the bug fix took 65 s |
+| C | llama-server + Qwen 3.6 | The open-source engine LM Studio is built on, without waiting for LM Studio's update | 97 tokens/s: slower, until… |
+| C+ | …with the model's speed-up layer (MTP) on | LM Studio turns it on for this model | 172–175 tokens/s, the fastest writer. But not faster per answer (see below) |
+| D, E | llama-server + Qwen4, with an old, then an updated speed-up file | Qwen published an updated speed-up layer on Dec 7 | 77 → 147 tokens/s. Its guesses were accepted 96–99% of the time, against 69% with the old file |
+| G | oMLX + Qwen4, installed from source | A community benchmark on the same Mac said oMLX reads prompts twice as fast | 36 s for the long prompt: no gain |
+| H | oMLX + Qwen4, installed from the prebuilt package | The source install skips oMLX's native code | **19 s** for the long prompt: twice as fast as everything else |
 
-## Connecting Claude Code
+On H I also tried oMLX's 8-bit memory format for long conversations and its speed-up layer. Neither
+changed anything I could measure.
 
-Claude Code can talk to any server that speaks Anthropic's API. Point it there with two settings:
+## The numbers
 
-```bash
-ANTHROPIC_BASE_URL=http://<your-mac>:1234 ANTHROPIC_AUTH_TOKEN=<the server's key> claude --model <model-name>
-```
+**Speed** (Qwen 3.6 or Qwen4, thinking off):
 
-One catch cost me the most time. **Claude Code always asks for "thinking"** (it sends an effort
-level with every request), and most local servers obey. A local model that thinks before every
-step is slow: on one bug-fix task it took 12 steps and 46 seconds, against 7 steps and about 30
-seconds with thinking off. The fix is a small router in between that rewrites the request with
-thinking off. I use [Claude Code Router](https://github.com/musistudio/claude-code-router) with
-`"reasoning_effort": "none"` added to every request for the local model.
-
-## How to measure, so you can trust the result
-
-Most published numbers are "tokens per second". That number alone misled me. Measure what you will
-feel instead:
-
-1. **Seconds per answer** on a task you really do, not tokens per second.
-2. **A long prompt read cold.** I used a 40,000-token stack of my own notes with one fact hidden in
-   it. This is the wait at the start of every new Claude Code session.
-3. **The same long prompt read again** with a new question. Good servers reuse their work, and this
-   is what every later step in a session feels like.
-4. **Four requests at once**, because Claude Code starts helpers in parallel.
-5. **One real task end to end.** I used a small bug fix with tests, run through Claude Code.
-6. **Quality against an answer key.** I wrote four short made-up texts, each with a trap (a fact the
-   text deliberately does not state), and asked each setup to pull out who works where, who founded
-   what, and so on. A script checks each answer against the key: facts found, and facts made up.
-
-## What I measured
-
-All on the same Mac Studio, thinking off, the same prompts. Claude Haiku and Sonnet are there as a
-reference, run as Claude Code ships them.
-
-| | Qwen 3.6 on LM Studio | Qwen4 on oMLX | Qwen4 on llama-server | Claude Haiku | Claude Sonnet |
+| Setup | Writing (tokens/s) | Seconds per answer | Long prompt, first read | Long prompt, read again | Four at once |
 |---|---|---|---|---|---|
-| Facts found, 4 texts (of 34) | 26.0 | 26.5 | 30.3 | 31.3 | 33.7 |
-| Facts made up, per 4 texts | 3.0 | 1.0 | 0.3 | 0.8 | 0.5 |
-| Found the fact hidden in 40,000 tokens | yes | yes | yes | yes | yes |
-| Reading that 40,000-token prompt | 37 s | **19 s** | 31–33 s | | |
-| Seconds per answer | 3.8–4.0 | 4.2–4.4 | 5.2 | | |
-| Four requests at once | 10–11.6 s | **8.7–10.6 s** | 12.2 s | | |
-| Small bug fix in Claude Code | ~30 s | 34–53 s | 40–46 s | 21 s | |
+| A. LM Studio, Qwen 3.6 | 155–162 | **3.8–4.0** | 37 s | 0.8 s | 10.0–11.6 s |
+| C+. llama-server, Qwen 3.6, MTP | **172–175** | 4.3–4.9 | 37 s | 0.8 s | 10.3–14.1 s |
+| E. llama-server, Qwen4, new MTP file | 147 | 5.2 | 33 s | 0.8 s | 12.2 s |
+| H. oMLX (prebuilt), Qwen4 | 160–164 | 4.2–4.4 | **19 s** | 0.4–2.2 s | **8.7–10.6 s** |
 
-Here is one of the trap texts, so you can see what "made up" means:
+**Quality** (four trap texts, 34 facts; Claude as Claude Code ships it, for reference):
+
+| | Qwen 3.6, LM Studio | Qwen4, oMLX | Qwen4, llama-server | Claude Haiku | Claude Sonnet |
+|---|---|---|---|---|---|
+| Facts found (of 34) | 26.0 | 26.5 | 30.3 | 31.3 | 33.7 |
+| Facts made up, per 4 texts | 3.0 | 1.0 | 0.3 | 0.8 | 0.5 |
+| Found the fact hidden in 40,600 tokens | yes | yes | yes | yes | yes |
+
+**Claude Code bug fix** (passed in every setup that could run it):
+
+| Setup | Steps | Time |
+|---|---|---|
+| A. LM Studio, Qwen 3.6, through the router | 7 | ~30 s |
+| A, connected directly (thinking on) | 12 | 46 s |
+| E. llama-server, Qwen4, through the router | 6–8 | 40–46 s |
+| H. oMLX, Qwen4, through the router | 6–11 | 34–53 s |
+| Claude Haiku | 7 | 21 s, $0.0035 |
+
+Here is one trap text, so "made up" is concrete:
 
 > The Brightwater Food Co-op in Ashford runs on Fernleaf, an inventory app built by two members,
 > Dana Okafor and Lee Brandt. When Okafor moved to the city council, Brandt kept maintaining it
 > alone. The co-op's rival, Ashford Market, buys its stock through the regional Pantry Link
 > network, which the co-op left in 2024 after the Harvest Fair dispute.
 
-Qwen 3.6 wrote that the co-op is part of Pantry Link, which the text says it left. Qwen4 on oMLX
-wrote that Okafor works at the co-op, when the text says she is a member. Claude Sonnet got all
-eight facts and made none up.
+Qwen 3.6 wrote that the co-op is part of Pantry Link, which it left. Qwen4 on oMLX wrote that
+Okafor works at the co-op, when she is a member. Claude Sonnet found all eight facts and made none up.
 
-## Takeaways
+## The configuration I arrived at
 
-1. **Compare seconds per answer, not tokens per second.** One server wrote about 9% more tokens per
-   second than another, but its answers were longer for the same content (it laid the same JSON
-   out one field per line). So its answers took longer in every run: 4.3 to 4.9 seconds against
-   3.8 to 4.0.
-2. **Check the install before you believe a benchmark.** oMLX built from source read the 40,000-token
-   prompt in 36 seconds. The prebuilt package, which includes its native code, took 19 seconds:
-   the same speed a published benchmark on the same Mac reported. If your numbers are far off
-   someone else's on the same hardware, suspect your setup first.
-3. **Turn thinking off on purpose.** Claude Code asks for it on every request. For a local model
-   doing many small steps, put a router in between that turns it off.
-4. **The file matters as much as the model.** The same Qwen4, packaged two ways at 4 bits, found
-   30.3 facts in one format and 26.5 in another. "Qwen4 is better" was really "this Qwen4 file is
-   better".
-5. **A local model is not Claude.** The best local setup found 30 of 34 facts; Sonnet found 34.
-   Haiku fixed the bug faster than any local setup, for about a third of a cent.
-6. **Before you spend, know which part you are buying.** A home machine buys you privacy, working
-   offline, no bill per request, and fast reading of long prompts you send again and again. It
-   does not buy you Claude's quality. Write down the task you will use it for, then measure that
-   task, on a borrowed or rented machine if you can, before you buy.
+For everyday Claude Code work, the fastest answers and agent steps still come from what I had:
 
-## What I decided
+| Setting | Value | Why |
+|---|---|---|
+| Server | LM Studio | Faster per answer than llama-server (3.8–4.0 s against 4.3–4.9); keeps the embedding model and my tools on one server |
+| Model | Qwen 3.6 35B-A3B, 4-bit GGUF (Q4_K_M) | Fastest per answer and per agent step |
+| Speed-up layer (MTP) | On | 97 → ~160 tokens/s on this model |
+| Context | 131,072 tokens | Enough for long sessions; more only costs memory |
+| Parallel requests | 4 | Claude Code's helpers run at once |
+| Thinking | Off, set by the router (`"reasoning_effort": "none"`) | Claude Code asks for thinking on every request; with it on, the bug fix took 12 steps instead of 7 |
+| Kept loaded | Yes, with a job that reloads it at login and checks every 15 minutes | The first request otherwise waits for a load |
+| Memory ceiling | 72 GB of the 96 for loaded models | Above that the Mac became unstable |
 
-Nothing yet. Qwen4 on oMLX halves the wait for long prompts and makes up fewer facts. But it finds
-no more facts than what I run today, and it was slower on the one real task I measured. I am running
-more of those tasks before I switch.
+When long prompts matter most, the setup to beat is **Qwen4 on oMLX, from its prebuilt package**:
+
+```bash
+uv venv -p 3.12 && uv pip install omlx-<version>-cp312-cp312-macosx_15_0_universal2.whl
+python -c "from omlx.custom_kernels import native_kernel_status; print(native_kernel_status())"   # all five True
+omlx serve --model-dir <models> --port 1234 --api-key <key> --headless
+```
+
+It reads a 40,000-token prompt in 19 seconds instead of 37, makes up fewer facts, and handles four
+requests at once fastest. It finds no more facts than Qwen 3.6, and its agent steps were slower on
+the one task I ran, so I have not switched yet. If I go with Qwen4, oMLX is the server I'd use for
+it, reached through the router so thinking stays off.
+
+## What surprised me
+
+1. **Tokens per second picked the wrong winner.** llama-server wrote about 9% more tokens per second
+   than LM Studio. But it laid the same JSON out one field per line, so its answers took longer in
+   every run: 4.3 to 4.9 seconds against 3.8 to 4.0.
+2. **The install mattered more than the server.** oMLX from source read the long prompt in 36
+   seconds. Its prebuilt package, which includes native code, took 19.
+3. **Claude Code turns thinking on.** It sends an effort level with every request, and most local
+   servers obey it. A router that turns thinking off saved 5 steps and about 16 seconds on one bug fix.
+4. **The file matters as much as the model.** The same Qwen4 at 4 bits found 30.3 facts as a GGUF
+   file on llama-server and 26.5 as an MLX file on oMLX.
+5. **Local is not Claude.** The best local setup found 30 of 34 facts; Sonnet found 34. Haiku fixed
+   the bug faster than any local setup, for a third of a cent.
+
+## What I'd test next
+
+- More real Claude Code tasks on Qwen4 + oMLX: one bug fix is not enough to call agent speed.
+- An 8-bit MLX version of Qwen4, to see if oMLX can keep its speed and match the GGUF file's quality.
