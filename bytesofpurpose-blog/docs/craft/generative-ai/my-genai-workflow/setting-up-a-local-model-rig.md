@@ -7,9 +7,11 @@ tags: [llm, local, claude-code, lmstudio, mlx]
 date: 2026-12-08T10:00
 draft: true
 questions:
-  - Which server runs local models fastest on a Mac for Claude Code?
-  - How good are local Qwen models compared with Claude Haiku and Sonnet?
-  - What settings should a local model rig for Claude Code use?
+  - Is Qwen4 better than Qwen 3.6 at the work I give it?
+  - Which server runs a local model fastest for Claude Code on a Mac?
+  - Does a local model hold up as Claude Code's model?
+  - How close is a local model to Claude Haiku and Sonnet?
+  - Which settings matter for a local model rig?
 ---
 
 # Local Models for Claude Code: Eight Setups Measured on a Mac Studio
@@ -30,6 +32,57 @@ has what I ran, the numbers, and the configuration I ended up with.
 - **How Claude Code reaches it:** through [Claude Code Router](https://github.com/musistudio/claude-code-router),
   a small proxy. Claude Code thinks it is talking to Anthropic's API, and the router passes the
   request to the local server.
+
+## The questions
+
+Five questions drove every test. For each one, here is how I set out to answer it, and the short
+answer. The detail is in [the numbers](#the-numbers).
+
+### 1. Is Qwen4 better than Qwen 3.6 at the work I give it?
+
+**Strategy.** Not leaderboard scores: my own task. I wrote four short texts, each with a trap
+(something the text deliberately does not say), and an answer key, before running any model. Each
+setup pulls the facts out of each text three times, and a script scores every answer against the key:
+facts found, of 34, and facts made up. When the 4-bit files of the same model scored differently, I
+added 6-bit and 8-bit files to see whether the file was the cause.
+
+**Short answer.** Yes, in the right file. At 6 bits (MLX) or as a 4-bit GGUF file, Qwen4 finds 30 to
+31 facts against Qwen 3.6's 26, and makes up far fewer. As a 4-bit MLX file it finds no more.
+
+### 2. Which server runs it fastest for Claude Code?
+
+**Strategy.** Run the same model on LM Studio, llama-server and oMLX, swapped in one at a time on the
+same port, so nothing else changes. Measure what a person waits for: seconds per whole answer, a long
+prompt read cold and read again, and four requests at once. Tokens per second alone can pick the
+wrong winner.
+
+**Short answer.** LM Studio gives the fastest single answers. oMLX, installed from its prebuilt
+package, reads long prompts in half the time.
+
+### 3. Does it hold up as Claude Code's model?
+
+**Strategy.** Three small Python projects with failing tests: one bug in one file, bugs spread over
+two files, and a missing function. Claude Code is told to make the tests pass without editing them,
+two or three times per task, through the router. I record whether it passed, whether the tests were
+left alone, and how long it took.
+
+**Short answer.** Every setup passed every run, mostly in 26 to 49 seconds.
+
+### 4. How close is it to Claude?
+
+**Strategy.** Run the same texts and tasks on Claude Haiku and Claude Sonnet, as Claude Code ships
+them, as the reference.
+
+**Short answer.** The best local setup matches Haiku on facts and on task time. Sonnet still finds
+more.
+
+### 5. Which settings matter?
+
+**Strategy.** Change one setting at a time on the same server and model: the speed-up layer (MTP),
+thinking on or off, the memory format for long conversations, and the model file's bit size.
+
+**Short answer.** Thinking off and the speed-up layer matter most. The memory format changed nothing
+I could measure. The bit size matters for quality: 6 bits beat 4, and 8 did no better than 6.
 
 ## How it is wired
 
@@ -76,7 +129,7 @@ Every setup ran the same script against the same prompts, at temperature 0:
 3. **The long prompt read again** with a new question. Good servers reuse their earlier work; this
    is what each later step in a session feels like.
 4. **Four requests at once**, since Claude Code runs helpers in parallel.
-5. **A real task:** a small bug fix, with tests, done by Claude Code end to end.
+5. **Real tasks:** three small coding tasks with tests, done by Claude Code end to end.
 6. **Quality:** four short made-up texts, each with a trap (something the text deliberately does not
    say). Each setup pulls out who works where, who founded what, and so on. A script checks every
    answer against a key: facts found, of 34, and facts made up.
@@ -87,10 +140,10 @@ Each test ran in a short window with the everyday setup taken down and put back 
 flowchart TD
   a["Stop the keep-loaded job<br/>unload models, stop LM Studio's server"] --> b["Start the candidate server<br/>on port 1234, under the router's model name"]
   b --> c["Run the speed script<br/>answers, long prompt, four at once"]
-  c --> d["Run the extraction texts<br/>and one Claude Code bug fix"]
+  c --> d["Run the extraction texts<br/>and the Claude Code tasks"]
   d --> e["Stop the candidate by its real process name<br/>check port 1234 is free"]
   e --> f["Start LM Studio's server<br/>reload both models, restart the job"]
-  c -. "watch: memory over 60 GB,<br/>errors, stalls" .-> w["Stop early"]
+  c -. "watch: memory over 72 GB,<br/>errors, stalls" .-> w["Stop early"]
   w --> e
 ```
 
