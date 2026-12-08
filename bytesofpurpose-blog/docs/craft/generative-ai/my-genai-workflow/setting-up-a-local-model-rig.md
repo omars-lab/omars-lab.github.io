@@ -27,8 +27,8 @@ has what I ran, the numbers, and the configuration I ended up with.
 - **Models:** Qwen 3.6 35B-A3B, which I already ran, and the new Qwen4 35B-A3B. Both are "mixture of
   experts" models: 35 billion parameters, of which only about 3 billion work on each word. That
   makes them write about as fast as a small model.
-- **Size:** each model at 4 bits takes 20 to 30 GB, which leaves room for a second, smaller model
-  (I keep an embedding model loaded too) and for long conversations.
+- **Size:** at 4 bits Qwen 3.6 takes about 23 GB and Qwen4 32 to 36 GB, which leaves room for a
+  second, smaller model (I keep an embedding model loaded too) and for long conversations.
 - **How Claude Code reaches it:** through [Claude Code Router](https://github.com/musistudio/claude-code-router),
   a small proxy. Claude Code thinks it is talking to Anthropic's API, and the router passes the
   request to the local server.
@@ -46,7 +46,7 @@ setup pulls the facts out of each text three times, and a script scores every an
 facts found, of 34, and facts made up. When the 4-bit files of the same model scored differently, I
 added 6-bit and 8-bit files to see whether the file was the cause.
 
-**Short answer.** Yes, in the right file. At 6 bits (MLX) or as a 4-bit GGUF file, Qwen4 finds 30 to
+**Short answer.** Yes, in the right file. [At 6 bits (MLX) or as a 4-bit GGUF file](#appendix-the-configurations-in-plain-words), Qwen4 finds 30 to
 31 facts against Qwen 3.6's 26, and makes up far fewer. As a 4-bit MLX file it finds no more.
 
 ### 2. Which server runs it fastest for Claude Code?
@@ -94,7 +94,7 @@ flowchart LR
   end
   subgraph studio["Mac Studio"]
     server["Model server on port 1234<br/>LM Studio, llama-server or oMLX"]
-    chat[("Chat model<br/>Qwen 3.6 or Qwen4<br/>4-bit, 20 to 30 GB")]
+    chat[("Chat model<br/>Qwen 3.6 or Qwen4<br/>4 to 6 bits, 23 to 46 GB")]
     embed[("Embedding model<br/>for my notes search")]
     warm["Keep-loaded job<br/>at login and every 15 min"]
   end
@@ -255,7 +255,7 @@ python -c "from omlx.custom_kernels import native_kernel_status; print(native_ke
 omlx serve --model-dir <models> --port 1234 --api-key <key> --headless
 ```
 
-Use the **6-bit** Qwen4 file (`mlx-community/Qwen4-35B-A3B-6bit`, 43 GB on disk). It reads a
+Use the **6-bit** Qwen4 file (`mlx-community/Qwen4-35B-A3B-6bit`, a 46 GB download). It reads a
 40,000-token prompt in 19.6 seconds instead of 37. It finds as many facts as Claude Haiku (31.3 of 34)
 and makes up the fewest of any local setup. On the three Claude Code tasks it was about as fast as my
 everyday setup. What it costs: each single answer takes longer (6.2 s against 3.8–4.0), and it holds
@@ -338,6 +338,37 @@ score against a key and not by feel.
   answers are noticeable.
 - Longer Claude Code tasks, where the 19-second long-prompt read should matter more than it does on
   a small project.
+
+## Appendix: the configurations in plain words
+
+Every setup on this page is three choices: a server, a file format, and a bit size.
+
+**The server** is the program that loads the model and answers requests. LM Studio is a desktop app
+with a built-in server; it can run both file formats. llama-server is the open-source engine LM
+Studio's GGUF side is built on, run on its own. oMLX is an open-source server built on Apple's MLX
+framework.
+
+**The file format** is how the model's numbers are packed. GGUF is the format of llama.cpp, the
+engine behind llama-server. MLX is Apple's own format for its chips. The same model is converted to
+each by different people, with different recipes, so two "4-bit" files of one model are not the same
+file.
+
+**The bit size** is how many bits each of the model's numbers is squeezed into. Fewer bits make a
+smaller file that writes faster, at some cost in precision. For Qwen4 35B-A3B the downloads are about 32 GB
+(MLX) or 36 GB (GGUF) at 4 bits, 46 GB at 6 and 60 GB at 8. The 4-bit GGUF file I used (Q4_K_M) keeps some parts of the model at
+higher precision. That is the likely reason it found more facts than the 4-bit MLX file, though I
+didn't test that directly.
+
+| Setup | Server | File format | Bits |
+|---|---|---|---|
+| A | LM Studio | GGUF | 4 |
+| B | LM Studio | GGUF | 4 |
+| C, C+ | llama-server | GGUF | 4 |
+| D, E | llama-server | GGUF | 4 |
+| G, H | oMLX | MLX | 4 |
+| I | oMLX | MLX | 6 and 8 |
+
+A and C run Qwen 3.6; every other setup runs Qwen4.
 
 ## Appendix: the trap texts
 
