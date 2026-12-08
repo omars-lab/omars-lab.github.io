@@ -343,7 +343,14 @@ most important first.
    96 GB here), keep the model loaded so the first request doesn't wait, and only allocate the
    context you use.
 4. **What you're comparing against.** My best local setup matched Claude Haiku on facts and on task
-   time, and Haiku cost under a cent a run. Decide what you want from local before you switch
+   time, and Haiku cost under a cent a run. So local is not about beating Haiku. It is worth it for:
+   - **privacy:** the code and documents never leave the machine;
+   - **offline work:** it keeps going when the internet or the API is down;
+   - **heavy use:** after the hardware, every run is free, so long or many sessions cost nothing more;
+   - **one machine for everything local:** the same server holds the embedding model my notes search
+     uses ([how it is wired](#appendix-how-it-is-wired)).
+
+   If none of those matter to you, Haiku is the cheaper choice
    ([question 4](#4-how-close-is-it-to-claude)).
 
 To run a test of your own the way I did, see [Repeat an experiment](#repeat-an-experiment).
