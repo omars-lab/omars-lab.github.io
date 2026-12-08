@@ -210,7 +210,7 @@ For everyday Claude Code work, the fastest single answers still come from what I
 | Server | LM Studio | Faster per answer than llama-server (3.8–4.0 s against 4.3–4.9); keeps the embedding model and my tools on one server |
 | Model | Qwen 3.6 35B-A3B, 4-bit GGUF (Q4_K_M) | Fastest per answer, and the least memory |
 | Speed-up layer (MTP) | On | 97 → ~160 tokens/s on this model |
-| Context | 131,072 tokens | Enough for long sessions; more only costs memory |
+| Context | 131,072 tokens, and the same number in Claude Code's `autoCompactWindow` | Enough for long sessions; more only costs memory. Claude Code assumes 1M tokens for a model it doesn't know, so tell it |
 | Parallel requests | 4 | Claude Code's helpers run at once |
 | Thinking | Off, set by the router (`"reasoning_effort": "none"`) | Claude Code asks for thinking on every request; with it on, the bug fix took 12 steps instead of 7 |
 | Kept loaded | Yes, with a job that reloads it at login and checks every 15 minutes | The first request otherwise waits for a load |
@@ -278,8 +278,14 @@ any flag you pass as a default for next time, so always pass `--port`. It runs a
 `"reasoning_effort": "none"` to every request. Or directly, thinking left on:
 
 ```bash
-ANTHROPIC_BASE_URL=http://<mac>:1234 ANTHROPIC_AUTH_TOKEN=<key> claude --model my-local-model
+ANTHROPIC_BASE_URL=http://<mac>:1234 ANTHROPIC_AUTH_TOKEN=<key> claude --model my-local-model \
+  --settings '{"autoCompactWindow": 131072}'
 ```
+
+Either way, pass `--settings '{"autoCompactWindow": 131072}'` (your server's context size).
+Claude Code doesn't recognise a local model and assumes 1 million tokens of context. Without it, a
+long session grows past what the server holds and the server refuses it. With it, `/context` shows
+131.1k and Claude Code compacts in time.
 
 **5. Measure.** Time whole answers on your own task, a long prompt read cold and again, four
 requests at once, and one real Claude Code task. Write the expected answers down first, so you
@@ -345,7 +351,10 @@ most important first.
 3. **Memory headroom.** Keep loaded models under about three quarters of the Mac's memory (72 of
    96 GB here), keep the model loaded so the first request doesn't wait, and only allocate the
    context you use.
-4. **What you're comparing against.** My best local setup matched Claude Haiku on facts and on task
+4. **Tell Claude Code the context size.** It assumes 1 million tokens for a model it doesn't know,
+   and a session that grows past your server's context gets refused. Pass
+   `--settings '{"autoCompactWindow": <your context>}'` ([step 4](#repeat-an-experiment)).
+5. **What you're comparing against.** My best local setup matched Claude Haiku on facts and on task
    time, and Haiku cost under a cent a run. So local is not about beating Haiku. It is worth it for:
    - **privacy:** the code and documents never leave the machine;
    - **offline work:** it keeps going when the internet or the API is down;
