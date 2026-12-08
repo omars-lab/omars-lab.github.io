@@ -33,56 +33,41 @@ has what I ran, the numbers, and the configuration I ended up with.
   a small proxy. Claude Code thinks it is talking to Anthropic's API, and the router passes the
   request to the local server. How the pieces connect is in [the appendix](#appendix-how-it-is-wired).
 
-## The questions
+## The journey
 
-Five questions drove every test. For each one, here is how I set out to answer it, and the short
-answer. The detail is in [the numbers](#the-numbers).
+Qwen4 came out on December 3, and my first question was the obvious one: should I switch? I loaded
+it in LM Studio, the server I already used, and ran my usual speed check.
 
-### 1. Is Qwen4 better than Qwen 3.6 at the work I give it?
+Those numbers raised a second question: was I measuring the model, or the server running it? To pull
+the two apart, I ran the model I already knew, Qwen 3.6, on llama-server, the open-source engine
+underneath LM Studio. That led to a third: does the model's built-in speed-up layer (MTP) behave the
+same on both? I ran each server with it off and on.
 
-**Strategy.** Not leaderboard scores: my own task. I wrote [four short texts](#appendix-the-trap-texts), each with a trap
-(something the text deliberately does not say), and an answer key, before running any model. Each
-setup pulls the facts out of each text three times, and a script scores every answer against the key:
-facts found, of 34, and facts made up. When the 4-bit files of the same model scored differently, I
-added 6-bit and 8-bit files to see whether the file was the cause.
+Along the way I noticed that Claude Code asks for thinking on every request. I wondered what that
+costs on a local model, so I ran the same coding task with thinking on and with it off.
 
-**Short answer.** Yes, in the right file. [At 6 bits (MLX) or as a 4-bit GGUF file](#appendix-the-configurations-in-plain-words), Qwen4 finds 30 to
-31 facts against Qwen 3.6's 26, and makes up far fewer. As a 4-bit MLX file it finds no more.
+Then Qwen published an updated speed-up file for Qwen4, and I asked whether it changed the picture.
+I ran Qwen4 on llama-server with the old file and with the new one.
 
-### 2. Which server runs it fastest for Claude Code?
+While reading how others run these models on the same Mac, I found a benchmark saying a third server,
+oMLX, reads long prompts twice as fast. Would that hold on my machine? When my first install's
+numbers came in, I asked whether I had installed it the way the benchmark had, and tried again with
+its prebuilt package.
 
-**Strategy.** Run the same model on LM Studio, llama-server and oMLX, swapped in one at a time on the
-same port, so nothing else changes. Measure what a person waits for: seconds per whole answer, a long
-prompt read cold and read again, and four requests at once. Tokens per second alone can pick the
-wrong winner.
+Speed alone couldn't settle a switch, so I asked whether Qwen4 is actually better at the work I give
+it. Before running any model, I wrote four short texts with traps and an answer key, and a script to
+score answers against the key. I ran Claude Haiku and Sonnet on the same texts, so the local numbers
+had a reference point.
 
-**Short answer.** LM Studio gives the fastest single answers. oMLX, installed from its prebuilt
-package, reads long prompts in half the time.
+The scores raised another question: the same Qwen4 scored differently as a GGUF file and as an MLX
+file. Was the file the cause? I tried the MLX file at 6 and at 8 bits.
 
-### 3. Does it hold up as Claude Code's model?
+Last, I asked whether one bug fix was enough to judge a model as Claude Code's engine. One run felt
+thin, so I wrote two more coding tasks and ran each of them two or three times on every setup still
+in the running.
 
-**Strategy.** Three small Python projects with failing tests: one bug in one file, bugs spread over
-two files, and a missing function. Claude Code is told to make the tests pass without editing them,
-two or three times per task, through the router. I record whether it passed, whether the tests were
-left alone, and how long it took.
-
-**Short answer.** Every setup passed every run, mostly in 26 to 49 seconds.
-
-### 4. How close is it to Claude?
-
-**Strategy.** Run the same texts and tasks on Claude Haiku and Claude Sonnet, as Claude Code ships
-them, as the reference.
-
-**Short answer.** The best local setup matches Haiku on facts and on task time. Sonnet still finds
-more.
-
-### 5. Which settings matter?
-
-**Strategy.** Change one setting at a time on the same server and model: the speed-up layer (MTP),
-thinking on or off, the memory format for long conversations, and the model file's bit size.
-
-**Short answer.** Thinking off and the speed-up layer matter most. The memory format changed nothing
-I could measure. The bit size matters for quality: 6 bits beat 4, and 8 did no better than 6.
+What I found is in [the numbers](#the-numbers). Each question, with how I set out to answer it, is in
+[the appendix](#appendix-the-questions).
 
 ## How each setup was tested
 
@@ -303,6 +288,57 @@ score against a key and not by feel.
   answers are noticeable.
 - Longer Claude Code tasks, where the 19-second long-prompt read should matter more than it does on
   a small project.
+
+## Appendix: the questions
+
+The journey above, as five questions. For each one, how I set out to answer it, and the short
+answer. The detail is in [the numbers](#the-numbers).
+
+### 1. Is Qwen4 better than Qwen 3.6 at the work I give it?
+
+**Strategy.** Not leaderboard scores: my own task. I wrote [four short texts](#appendix-the-trap-texts), each with a trap
+(something the text deliberately does not say), and an answer key, before running any model. Each
+setup pulls the facts out of each text three times, and a script scores every answer against the key:
+facts found, of 34, and facts made up. When the 4-bit files of the same model scored differently, I
+added 6-bit and 8-bit files to see whether the file was the cause.
+
+**Short answer.** Yes, in the right file. [At 6 bits (MLX) or as a 4-bit GGUF file](#appendix-the-configurations-in-plain-words), Qwen4 finds 30 to
+31 facts against Qwen 3.6's 26, and makes up far fewer. As a 4-bit MLX file it finds no more.
+
+### 2. Which server runs it fastest for Claude Code?
+
+**Strategy.** Run the same model on LM Studio, llama-server and oMLX, swapped in one at a time on the
+same port, so nothing else changes. Measure what a person waits for: seconds per whole answer, a long
+prompt read cold and read again, and four requests at once. Tokens per second alone can pick the
+wrong winner.
+
+**Short answer.** LM Studio gives the fastest single answers. oMLX, installed from its prebuilt
+package, reads long prompts in half the time.
+
+### 3. Does it hold up as Claude Code's model?
+
+**Strategy.** Three small Python projects with failing tests: one bug in one file, bugs spread over
+two files, and a missing function. Claude Code is told to make the tests pass without editing them,
+two or three times per task, through the router. I record whether it passed, whether the tests were
+left alone, and how long it took.
+
+**Short answer.** Every setup passed every run, mostly in 26 to 49 seconds.
+
+### 4. How close is it to Claude?
+
+**Strategy.** Run the same texts and tasks on Claude Haiku and Claude Sonnet, as Claude Code ships
+them, as the reference.
+
+**Short answer.** The best local setup matches Haiku on facts and on task time. Sonnet still finds
+more.
+
+### 5. Which settings matter?
+
+**Strategy.** Change one setting at a time on the same server and model: the speed-up layer (MTP),
+thinking on or off, the memory format for long conversations, and the model file's bit size.
+
+**Short answer.** Thinking off and the speed-up layer matter most. The memory format changed nothing
+I could measure. The bit size matters for quality: 6 bits beat 4, and 8 did no better than 6.
 
 ## Appendix: how it is wired
 
