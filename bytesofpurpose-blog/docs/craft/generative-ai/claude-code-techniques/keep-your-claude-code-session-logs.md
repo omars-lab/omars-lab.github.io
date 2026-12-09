@@ -135,9 +135,9 @@ up to a drive or a machine only you can reach, never to a public repo or a share
 
 ## What it looks like
 
-![The settings.json line that keeps Claude Code session logs for ten years](/img/claude-code/keep-your-claude-code-session-logs.png)
+![Make the most out of Claude Code session logs: keep them (cleanupPeriodDays 3650 in settings.json), back them up (rsync of ~/.claude/projects), and mine them (token and API cost totals, reopening sessions after a reboot, checking whether a hook changed anything, a weekly retro)](/img/claude-code/keep-your-claude-code-session-logs.png)
 
-One line in `settings.json`. Everything else on this page depends on the files still being there.
+Three steps: one line in `settings.json` keeps them, a backup copies them somewhere safe, and the rest is what you can do with them once they're kept. Everything else on this page depends on the files still being there.
 
 ## Reading an old session back
 
