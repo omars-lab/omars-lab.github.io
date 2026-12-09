@@ -47,7 +47,7 @@ export default function SvgVariantGrid({
   darkToggle = true,
   minCardWidth = 280,
   pillarBackdrop = false,
-}: SvgVariantGridProps): JSX.Element {
+}: SvgVariantGridProps): React.JSX.Element {
   const [dark, setDark] = useState(false);
   const shown = group ? variants.filter((v) => v.group === group) : variants;
 
