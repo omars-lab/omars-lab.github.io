@@ -113,10 +113,17 @@ export default function NavbarItemsOverflow({items}: {items: Item[]}): React.JSX
     if (inner) ro.observe(inner);
     else if (rowRef.current) ro.observe(rowRef.current);
     window.addEventListener('resize', schedule);
+    // Re-fold once the web fonts load: the first fold can run on the fallback font, whose narrower
+    // items fit, and the real font then widened them past the row so each item wrapped its label
+    // under its emoji (page comment t_2cda8d, 2026-12-09).
+    const fonts = typeof document !== 'undefined' ? document.fonts : undefined;
+    fonts?.ready.then(schedule);
+    fonts?.addEventListener?.('loadingdone', schedule);
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
       window.removeEventListener('resize', schedule);
+      fonts?.removeEventListener?.('loadingdone', schedule);
     };
   }, [compute]);
 
