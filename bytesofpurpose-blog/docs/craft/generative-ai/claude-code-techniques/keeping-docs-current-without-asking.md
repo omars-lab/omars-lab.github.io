@@ -88,21 +88,10 @@ Two details make it safe to leave on:
 The engine I use is the `living-artifacts-manager` plugin in my Claude Code plugins (coming to the
 public repo); any Stop hook that prints that JSON works the same.
 
-### The mistake that kept mine quiet for five months
+One thing to get right: the hook has to answer in a shape Claude Code hands to Claude. Mine first
+didn't; see [the appendix](#appendix-a-reminder-claude-never-saw).
 
-My first version printed the reminder as plain text and exited normally. It ran 478 times between
-June and November. Claude saw it 0 times: Claude Code passes plain output to the model only from a
-few events (a prompt being sent, a session starting), and Stop isn't one of them
-([the hooks reference](https://code.claude.com/docs/en/hooks)). A reminder nobody reads looks exactly like a reminder
-that's working, until you check.
-
-| How the hook answers | Who sees it |
-|---|---|
-| `{"decision": "block", "reason": "…"}`, or exit code 2 with a message on stderr | Claude, which then keeps working |
-| `{"systemMessage": "…"}` | You, as a warning; Claude doesn't act on it (for a normal hook; an async hook's goes to Claude on the next turn) |
-| Plain text on stdout, exit 0 | Not Claude; at most it lands in the debug log (`claude --debug`) |
-
-**Others doing this:**
+### Others doing this
 
 - [accrete PR #3](https://github.com/adimatiwala/accrete/pull/3): a Stop hook diffs the branch
   against `origin/main` and asks Claude to review `CLAUDE.md` when files it documents changed but it
@@ -151,7 +140,9 @@ re-read the code". In real sessions Claude acknowledged it and carried on, 15 ti
 version that says "README.md is missing `--json`" got the docs fixed every time in testing. A message
 that names the file and the missing item is a task; a vague one is a suggestion.
 
-**Others doing this:** fewer, and simpler. Every example I found decides by which file was
+### Others doing this
+
+Fewer, and simpler. Every example I found decides by which file was
 edited; none I found judges whether the edit itself mattered.
 
 - [AY Automate's hook examples, number 7](https://www.ayautomate.com/blog/best-claude-code-hooks):
@@ -215,7 +206,9 @@ Two choices matter here:
 On my own machine I do the same without CI: Claude Code's Monitor tool watches the pull request and
 runs the docs skill in the session once it merges.
 
-**Others doing this:** the most common of the three.
+### Others doing this
+
+The most common of the three.
 
 - [Doc drift detection in CI](https://understandingdata.com/posts/doc-drift-detection-ci/), James
   Phoenix (crediting Dosu's Taylor Dolezal): on a merge to main, `claude-code-action` reads the diff,
@@ -286,6 +279,30 @@ sidesteps this by reading the repo instead of the log.
 - **Blocking costs a little.** Each block is one more turn: in my tests about $0.03 a run. Blocking
   only on a real gap, and only once, keeps that small.
 - **The hooks only see Claude's sessions.** That's what the pipeline step is for.
+
+## Appendix: a reminder Claude never saw
+
+My first version of the session-end hook printed its reminder as plain text and exited normally. It
+looked like it worked: the reminder showed up in the transcript every time. But Claude Code passes a
+hook's plain output to the model only from a few events (a prompt being sent, a session starting),
+and Stop isn't one of them ([the hooks reference](https://code.claude.com/docs/en/hooks)). The
+reminder was for Claude, and Claude never got it.
+
+| How the hook answers | Who sees it |
+|---|---|
+| `{"decision": "block", "reason": "…"}`, or exit code 2 with a message on stderr | Claude, which then keeps working |
+| `{"systemMessage": "…"}` | You, as a warning; Claude doesn't act on it (for a normal hook; an async hook's goes to Claude on the next turn) |
+| Plain text on stdout, exit 0 | Not Claude; at most it lands in the debug log (`claude --debug`) |
+
+**How I found out.** I didn't notice from inside a session; the docs just kept drifting. So I wrote a
+small script that reads Claude Code's session logs (the `.jsonl` files under `~/.claude/projects/`)
+and, for each time the reminder fired, checks whether Claude edited a doc before I next typed. It
+fired 478 times. Claude followed up 0 of them. Zero out of hundreds isn't Claude ignoring a
+reminder now and then; it's Claude never seeing it. The hooks reference confirmed why, and the
+A/B test [above](#check-that-it-works) confirmed the fix: the same reminder as a block got the docs
+updated 10 times out of 10.
+
+The lesson carries to any hook: count what happened after it fired, not just that it fired.
 
 ## Related
 
