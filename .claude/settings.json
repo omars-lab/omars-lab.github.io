@@ -227,5 +227,10 @@
     "development-manager@oeid-claude-plugins": true,
     "guardrail-manager@oeid-claude-plugins": true
   },
-  "plansDirectory": ".claude/plans"
+  "plansDirectory": ".claude/plans",
+  "permissions": {
+    "allow": [
+      "Bash(make deploy:*)"
+    ]
+  }
 }
