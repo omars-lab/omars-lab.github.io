@@ -153,7 +153,7 @@ This doesn't replace reminders at the end of a session. They answer different qu
   it.
 - **Session end** is for what this session did: it touched a file that needs a check, and never ran
   the check. Only the session's own log can say that. That's the Stop hook in
-  [Letting a Hook Remember the Check](/craft/generative-ai/claude-code-techniques/letting-a-hook-remember-the-check).
+  [Keeping Docs Current Without Asking](/craft/generative-ai/claude-code-techniques/keeping-docs-current-without-asking).
 
 My stale index was a start question sitting in an end reminder. Moving it was the whole fix.
 
@@ -177,7 +177,7 @@ My stale index was a start question sitting in an end reminder. Moving it was th
 ## Related
 
 - [Claude Code Techniques](/craft/generative-ai/claude-code-techniques): the other pages in this set.
-- [Letting a Hook Remember the Check](/craft/generative-ai/claude-code-techniques/letting-a-hook-remember-the-check):
+- [Keeping Docs Current Without Asking](/craft/generative-ai/claude-code-techniques/keeping-docs-current-without-asking):
   the end-of-session half, for what a session did and didn't do.
 - [Testing a Hook in a Throwaway Session](/craft/generative-ai/claude-code-techniques/testing-a-hook-in-a-throwaway-session):
   how I checked this hook fires before I trusted it.
