@@ -16,12 +16,17 @@ questions:
   - Why does Claude ignore my Stop hook's reminder?
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 ## The problem
 
 A line in `CLAUDE.md` saying "keep the docs up to date" doesn't keep them up to date. Claude reads it
 at the start of a session, and by the end of a long one it's a long way back. Some sessions honour it.
 Others finish the feature and stop. You only find out when someone reads a doc that describes last
 month's code.
+
+## Possible solutions
 
 The fix is to stop relying on the agent's good intentions and put the docs into the flow of work,
 so they get updated whether the session remembers or not. There are three places to do that, and
@@ -89,23 +94,9 @@ The engine I use is the `living-artifacts-manager` plugin in my Claude Code plug
 public repo); any Stop hook that prints that JSON works the same.
 
 One thing to get right: the hook has to answer in a shape Claude Code hands to Claude. Mine first
-didn't; see [the appendix](#appendix-a-reminder-claude-never-saw).
+didn't; see [the appendix](#a-reminder-claude-never-saw).
 
-### Others doing this
-
-- [accrete PR #3](https://github.com/adimatiwala/accrete/pull/3): a Stop hook diffs the branch
-  against `origin/main` and asks Claude to review `CLAUDE.md` when files it documents changed but it
-  didn't; once per change set, quiet when `stop_hook_active` is set.
-- [Onyx PR #15555](https://github.com/onyx-dot-app/onyx/pull/15555): at the end of a turn it names
-  each component whose code changed but whose feature-map doc didn't, and exits 2 so the agent keeps
-  working.
-- [claude-orchestrator](https://github.com/StefanosFafalios/claude-orchestrator): blocks once per doc
-  per session when a change touches a file a doc owns, and can hand the fix to a cheaper
-  doc-updater agent. Its [issue #34](https://github.com/StefanosFafalios/claude-orchestrator/issues/34)
-  is a trap mine had too: diffing against the last commit misses work Claude committed during the
-  session. Diff against where the branch left `main` instead.
-- [Tallyfy's self-updating SOP](https://tallyfy.com/self-updating-sop-ai-stop-hooks/): the same
-  block-on-drift Stop hook, for process documents rather than code docs.
+Who else does this: [in the appendix](#appendix-others-doing-this).
 
 ## 2. A hook after each edit
 
@@ -140,20 +131,7 @@ re-read the code". In real sessions Claude acknowledged it and carried on, 15 ti
 version that says "README.md is missing `--json`" got the docs fixed every time in testing. A message
 that names the file and the missing item is a task; a vague one is a suggestion.
 
-### Others doing this
-
-Fewer, and simpler. Every example I found decides by which file was
-edited; none I found judges whether the edit itself mattered.
-
-- [AY Automate's hook examples, number 7](https://www.ayautomate.com/blog/best-claude-code-hooks):
-  maps source folders to doc folders (`app/api/` to `docs/api/`) and writes the note to stderr with
-  exit 2, so Claude sees it.
-- [Ermesx/dotfiles PR #27](https://github.com/Ermesx/dotfiles/pull/27): an after-edit hook on the
-  package list reminds Claude to run a docs-sync agent that rewrites only marked sections of the README.
-- [pegboard #147](https://github.com/Akurganow/pegboard/issues/147) (a proposal): a skill that finds
-  docs made stale by changed symbols, nudged after a commit, capped at three a session.
-- A warning from the same search: [a README check on heyclau.de](https://heyclau.de/entry/hooks/readme-refresh-validator)
-  writes its finding to stderr but exits 0, so Claude never sees it. Same mistake as my first one.
+Who else does this: [in the appendix](#appendix-others-doing-this).
 
 ## 3. A docs step in the pull request pipeline
 
@@ -206,21 +184,7 @@ Two choices matter here:
 On my own machine I do the same without CI: Claude Code's Monitor tool watches the pull request and
 runs the docs skill in the session once it merges.
 
-### Others doing this
-
-The most common of the three.
-
-- [Doc drift detection in CI](https://understandingdata.com/posts/doc-drift-detection-ci/), James
-  Phoenix (crediting Dosu's Taylor Dolezal): on a merge to main, `claude-code-action` reads the diff,
-  uses a code-to-doc table in `CLAUDE.md`, and opens a docs pull request. Closest to mine.
-- [How Claude reviews our docs every Monday](https://spatie.be/blog/how-claude-reviews-our-docs-every-monday),
-  Spatie: weekly rather than per merge; edits only under `docs/`, one draft pull request.
-- [Continuous documentation](https://github.github.com/gh-aw/blog/2026-01-13-meet-the-workflows-documentation/),
-  GitHub Next: their daily docs updater had 57 of 59 proposed pull requests merged.
-- [JetBrains Junie's update-docs action](https://junie.jetbrains.com/docs/update-docs.html): runs on a
-  merged pull request, may touch only `README.md` and `docs/`, changes nothing when nothing is behind.
-- [Mintlify Autopilot](https://www.mintlify.com/docs/autopilot), as a product: reads each merged diff
-  and opens a pull request on the docs, never pushing to the main branch.
+Who else does this: [in the appendix](#appendix-others-doing-this).
 
 ## Pair each hook with a skill
 
@@ -258,17 +222,6 @@ by hand is in
 `released`. Count them every few weeks. Many blocks and few fixes means the message isn't moving
 Claude, and it's time to reword it or move the check to another of the three places.
 
-## Match the command, not the name
-
-If a hook reads the session's log to decide whether something already happened, tie its patterns to
-what a tool was asked to do, not to bare words. The log holds more than Claude's actions: the output
-of every command, the hook's own earlier messages, and on recent versions the text of your
-`CLAUDE.md`. A pattern for a bare script name matched a `git status` listing in one of my sessions
-and a line in `CLAUDE.md` in every other one, so the hook believed the work was done and never fired.
-Claude Code logs a shell command as `"command":"..."` and a file as `"file_path":"..."`; match on
-those, and check against a real log after you update Claude Code. The `git diff` approach above
-sidesteps this by reading the repo instead of the log.
-
 ## Limits
 
 - **It checks the docs changed, not that they're right.** A hook can tell `docs/api.md` mentions
@@ -280,7 +233,9 @@ sidesteps this by reading the repo instead of the log.
   only on a real gap, and only once, keeps that small.
 - **The hooks only see Claude's sessions.** That's what the pipeline step is for.
 
-## Appendix: a reminder Claude never saw
+## Appendix: common mistakes
+
+### A reminder Claude never saw
 
 My first version of the session-end hook printed its reminder as plain text and exited normally. It
 looked like it worked: the reminder showed up in the transcript every time. But Claude Code passes a
@@ -303,6 +258,95 @@ A/B test [above](#check-that-it-works) confirmed the fix: the same reminder as a
 updated 10 times out of 10.
 
 The lesson carries to any hook: count what happened after it fired, not just that it fired.
+
+### Comparing against the last commit
+
+A session-end hook that lists what changed with `git diff HEAD` loses anything Claude committed during
+the session: once committed, it's no longer a difference from `HEAD`. Compare against where the branch
+left `main` (`git merge-base HEAD origin/main`), taken at the session's first check, so committed
+work stays in view. [claude-orchestrator #34](https://github.com/StefanosFafalios/claude-orchestrator/issues/34)
+hit the same thing; so did mine.
+
+### Matching words instead of commands
+
+If a hook reads the session's log to decide whether something already happened, tie its patterns to
+what a tool was asked to do, not to bare words. The log holds more than Claude's actions: the output
+of every command, the hook's own earlier messages, and on recent versions the text of your
+`CLAUDE.md`. A pattern for a bare script name matched a `git status` listing in one of my sessions
+and a line in `CLAUDE.md` in every other one, so the hook believed the work was done and never fired.
+Claude Code logs a shell command as `"command":"..."` and a file as `"file_path":"..."`; match on
+those, and check against a real log after you update Claude Code. The `git diff` approach above
+sidesteps this by reading the repo instead of the log.
+
+## Appendix: others doing this
+
+<Tabs>
+<TabItem value="1" label="1. When the session ends">
+
+- [accrete PR #3](https://github.com/adimatiwala/accrete/pull/3): a Stop hook diffs the branch
+  against `origin/main` and asks Claude to review `CLAUDE.md` when files it documents changed but it
+  didn't; once per change set, quiet when `stop_hook_active` is set.
+- [Onyx PR #15555](https://github.com/onyx-dot-app/onyx/pull/15555): at the end of a turn it names
+  each component whose code changed but whose feature-map doc didn't, and exits 2 so the agent keeps
+  working.
+- [claude-orchestrator](https://github.com/StefanosFafalios/claude-orchestrator): blocks once per doc
+  per session when a change touches a file a doc owns, and can hand the fix to a cheaper
+  doc-updater agent. Its issue #34 is one of the [common mistakes](#comparing-against-the-last-commit).
+- [Tallyfy's self-updating SOP](https://tallyfy.com/self-updating-sop-ai-stop-hooks/): the same
+  block-on-drift Stop hook, for process documents rather than code docs.
+
+</TabItem>
+<TabItem value="2" label="2. After each edit">
+
+Fewer, and simpler. Every example I found decides by which file was
+edited; none I found judges whether the edit itself mattered.
+
+- [AY Automate's hook examples, number 7](https://www.ayautomate.com/blog/best-claude-code-hooks):
+  maps source folders to doc folders (`app/api/` to `docs/api/`) and writes the note to stderr with
+  exit 2, so Claude sees it.
+- [Ermesx/dotfiles PR #27](https://github.com/Ermesx/dotfiles/pull/27): an after-edit hook on the
+  package list reminds Claude to run a docs-sync agent that rewrites only marked sections of the README.
+- [pegboard #147](https://github.com/Akurganow/pegboard/issues/147) (a proposal): a skill that finds
+  docs made stale by changed symbols, nudged after a commit, capped at three a session.
+- A warning from the same search: [a README check on heyclau.de](https://heyclau.de/entry/hooks/readme-refresh-validator)
+  writes its finding to stderr but exits 0, so Claude never sees it. Same mistake as my first one.
+
+</TabItem>
+<TabItem value="3" label="3. In the pipeline">
+
+The most common of the three.
+
+- [Doc drift detection in CI](https://understandingdata.com/posts/doc-drift-detection-ci/), James
+  Phoenix (crediting Dosu's Taylor Dolezal): on a merge to main, `claude-code-action` reads the diff,
+  uses a code-to-doc table in `CLAUDE.md`, and opens a docs pull request. Closest to mine.
+- [How Claude reviews our docs every Monday](https://spatie.be/blog/how-claude-reviews-our-docs-every-monday),
+  Spatie: weekly rather than per merge; edits only under `docs/`, one draft pull request.
+- [Continuous documentation](https://github.github.com/gh-aw/blog/2026-01-13-meet-the-workflows-documentation/),
+  GitHub Next: their daily docs updater had 57 of 59 proposed pull requests merged.
+- [JetBrains Junie's update-docs action](https://junie.jetbrains.com/docs/update-docs.html): runs on a
+  merged pull request, may touch only `README.md` and `docs/`, changes nothing when nothing is behind.
+- [Mintlify Autopilot](https://www.mintlify.com/docs/autopilot), as a product: reads each merged diff
+  and opens a pull request on the docs, never pushing to the main branch.
+
+</TabItem>
+<TabItem value="other" label="Something else">
+
+Ways that don't fit the three above, each confirmed by opening the page:
+
+- [Anthropic's Documentation Sync recipe](https://github.com/anthropics/claude-code-action/blob/main/docs/solutions.md):
+  before the merge, not after; `claude-code-action` commits the doc updates to the same pull request.
+- [How Mautic pairs Promptless with human review](https://mautic.org/?p=26025): a product that drafts a docs
+  pull request when the code pull request opens, and marks it ready on merge. Reviewers caught it
+  describing a button that no longer existed.
+- [Code-to-Docs](https://developers.redhat.com/articles/2026/04/21/ai-powered-documentation-updates-code-diff-docs-pr-one-comment),
+  Red Hat Developer: started by a comment on a pull request, not by the merge.
+- [TextCortex's PR documentation generator](https://github.com/marketplace/actions/claude-code-automatic-pr-documentation-generator):
+  writes a new page for each merged pull request rather than updating the existing docs.
+- [docs-keeper](https://dev.to/dumindu_rathnayake_3fd9fa/your-readme-lies-so-i-built-a-bot-that-opens-a-docs-pr-every-time-you-merge-4gbm):
+  a small app that opens a docs pull request about 27 seconds after a merge and never merges it itself.
+
+</TabItem>
+</Tabs>
 
 ## Related
 

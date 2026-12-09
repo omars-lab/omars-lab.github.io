@@ -36,6 +36,10 @@
 /* The off-screen measurement copy of the FULL item list. It renders every item at
    natural width so we can read each item's width, without being visible or
    interactive and without affecting layout. */
+.overflowRow :global(.navbar__link) {
+  white-space: nowrap; /* an item's emoji and label stay on one line; a too-wide row folds instead */
+}
+
 .measure {
   position: absolute;
   visibility: hidden;
