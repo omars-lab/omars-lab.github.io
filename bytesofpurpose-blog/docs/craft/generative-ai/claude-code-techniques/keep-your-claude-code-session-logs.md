@@ -151,6 +151,71 @@ claude -p --resume <session-id> "what did we decide about the leap year check?"
 
 For a readable copy, run `/export` inside the session.
 
+## More things to do with them
+
+Keeping the logs is the start. Here's what I do with mine:
+
+- **Retros.** Skills read the week's sessions and point out what kept going wrong, so the fix goes
+  into a rule or a skill instead of my memory.
+- **What it would have cost on the API.** Each reply records its tokens, so a short script prices
+  every session at API rates.
+- **Numbers about how I work.** How many tokens I've used (over 100 billion so far), how long I
+  pause between turns, how often a hook fired and whether Claude acted on it.
+- **Getting my setup back.** After a reboot, a small tool of mine, `claude-restore`, finds the
+  sessions I had open and reopens them in iTerm, split into tabs and panes.
+
+Others have built a lot on the same files. One thing to know first: Anthropic says the format
+[changes between versions](https://code.claude.com/docs/en/sessions#access-conversations-from-scripts),
+so any tool that reads the files directly can break after an update. The stable ways in are
+`/export`, `claude -p --output-format json`, and the `transcript_path` a hook is given.
+
+### Keep them
+
+- [Don't let Claude Code delete your session logs](https://simonwillison.net/2025/Oct/22/claude-code-logs/),
+  Simon Willison: the 30-day cleanup, and the one settings line that stops it.
+- [Claude Code deletes your old session logs after 30 days by default](https://brycewatson.com/blog/28-claude-code-deletes-old-logs),
+  Bryce Watson: sets 3650 days, and warns that a company's managed settings win over yours.
+- [Anatomy of a Claude Code session](https://frederick-douglas-pearce.github.io/blog/2026/anatomy-of-a-claude-code-session/),
+  Frederick Douglas Pearce: what one file holds, a `jq` line for its token counts, and a warning
+  that it holds any secret a tool read.
+
+### Read and share them
+
+- [claude-code-transcripts](https://github.com/simonw/claude-code-transcripts), Simon Willison
+  ([launch post](https://simonwillison.net/2025/Dec/25/claude-code-transcripts/)): turns a session
+  into readable HTML pages, and with `--gist` publishes it to share.
+- [Claude Code Timeline Viewer](https://tools.simonwillison.net/claude-code-timeline), Simon
+  Willison: drop a session file into the page and scroll it as a timeline.
+- [claude-code-log](https://github.com/daaain/claude-code-log): every session as HTML or Markdown
+  with an index, a terminal browser and local search.
+
+### Count usage and cost
+
+- [ccusage](https://github.com/ryoppippi/ccusage): token and cost reports by day, month, session and
+  5-hour window, read from the logs on your machine.
+- [`/usage`](https://code.claude.com/docs/en/costs#track-your-costs), built in: a breakdown worked
+  out from the session history on your machine.
+- [claude-code-sessions](https://github.com/kmizzi/claude-code-sessions): a local dashboard of
+  tokens and estimated cost per session (a young, one-person project).
+
+### Find and resume sessions
+
+- [The session picker](https://code.claude.com/docs/en/sessions#use-the-session-picker), built in:
+  `claude --resume`, with `Ctrl+A` for sessions from every project.
+- [ccsession](https://github.com/sorafujitani/ccsession): one searchable picker over every
+  project's sessions that resumes the one you pick in its own folder.
+- [Omnilogue](https://github.com/jhlee0409/claude-code-history-viewer) (formerly Claude Code History
+  Viewer): a desktop app to browse and search your history offline.
+
+### Learn from them
+
+- [`/insights`](https://code.claude.com/docs/en/costs#analyze-your-usage-patterns), built in: reads
+  up to 200 recent sessions and writes a report on what went wrong and what to change.
+- [Using Claude Code to post-mortem its own mistakes](https://dev.to/amitaile/using-claude-code-to-post-mortem-its-own-mistakes-3ned),
+  Amitai Levy: Claude reads its own logs and turns each repeated mistake into a `CLAUDE.md` rule.
+- [Analyzing Claude Code interaction logs with DuckDB](https://liambx.com/blog/claude-code-log-analysis-with-duckdb),
+  Hirotaka Miyagi: queries a log to find the commands blocked for lack of permission, then allows them.
+
 ## Why it works
 
 - **The cleanup is silent.** Nothing tells you a session is gone until you go looking for it.
