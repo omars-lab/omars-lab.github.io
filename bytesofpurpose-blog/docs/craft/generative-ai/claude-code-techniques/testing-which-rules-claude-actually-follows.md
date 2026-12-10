@@ -12,6 +12,7 @@ questions:
   - How do I know which lines of my CLAUDE.md or skill Claude actually follows?
   - How do I test a CLAUDE.md rule with claude -p?
   - Which parts of my CLAUDE.md can I safely cut?
+image: /img/claude-code/testing-which-rules-claude-actually-follows.png
 ---
 
 ## What I wanted to know
@@ -146,7 +147,7 @@ cutting both at once can break what cutting either one alone did not.
 
 ## What it looks like
 
-{/* Picture goes here once the session it is drawn from is cleared for the blog. */}
+![Test which rules Claude actually follows: turn each rule's story into a test case, run all 37 with and without the CLAUDE.md (8 fail every time without it), then cut what no test needs (492 to 378 lines proposed, about $23, nothing applied)](/img/claude-code/testing-which-rules-claude-actually-follows.png)
 
 On my global `CLAUDE.md`:
 
