@@ -123,7 +123,7 @@ enough, because lessons come in sizes. So the optimizer picks a rung:
 
 It picks the lowest rung that would have caught the miss, and says why the one below wasn't enough.
 A tip that's already there and gets missed again moves up a rung. That's the same move as my
-[tenets](/craft/generative-ai/claude-code-techniques/giving-claude-engineering-tenets): fix a
+tenets: fix a
 mistake one case at a time and it's a tip; the rule that covers the whole kind of mistake is a
 tenet.
 
@@ -245,13 +245,5 @@ or, to work through `.devloop/queue.md` one item at a time:
 
 ## Related
 
-- [Writing a Loop Prompt That Knows When to Stop](/craft/generative-ai/claude-code-techniques/writing-a-loop-prompt-that-knows-when-to-stop):
-  the plain `/loop` version, with no hook.
-- [Giving Claude Engineering Tenets](/craft/generative-ai/claude-code-techniques/giving-claude-engineering-tenets):
-  where the ladder's tenet rung comes from.
-- [A Skill That Can't Approve Its Own Work](/craft/generative-ai/claude-code-techniques/a-skill-that-cannot-approve-its-own-work):
-  why only a person merges.
-- [Fixing the Check That Missed It](/craft/generative-ai/claude-code-techniques/fixing-the-check-that-missed-it):
-  the check rung, by hand.
 - [Claude Code Techniques](/craft/generative-ai/claude-code-techniques): the other pages in this set.
 - This page goes with a post in my "How I Used Claude Today" series on LinkedIn.
