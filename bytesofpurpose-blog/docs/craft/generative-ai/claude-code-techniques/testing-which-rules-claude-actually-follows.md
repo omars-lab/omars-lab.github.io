@@ -187,6 +187,29 @@ The score looked fine. Only the answers showed it. So before you trust a number:
 - Check that a "cut" run really ran without the part you cut.
 - If the cut changes nothing at all, suspect the setup before you believe the file is useless.
 
+## Try it
+
+The steps above work by hand. If you'd rather not build it yourself, the tool I used is a free
+Claude Code plugin, trim-manager, in [my plugins repo](https://github.com/omars-lab/claude-code-plugins).
+Install it from inside Claude Code:
+
+```text
+/plugin marketplace add omars-lab/claude-code-plugins
+/plugin install trim-manager@omars-lab
+```
+
+Then start with one of these:
+
+| Skill | Use it on |
+|---|---|
+| `/trim-manager:introduce` | A tour of what the plugin does |
+| `/trim-manager:trim-claude-md` | A `CLAUDE.md` |
+| `/trim-manager:trim-skill` | A skill |
+| `/trim-manager:ab-test-hooks` | A hook |
+
+Each run costs real tokens, since every case runs several times. Give it a budget; it stops when
+the budget is spent.
+
 ## Limits
 
 - **Few cases per part.** Most parts are touched by one to three cases. "Not needed" means those
