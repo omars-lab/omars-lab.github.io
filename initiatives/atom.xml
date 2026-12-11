@@ -69,10 +69,9 @@ flow, even though a first instinct might reach for one.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="where-the-machinery-lives">Where the machinery lives<a href="https://blog.bytesofpurpose.com/initiatives/choosing-a-diagram#where-the-machinery-lives" class="hash-link" aria-label="Direct link to Where the machinery lives" title="Direct link to Where the machinery lives" translate="no">​</a></h2>
 <p>The chooser decides and dispatches; it does not re-implement how each diagram gets drawn. That
 separation is the whole point, and I wrote it up as its own design: the inputs it takes, the
-interview that narrows them, and the routing table it ends on are documented in
-<a class="" href="https://blog.bytesofpurpose.com/designs/design-choosing-a-diagram">the Choosing a Diagram design</a>. If you want the reasoning
-behind why it is a chooser and not one long page, and why it routes instead of duplicating, that is
-the place to read it.</p>
+interview that narrows them, and the routing table it ends on are documented in the Choosing a
+Diagram design, which isn't published yet. It covers the reasoning behind why it is a chooser and
+not one long page, and why it routes instead of duplicating.</p>
 <p>This is the same throughline as the last couple of things I built here. When I
 <a class="" href="https://blog.bytesofpurpose.com/initiatives/shipping-a-component-package">shipped the components as a package</a> and when I
 <a class="" href="https://blog.bytesofpurpose.com/initiatives/mindmaps-from-mindnode">turned my MindNode files into clickable maps</a>, the value was
