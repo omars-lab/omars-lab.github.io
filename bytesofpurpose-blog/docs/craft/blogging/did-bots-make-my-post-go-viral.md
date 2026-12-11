@@ -76,7 +76,7 @@ to a large AI and developer audience, and they saved it to come back to.
 | "Claude" | Yes, once | Lyasuk's list has `"claude"`, `"anthropic"`, `"llm"` and more. It likes up to 50 posts a run. Its README says the comments it writes are only printed, never posted. It has 0 stars. |
 | "Claude Code" | No | Not on any list re-opened |
 | "LLM" and AI tooling | Only as hashtags | [sbknext](https://github.com/sbknext/bots-linkedin) searches `#AgenticAI #AIEngineering #SelfImprovingAI #LLM #AITooling` and only likes. It only finds a post that carries one. |
-| "tokens", "$", "API cost" | No | No near match on any list that picks posts |
+| "tokens", "$", "API cost" | No | The nearest was "tokenization" in a crypto bot, and "$" only in a pattern that sets a comment's tone, not one that picks posts |
 | "gold mine" | No | Zero hits in either search |
 
 ## What bots can and can't explain here
@@ -97,7 +97,7 @@ to a large AI and developer audience, and they saved it to come back to.
 - **Searching.** n8n template 6764 asks GPT-4o for "a single random search term related to
   Artificial Intelligence and Business Process Automation". On Haiku (80 runs) it made up names like
   "Tuesday Morning Coffee Lab". On Sonnet (40 runs) it named products: "UiPath robotic workflows" in
-  10 of 20. None of the 120 had every word of any of my posts.
+  10 of 20. None of the 120 had every word of any of my posts. Of the 120, 40 used the prompt as written; for the other 80 I swapped in narrower topics ("AI agents", "developer tools", "AI, Automation, SaaS").
 - **Rule pickers.** Lyasuk kept all 9 of my posts and 17 of 21 made-up ones. n8n 9385, reading
   "AI" as a whole word, kept 3 of my 9, and not the session-logs post, which never says "AI" on
   its own. sbknext never found it: it carries none of its tags.
