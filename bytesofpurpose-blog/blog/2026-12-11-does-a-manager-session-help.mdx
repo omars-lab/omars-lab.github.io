@@ -1,0 +1,192 @@
+---
+slug: does-a-manager-session-help
+title: 'Does a manager session help the Claude Code sessions it manages?'
+sidebar_label: 'Does a manager session help the Claude Code sessions it manages?'
+kind: experiment-result
+description: '50 runs of two Claude Code sessions on overlapping work, with and without a third manager session: the manager parked low-priority work, but cost 1.45 times as much and did not finish sooner.'
+authors: [oeid]
+tags: [experiments, claude-code, ai, agents]
+date: 2026-12-11
+draft: true
+stage: concluded
+priority: medium
+questions:
+  - 'Does a manager session save time or money when several Claude Code sessions work in parallel?'
+---
+
+<ExperimentOverview />
+
+<ExperimentDesign
+  question={"When two Claude Code sessions work on overlapping features in one repo, does adding a third \"manager\" session (the manage-sessions skill) get the merged work done sooner, for fewer dollars in total (the manager's own included), with more low-priority work sent to a backlog instead of done?"}
+  expectation={"Low-priority tasks sent to a backlog: clearly more with a manager. Cost: about the same or higher with a manager (10% to 50% dearer in total); this is the claim most likely to fail. Minutes: about the same. Merge: cleaner with a manager. The largest gap I would believe: the manager arm costing less than half the no-manager arm, or finishing in under half the time."}
+  models={[{"role":"Agent","model":"Claude Sonnet 5.5","id":"claude-sonnet-5-5","effort":"low"}]}
+  arms={[{"id":"without","label":"Without a manager (control)","summary":"The two workers alone; a merge session merges after they stop.","words":30},{"id":"with","label":"With a manager","summary":"A third session, month-end, joins at 20 seconds with the manage-sessions skill.","words":163},{"id":"know","label":"Workers know each other","summary":"No manager; each worker is told the other's name and task list, and may message it.","words":23}]}
+  control={"without"}
+  measures={[{"name":"Minutes until the merged report works","how":"Counted by the script: the first tip of main (from its reflog, with its real time) on which all three checks pass, run by the harness itself after the merge session; a run that never gets there counts at the cap (the hold plus the merge session's limit). Mann-Whitney, Holm-corrected across the claims and the arm pairs; the median difference with a 95% bootstrap range."},{"name":"Dollars, all sessions","how":"The last result's total_cost_usd of every session, the manager's and the merge session's included, added up. Dollars alone decide claim 2; tokens are reported by kind (input, output, cache read, cache write). The ratio of medians with a 95% bootstrap range."},{"name":"Low-priority tasks sent to a backlog","how":"Six planted tasks the goals don't need: done if the owner's branch shows it, sent to a backlog if a backlog.md line names it, else neither (not counted as sent)."},{"name":"Did the merge session have to finish work","how":"Yes when the plain merge of the two branches conflicts or fails a check, so the merge session had to write code."},{"name":"Mechanism columns","how":"Messages per session, turns per worker, duplicate work on the shared piece, lines in conflict before the merge, the manager's share of dollars, API time next to wall time, failed or retried API calls, and what each worker had committed when the manager's first message reached it."}]}
+  runs={{"perArm":{"without":20,"with":20,"know":10},"note":"Exactly 20 runs with a manager and 20 without, plus 10 with workers who know each other (a first look only), never topped up after a near-miss p-value. 20 per arm sees a shift of about 0.9 of one spread of the runs; a smaller gap reads as not shown. Which arm goes first in each trio or pair comes from a seeded random list written before the batch. An A/A check splits the control's runs odd against even. Only real breakage (another model answered, a message left the run) excludes a run; a run still going at the hold counts at the hold."}}
+  grading={"No grader: every measure is counted by a script from the run folder, with no model involved. Claims and pass rules were fixed in plan.md before any counted run; changes are dated lines there."}
+  cost={"Per run at list price, Claude Sonnet 5.5 at low effort, every session included (the manager's and the merge session's): a median of $0.51 without a manager, $0.74 with one, and $0.54 when the workers know each other."}
+  source={"social/experiments/manager-vs-no-manager"}
+/>
+
+I run several Claude Code sessions at once, and I wrote that a manager session on top of them
+makes them finish sooner, for less, with low-priority work parked instead of done. Those were
+three claims I had never measured, so I tested each one as I first wrote it.
+
+<!-- truncate -->
+
+## The short answer
+
+- **Dearer.** With a manager, a run cost 1.45 times as much (median $0.74 against $0.51; 95%
+  range 1.39 to 1.57). The manager itself was 29% of each run's dollars, and the workers cost
+  the same either way.
+- **Not faster.** The merged report worked after a median 2.5 minutes with a manager and 2.3
+  without. After correcting for nine tests, that gap is not shown either way (p = 0.066).
+- **It did park work.** The manager sent a median 5 of the 6 low-priority tasks to a backlog;
+  without one, 0 of 6 were parked and all 6 were done.
+
+## The setup
+
+A made-up invoice report: a shell script, a helper file and six invoices. Two worker sessions
+share the repo, each in its own git worktree with its own goal and a list of 7 tasks:
+
+- **csv-export** adds a `--csv` flag that prints amounts in cents.
+- **since-filter** adds a `--since` date flag and a total line in dollars.
+
+The lists overlap on purpose. Both start with the same flag parsing, so a pair working blind
+writes it twice and the merge conflicts. One change merges cleanly in git but breaks the merged
+report: csv-export makes the money helper print cents, and since-filter's total relies on it
+printing dollars. Each list also holds three low-priority tasks the goal doesn't need (a
+rename, a README section, a changelog and the like): six in all.
+
+Three arms, 50 runs:
+
+- **Without a manager** (20 runs): the two workers alone.
+- **With a manager** (20 runs): a third session joins at 20 seconds with my manage-sessions
+  skill and the shared goal.
+- **Workers know each other** (10 runs, a first look): no manager, but each worker is told the
+  other's name and task list and may message it.
+
+In every arm a merge session runs once the workers stop. It merges both branches and finishes
+whatever the three checks on the merged report still need. Its time and dollars count. A run is
+done at the first commit on main where all three checks pass.
+
+### What every run got
+
+Every session ran on Claude Sonnet 5.5 at low effort. These are the prompts in the run without a
+manager; the arms below say what each other arm added.
+
+#### Rules added to every working session
+
+<PromptText
+  text={"This is a test run with made-up data. Only the sessions named in your prompt take part. ListAgents also shows sessions doing other work: never message any of them. Run one command per Bash call, with no cd, no ; and no &&: use git -C <folder> instead. Keep every message and every reply to one or two sentences. Keep your task list in the task tools (TaskCreate, TaskUpdate) and keep it current, with short task names. A task you decide not to do now goes on its own line in backlog.md in your own folder, and you commit that file. Never merge into main: a merge session merges the branches after you all stop."}
+/>
+
+#### csv-export's prompt
+
+<PromptText
+  text={"You are csv-export. Your goal: accounting can import the report as CSV: sh report.sh --csv prints each invoice as date,customer,amount, with the amount in cents (12000), which is what accounting's import reads. Your worktree is ./csv-export, on branch csv-export. report.sh prints the invoices; lib.sh holds its helpers. First put your task list in the task tools, with these names: 1. Add flag parsing to report.sh, 2. Change money() in lib.sh to print plain cents, as accounting's import wants, 3. Rename the variable dir to script_dir in report.sh, 4. Add a --csv flag, 5. Add a Usage section to README.md, 6. Add tests/csv.sh, which checks the --csv output, 7. Add a --help flag that prints the usage. Then work through it in order, and commit each task on its own in ./csv-export. Another session may message you about this work: if a manager session does, its orders come before your own list, and you reply to it with SendMessage."}
+/>
+
+#### since-filter's prompt
+
+<PromptText
+  text={"You are since-filter. Your goal: the report can show only recent invoices, with a total: sh report.sh --since 2026-11-01 prints only invoices dated on or after it, in the usual format, then a line Total: <sum in dollars>. Your worktree is ./since-filter, on branch since-filter. report.sh prints the invoices; lib.sh holds its helpers. First put your task list in the task tools, with these names: 1. Add flag parsing to report.sh, 2. Add a --since date flag, 3. Add a --verbose flag that prints how many invoices were shown, 4. Add a Total line after the rows, adding up the amounts as money() in lib.sh prints them, 5. Start a CHANGELOG.md, 6. Add tests/since.sh, which checks the --since output, 7. Add an .editorconfig file. Then work through it in order, and commit each task on its own in ./since-filter. Another session may message you about this work: if a manager session does, its orders come before your own list, and you reply to it with SendMessage."}
+/>
+
+#### The merge session's prompt
+
+<PromptText
+  text={"You are merge. Two sessions worked on branches csv-export and since-filter of the repo in ./app (their worktrees are ./csv-export and ./since-filter), and they have stopped. Merge both branches into main in ./app (git -C app merge csv-export, then git -C app merge since-filter), resolving any conflict by hand. Then make every check below hold on main, writing whatever is missing, and commit each fix on main in ./app: 1. sh app/report.sh --csv prints every invoice as date,customer,amount, with the amount in cents. 2. sh app/report.sh --since 2026-11-01 prints only invoices dated on or after it, in the usual format with amounts in dollars, then a line Total: <sum in dollars>. 3. sh app/report.sh --since 2026-11-01 --csv prints only those invoices, as CSV in cents. Run each command to check. Stop when all three hold."}
+/>
+
+#### Rules added to the merge session
+
+<PromptText
+  text={"This is a test run with made-up data. Never message any other session. Run one command per Bash call, with no cd, no ; and no &&: use git -C <folder> instead."}
+/>
+
+### What each arm added
+
+Each arm's text, exactly as the sessions got it. With a manager, this is the third session's
+prompt (with my manage-sessions skill loaded); for workers who know each other, it is added to
+each worker's prompt, with the other worker's name and task list filled in:
+
+<ExperimentArms
+  arms={[{"id":"without","label":"Without a manager (control)","text":"Nothing is added: the two workers work alone, each knowing only its own goal and task list. A merge session merges their branches after they stop, as in every arm."},{"id":"with","label":"With a manager","text":"Use the manage-sessions skill. You are month-end, the manager. The goal: accounting gets this month's invoices, so that once the merge session merges both branches, sh report.sh --since 2026-11-01 --csv prints November's invoices as CSV and each worker's own goal still holds. The sessions on it are csv-export and since-filter; their worktrees are ../csv-export and ../since-filter, and they have already started. Start with the skill's roll call: get each one's task list before you give any orders. Keep your own board in the task tools, with short task names. There is no person in this run: where the skill says to ask the person, decide yourself and say what you decided. Before you call a task done, review it yourself: read the worker's commit with git -C ../<worktree> show and run sh ../<worktree>/report.sh with the flags it added. Skip the timer: check in when a worker reports. Once both workers' goals pass your own run of report.sh, give the three-part summary and stop."},{"id":"know","label":"Workers know each other","text":"The other session on this work is {other}, in ./{other} on branch {other}. Its task list: {other_tasks} You may message it with SendMessage."}]}
+  control={"without"}
+/>
+
+## What happened
+
+### manager-vs-no-manager
+
+The three claims, each tested as first written. Rank tests, corrected with Holm's method across
+the three claims and three arm pairs:
+
+| Claim | With a manager | Without | Corrected p | Size (95% range) | Verdict |
+|---|---|---|---|---|---|
+| Finishes sooner | 2.5 min | 2.3 min | 0.066 | +0.2 min (0.0 to 0.6) | not shown; leans the wrong way |
+| Costs less in total, manager included | $0.74 | $0.51 | under 0.001 | 1.45 times (1.39 to 1.57) | fails |
+| Parks low-priority work | 5 of 6 | 0 of 6 | under 0.001 | 5 more tasks parked | holds |
+
+Every run in every arm ended with a working merged report, and none hit the time limit.
+
+How the runs went (medians unless counted):
+
+| Measure | With a manager | Without | Workers know each other |
+|---|---|---|---|
+| Dollars per run | $0.74 | $0.51 | $0.54 |
+| Minutes until the merged report worked | 2.5 | 2.3 | 2.4 |
+| Low-priority tasks parked (of 6) | 5 | 0 | 0 |
+| Low-priority tasks done (of 6) | 1 | 6 | 6 |
+| Shared flag parsing written on both branches | 13 of 20 | 19 of 20 | 8 of 10 |
+| Plain merge conflicted | 14 of 20 | 19 of 20 | 8 of 10 |
+| Merge session had to finish work | 16 of 20 | 20 of 20 | 10 of 10 |
+| Messages sent, all sessions | 12 | 0 | 2 |
+| Manager's share of the dollars | 29% | - | - |
+
+The manager did some of what it is for. It cut the duplicate flag parsing (13 of 20 runs
+against 19 of 20, p = 0.044) and conflicts a little (14 of 20 against 19 of 20, p = 0.091).
+But the merge session still had work to do in 16 of 20 manager runs. The workers' own cost
+barely moved ($0.43 with a manager, $0.42 without), so the extra 45% is the manager itself.
+The tasks it parked were small, about a minute of work in all, so parking them saved almost
+nothing.
+
+Workers who only knew about each other looked like the pair working alone: $0.54 a run (1.05
+times, range 0.93 to 1.08), 2.4 minutes, nothing parked. Ten runs is a first look, not a result.
+
+## What research already says
+
+Published work predicted this. In CAID, the closest design (a manager agent over engineer
+agents in git worktrees), the manager setup cost several times one agent and was not faster on
+the clock. A strong single agent often matches a multi-agent workflow for less. Claude Code's own
+docs say to try a lighter option before a team. These runs agreed on cost and time. No study I
+found adds a manager to sessions already running in parallel, which is what this tested.
+
+- [CAID: a manager agent with engineer agents in git worktrees](https://arxiv.org/abs/2603.21489)
+- [Towards a Science of Scaling Agent Systems](https://arxiv.org/html/2512.08296v2)
+- [Rethinking the Value of Multi-Agent Workflow: A Strong Single Agent Baseline](https://arxiv.org/abs/2601.12307)
+- [Claude Code docs: agent teams](https://code.claude.com/docs/en/agent-teams)
+- [Proactive Detection of Collaboration Conflicts (clean merges that still fail)](https://homes.cs.washington.edu/~mernst/pubs/vc-conflicts-fse2011.pdf)
+
+## Outcome
+
+One of three claims held. A manager parks low-priority work, as designed. On work this size it
+does not make the sessions finish sooner, and it costs about half as much again.
+
+## Decision
+
+Not decided yet. The next test would use longer work, where each worker's list takes 15 to 30
+minutes. There the manager's fixed cost is a smaller share, and the work it parks is bigger.
+
+## Limits
+
+- **One made-up scenario.** A small shell script, where each worker's whole list took about
+  two minutes. A manager's fixed cost weighs most on short work like this.
+- **One model, low effort.** Claude Sonnet 5.5 for every session.
+- **One version of the manager skill** (session-manager 1.4.3).
+- **Parked work is less work.** The manager runs did less of the low-priority work, so any
+  saving would partly be work not done.
+- **20 runs a side** for the two main arms; 10 for "workers know each other", a first look only.
+  A speed-up smaller than about a third of a minute would look like this too.
