@@ -188,8 +188,7 @@ For a readable copy, run `/export` inside the session.
 - **A session finder.** A skill that finds, filters and sorts sessions by cost, length, model or
   cache setting, and works out what a session would have cost with a longer prompt cache.
 - **A hook check.** A script that counts how often each hook fired and whether Claude did anything
-  about it. It showed me that one reminder had fired 478 times and reached Claude none of them
-  ([the story](/craft/generative-ai/claude-code-techniques/keeping-docs-current-without-asking#a-reminder-claude-never-saw)).
+  about it. It showed me that one reminder had fired 478 times and reached Claude none of them.
 - **Retros.** Skills read the week's sessions and point out what kept going wrong, so the fix goes
   into a rule or a skill instead of my memory.
 - **`claude-restore`.** After a reboot, it finds the sessions I had open and reopens them in iTerm,
