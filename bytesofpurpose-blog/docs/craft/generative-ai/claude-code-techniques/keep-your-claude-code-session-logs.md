@@ -76,6 +76,32 @@ Read top to bottom, that is the whole story of the session: what you asked, what
 the test printed, the fix, the moment you made it a rule, and the summary Claude carried on with
 after the conversation was compacted.
 
+### The questions Claude asks you, and your answers {#questions-claude-asks}
+
+When Claude stops to ask you something with its question box (the `AskUserQuestion` tool), the
+log keeps the whole exchange: the question, every option it offered with its description, and
+the answer you picked or typed. It is two lines, joined by the tool call's id. Again made up and
+trimmed:
+
+```json
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"tool_use","id":"tool_7","name":"AskUserQuestion","input":{"questions":[{"question":"Which date library should the tests use?","header":"Library","multiSelect":false,"options":[{"label":"Keep the built-in Date (Recommended)","description":"No new dependency; the tests stay as they are."},{"label":"Add a date library","description":"Easier time zones; one more dependency to keep up."}]}]}}]}}
+{"type":"user","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"tool_7","content":"User has answered your questions: \"Which date library should the tests use?\"=\"Keep the built-in Date (Recommended)\"."}]},"toolUseResult":{"questions":[{"question":"Which date library should the tests use?","header":"Library","options":["…"]}],"answers":{"Which date library should the tests use?":"Keep the built-in Date (Recommended)"}}}
+```
+
+A question you close without answering is kept too, with "(No answer provided)" as its result.
+
+To list every answer you have given, one line per question box:
+
+```bash
+jq -c 'select((.toolUseResult|type)=="object" and .toolUseResult.answers) | .toolUseResult.answers' ~/.claude/projects/*/*.jsonl
+```
+
+I ran a short script over my own logs on my personal laptop, counting only. From June to
+December 2026, Claude asked me 4,238 questions this way, across 177 sessions. On the 2,592 where
+it marked one option as recommended, I picked that option 2,000 times (77%) and typed my own
+answer 267 times (10%). So the log is also a record of the decisions you made, and of how often
+you just went with Claude's pick.
+
 ## Why keep them
 
 - **Re-read what was decided.** A month later, "why does this check exist?" has an answer in the
