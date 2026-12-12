@@ -52,7 +52,7 @@ These are the numbers from LinkedIn's export on day 2:
 ## The answer
 
 **Bots could account for a few of the 41 comments and some reactions. They can't account for the
-250 saves, the 6 sends or the reach.**
+250 saves or the 6 sends, and they're a poor fit for the reach.**
 
 - **No bot saves or sends.** No repo, workflow template or paid tool page that either researcher
   found has code or a feature that saves another person's post or sends it by private message.

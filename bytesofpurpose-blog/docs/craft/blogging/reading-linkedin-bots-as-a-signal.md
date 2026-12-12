@@ -26,8 +26,8 @@ way I ran the bots' own post pickers on my posts, and they told me something abo
 ## The tip
 
 **Read bots as a signal, don't bait them.** Write the specific, first-hand post a reader would
-save. The bots that judge posts with a model already lean that way, and the bots you could bait
-only like or comment. Bots and pods that engage for you aren't allowed on LinkedIn, and LinkedIn
+save. One bot that judges posts with a model, given an AI-tools audience I set, picked my most
+specific post every time, and the bots you could bait only like or comment. Bots and pods that engage for you aren't allowed on LinkedIn, and LinkedIn
 says it cuts the reach of posts it thinks were boosted.
 
 ## What the bots' pickers reward
@@ -116,7 +116,7 @@ So I added no new tag. A common tag buys one automated like; a coined one buys n
   the Feed to be relevant to your interests, not a popularity contest." Posts may come "from your
   network or professionals you haven't met yet".
 - **4 June 2026**, [Keeping conversations real](https://news.linkedin.com/2026/keeping-conversations-real-on-linkedin):
-  it targets "Responses that simply restate the original post", and generic content "is less likely
+  it targets "Responses that simply restate the original post", and such responses are "less likely
   to be widely distributed beyond a person's immediate network".
 
 ## Why it works
