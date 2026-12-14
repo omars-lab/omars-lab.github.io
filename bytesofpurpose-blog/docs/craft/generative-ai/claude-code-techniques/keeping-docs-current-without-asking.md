@@ -8,7 +8,7 @@ sidebar_position: 15
 authors: [oeid]
 tags: [claude-code, ai, productivity, hooks, automation, documentation, ci]
 image: /img/claude-code/letting-a-hook-remember-the-check.png
-draft: true
+draft: false
 questions:
   - How do I get Claude Code to keep my docs up to date without asking?
   - Should a docs hook run when the session ends, after each edit, or in CI?
@@ -214,9 +214,9 @@ add a command-line flag) run five times each:
 | Blocking hook when the session ends | 10 of 10 |
 | Hook after each edit, naming the gap | 10 of 10 |
 
-The skill that runs this comparison is `ab-test-hooks` in my trim-manager plugin; the quick version
-by hand is in
-[Testing a Hook in a Throwaway Session](/craft/generative-ai/claude-code-techniques/testing-a-hook-in-a-throwaway-session).
+The skill that runs this comparison is `ab-test-hooks` in my trim-manager plugin. The blocking
+hook that scored 10 of 10 is public as a
+[gist](https://gist.github.com/omars-lab/a38fae8b6ad4fa332249a1f13bca0d7e).
 
 **Have the hook log its own verdict.** Each decision is one line: `blocked`, then `fixed` or
 `released`. Count them every few weeks. Many blocks and few fixes means the message isn't moving
@@ -350,10 +350,6 @@ Ways that don't fit the three above, each confirmed by opening the page:
 
 ## Related
 
-- [Testing a Hook in a Throwaway Session](/craft/generative-ai/claude-code-techniques/testing-a-hook-in-a-throwaway-session):
-  check a hook fires before you rely on it.
-- [Running Every CI Check on Your Own Machine](/craft/generative-ai/claude-code-techniques/running-every-ci-check-on-your-own-machine):
-  the checks that must pass every time, as opposed to the ones a hook nudges.
 - [Claude Code Techniques](/craft/generative-ai/claude-code-techniques): the other pages in this set.
 - This page goes with two posts on LinkedIn: a tip on making hooks keep the docs current, and a sign
   of an AI native company, where docs are a stage in the pipeline.
