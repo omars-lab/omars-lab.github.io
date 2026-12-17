@@ -41,9 +41,10 @@ I don't touch either session. I come back when it's ready to merge.
 
 ## The catch: a review loop never ends on its own
 
-A fresh review almost always finds something new, so "merge when nothing is open" never arrives. When
-I audited two of my sessions working this way, **59% of $2,101 in review spend went on round 4 and
-later**.
+A fresh review almost always finds something new, so "merge when nothing is open" never arrives.
+Before I used monitors, two of my sessions ran this same loop by messaging each other directly: one ran
+a review script on each push, the other fixed and pushed again. When I audited them, **59% of $2,101 in
+review spend went on round 4 and later**.
 
 So the rule now is: **three rounds, then only a security, data-loss or broken-check finding in the
 lines the PR changed blocks the merge.** Everything else is accepted with a reason and goes on the
