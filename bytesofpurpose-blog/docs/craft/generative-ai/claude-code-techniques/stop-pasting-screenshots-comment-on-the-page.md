@@ -75,8 +75,9 @@ picture and the code at that line. Then it turned the Gallery's checkboxes into 
 fill in when they're on, committed the change, replied on the thread with an after picture, and
 closed it. **About five minutes** passed from my comment to the closed thread.
 
-**Since October 19 I've left 452 comment threads on my own hub, and 357 are fixed and closed**
-(counted December 16, 2026).
+**Since mid-October I've left 987 comments on local pages across 16 of my repos.** 933 of them came
+with their own picture of the element, so those are 933 screenshots I never had to take, and 761 are
+already fixed and closed (counted December 17, 2026, from the comment files in each repo).
 
 ## What others do with monitors
 
