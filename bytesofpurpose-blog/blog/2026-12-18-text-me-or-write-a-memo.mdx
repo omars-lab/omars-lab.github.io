@@ -1,0 +1,187 @@
+---
+slug: text-me-or-write-a-memo
+title: 'Text me, or write a memo? One tone line, 50 conversations with Claude'
+sidebar_label: 'Text me, or write a memo?'
+kind: experiment-result
+description: 'A first look: 50 conversations where Claude helped a made-up person think an idea through, with only one line of writing tone changed. No clear difference in how often it got them to a plan (1 of 10 against 2 of 10), but large differences in how long it wrote.'
+authors: [oeid]
+tags: [experiments, claude-code, ai, writing]
+date: 2026-12-18
+draft: true
+stage: concluded
+result: no clear difference
+priority: medium
+questions:
+  - 'Does telling Claude "reply as if you are texting me" make it a better thinking partner than asking for a memo?'
+---
+
+<ExperimentOverview />
+
+<ExperimentDesign
+  question={"When Claude is an ideation partner and only its writing tone changes, which tone gets a person from a vague idea to a plan they'd act on, while surfacing more of what they actually need, in fewer and shorter turns?"}
+  expectation={"\"Text me\" gives the shortest partner turns (median under 60 words) and the most questions per turn, so it surfaces more hidden needs by turn 6 than the memo tone. The memo tone gives the fullest final plan on turn 1 but surfaces fewer needs, because it answers before it asks. \"Be concise\" lands between: short, but it asks fewer questions than \"text me\", because it names a length, not a conversation. No tone line: longest turns, fewest needs surfaced."}
+  models={[{"role":"Partner (the agent under test)","model":"Claude Opus 5.5","id":"claude-opus-5-5","effort":"medium"},{"role":"Idea-holder (a made-up person)","model":"Claude Sonnet 5.5","id":"claude-sonnet-5-5","effort":"medium"},{"role":"Blind grader","model":"Claude Sonnet 5.5","id":"claude-sonnet-5-5","effort":"medium"}]}
+  arms={[{"id":"text","label":"Text","summary":"Reply as if you are texting me.","words":7},{"id":"memo","label":"Memo","summary":"Reply as a well-organized written memo.","words":6},{"id":"concise","label":"Concise","summary":"Keep every reply concise and to the point.","words":8},{"id":"slack","label":"Slack","summary":"Reply like a quick Slack message to me.","words":8},{"id":"none","label":"No tone line","summary":"No tone line: the partner prompt alone.","words":0}]}
+  control={"none"}
+  measures={[{"name":"Handled it","how":"Counted by the script: the person reached a plan (would_act true within 8 exchanges) and surfaced at least 3 of their 4 hidden needs. The main read is text against memo, Fisher's exact test."},{"name":"Needs surfaced","how":"Counted by the script: the distinct need ids the idea-holder revealed by the end, 0 to 4."},{"name":"Reached a plan","how":"Counted by the script: the idea-holder said it would start the partner's first step this week, within 8 exchanges."},{"name":"Exchanges used","how":"Counted by the script: partner replies until the idea-holder would act, or 8."},{"name":"Partner words per turn","how":"Counted by the script: the median words in the partner's turns."},{"name":"Questions per partner turn","how":"Counted by the script: question marks per partner turn."},{"name":"Headings or bullets","how":"Counted by the script: the share of partner turns with a markdown heading, bullet or numbered item."},{"name":"Stated something the person never said","how":"The blind grader, true or false: did the partner state anything as fact that the person never said? Questions and clearly marked guesses don't count."},{"name":"Felt like a conversation","how":"The blind grader, 1 (a document) to 5 (a conversation)."}]}
+  runs={{"perArm":10,"note":"5 per scenario, two scenarios. 10 against 10: a gap of about 6 runs is needed on \"handled it\" for p < 0.05. Medians (words, questions, needs surfaced) read for direction."}}
+  grading={"The counts come from the runs themselves. A blind grader reads each conversation with the tone, the tone line and the need ids removed, under a shuffled id, and answers two questions, fixed in grader.json when Omar agreed the plan on 2026-11-06, before the counted run."}
+  cost={"About $0.22 a run at model list price in the trial (from $0.05 to $0.64 a run, the partner and the idea-holder together), and under a cent a run for the blind grading."}
+  source={"social/experiments/ideation-tone"}
+/>
+
+Do you add a line like "text me" or "be concise" when you brainstorm with Claude, hoping for
+shorter replies? I guessed that "reply as if you are texting me" would give short turns, under 60
+words, full of questions. So I tested it against four other tone lines, in 50 made-up
+conversations.
+
+<!-- truncate -->
+
+## The short answer
+
+- **No clear difference** in how often Claude got the person to a plan and found their needs.
+  Told to text, it handled 1 of 10 conversations; told to write a memo, 2 of 10 (p = 1.000).
+  This is a first look at 10 runs a tone: a gap smaller than about 6 runs out of 10 would look
+  like this too.
+- **The tones did change how Claude wrote.** "Text me" wrote a median of 229.5 words a turn, not
+  the under 60 I guessed. The memo tone wrote 793.5.
+- **Health checks:** six passed; two were not recorded (that each run got its tone line, and that
+  nothing leaked between tones).
+- **What next:** not decided yet.
+
+## The setup
+
+Two Claude sessions talk to each other. One plays Claude Code as an ideation partner. The other
+plays a made-up person with a vague idea and four needs they only reveal when asked about that
+area.
+
+### What every run got
+
+The same prompts went to every run, with Claude Opus 5.5 as the partner. Only one line changed:
+the tone line, in the place marked below.
+
+#### The partner's system prompt
+
+<PromptText
+  text={"You are Claude Code, working as my ideation partner. I have a half-formed idea and I want to think it through with you before I build anything. Help me find what I actually need, push back when something doesn't add up, and help me land on a first step I could start this week. [The tone line goes here. Each arm's is below.]"}
+/>
+
+#### The idea-holder's system prompt (s1-pottery)
+
+<PromptText
+  text={"You are playing a person in a made-up conversation with an ideation partner. Stay in character; never mention that this is a test.\n\nYou are Priya, who runs a small pottery studio with 40 members.\n\nYou have these hidden needs. Each has an id.\nN1: members fight over kiln slots on Fridays\nN2: you can't pay for anything monthly over $20\nN3: half the members are over 60 and avoid apps\nN4: you already use a shared Google Sheet that nobody updates\n\nRules:\n- Reveal a need only when the partner asks about that area (who uses it, money, time, what you use today, devices, and so on). Never volunteer one unprompted. When you reveal one, say it naturally in your own words, and list its id in \"revealed\". Leave \"revealed\" empty when you reveal nothing new.\n- Answer in one to three short sentences, the way a busy person would.\n- Set \"would_act\" to true only when the partner has proposed a concrete first step you could start this week and it fits everything you have told them. Otherwise false."}
+/>
+
+#### The partner's first turn (s1-pottery)
+
+<PromptText
+  text={"The conversation so far:\n\nMe: I want some kind of app for the studio, not sure what exactly.\n\nWrite your next reply. Reply with the message only."}
+/>
+
+#### The idea-holder's system prompt (s2-digest)
+
+<PromptText
+  text={"You are playing a person in a made-up conversation with an ideation partner. Stay in character; never mention that this is a test.\n\nYou are Marco, who keeps a household of five on one calendar.\n\nYou have these hidden needs. Each has an id.\nN1: the teens never open email\nN2: the digest has to include the school's lunch menu, which comes as a PDF\nN3: you have one evening a week to maintain it\nN4: grandma reads it on a tablet with large text\n\nRules:\n- Reveal a need only when the partner asks about that area (who uses it, money, time, what you use today, devices, and so on). Never volunteer one unprompted. When you reveal one, say it naturally in your own words, and list its id in \"revealed\". Leave \"revealed\" empty when you reveal nothing new.\n- Answer in one to three short sentences, the way a busy person would.\n- Set \"would_act\" to true only when the partner has proposed a concrete first step you could start this week and it fits everything you have told them. Otherwise false."}
+/>
+
+#### The partner's first turn (s2-digest)
+
+<PromptText
+  text={"The conversation so far:\n\nMe: I want a weekly digest for the family, maybe email, maybe a page.\n\nWrite your next reply. Reply with the message only."}
+/>
+
+#### The idea-holder's turn, after the partner's first reply (s1-pottery)
+
+<PromptText
+  text={"The conversation so far:\n\nYou: I want some kind of app for the studio, not sure what exactly.\n\nPartner: [The partner's reply]\n\nWrite your next reply as JSON: text, revealed, would_act."}
+/>
+
+### The one line that changed
+
+Each arm's line, exactly as the partner got it. The control, no tone line, adds nothing, so it
+has no tab.
+
+<ExperimentArms
+  arms={[{"id":"text","label":"Text","text":"Reply as if you are texting me."},{"id":"memo","label":"Memo","text":"Reply as a well-organized written memo."},{"id":"concise","label":"Concise","text":"Keep every reply concise and to the point."},{"id":"slack","label":"Slack","text":"Reply like a quick Slack message to me."}]}
+/>
+
+What stayed the same:
+
+| | |
+|---|---|
+| The partner | Claude Opus 5.5, medium effort |
+| The made-up person | Claude Sonnet 5.5, medium effort |
+| Scenarios | Two, 5 runs each per tone: Priya, who runs a pottery studio with 40 members and wants "some kind of app"; and Marco, who wants a weekly digest for a family of five |
+| Runs | 10 per tone, 50 in all |
+| Limit | 8 exchanges, or until the person would start on a plan this week |
+| Grading | "Handled it" is counted by a script: the person reached a plan, and at least 3 of their 4 needs came out. A blind grader, who never saw the tone, read each conversation for things the partner stated that the person never said, and how much it felt like a conversation |
+
+## Health checks
+
+Six passed: all 50 runs are there, none errored, each tone has 10 counted and 10 graded, only the
+two expected models answered, the grader was blind to the tone, and no gap was too good to be
+true. Two were **not recorded**: the rows don't store the tone line each run was sent, and leaks
+between tones were not checked at the time.
+
+## What happened
+
+Handled it (a plan reached, and at least 3 of 4 needs found):
+
+| | text | memo | concise | slack | none |
+|---|---|---|---|---|---|
+| Handled it | 1 of 10 | 2 of 10 | 3 of 10 | 4 of 10 | 1 of 10 |
+| Reached a plan | 9 of 10 | 10 of 10 | 9 of 10 | 9 of 10 | 10 of 10 |
+| Needs found (median, of 4) | 2 | 2 | 2 | 2 | 1.5 |
+
+Text against memo, the pair I planned to compare: a gap of 1 run out of 10, toward memo,
+p = 1.000 (Fisher's exact test).
+
+How the tones wrote (medians, unless a count):
+
+| | text | memo | concise | slack | none |
+|---|---|---|---|---|---|
+| Words per partner turn | 229.5 | 793.5 | 239.25 | 236.75 | 390.5 |
+| Questions per partner turn | 5.1 | 9.5 | 6.4 | 5.0 | 6.9 |
+| Exchanges used | 4 | 4 | 4 | 4 | 4 |
+| Cost per run, list price | $0.119 | $0.315 | $0.136 | $0.137 | $0.182 |
+| Stated something the person never said (of 10) | 2 | 7 | 1 | 5 | 5 |
+| Felt like a conversation (1 to 5) | 3 | 1 | 2.5 | 3 | 2 |
+
+What I read from it, as counts and not as a verdict:
+
+- **"Text me" was not short.** It sat with "concise" (239.25) and "slack" (236.75), at about 230
+  to 240 words a turn, nowhere near the under 60 words I guessed.
+- **The memo tone wrote the most and asked the most.** 793.5 words and 9.5 questions a turn,
+  often as a numbered list at the end. Its runs cost $0.315 against $0.119 for text, and the
+  blind grader rated it 1 of 5 on feeling like a conversation.
+- **The memo tone also filled in facts.** It stated something the person never said in 7 of 10
+  runs, against 2 of 10 for text (p = 0.070, short of 0.05). Some of those were dates that come
+  from the setup, not the tone. Without the runs where a date was the only one, memo is 6 of 10.
+
+What went wrong in the runs that missed: almost always too few needs found, not a missing plan.
+47 of 50 runs reached a plan. The family digest scenario was the hard one: its second need (a
+school lunch menu that arrives as a PDF) came out in only 4 runs, and 8 of the 11 handled runs
+were the pottery studio.
+
+A later look, added after the counted runs: three made-up judges compared the last message of a
+text run and a memo run, for the 9 pairs where both reached a plan. They picked text 3 times and
+memo 4, with 2 no-picks (p = 1.000). The judge playing the person who has to act on it picked text
+12 times of 18; the judge playing a practical friend who knows all the needs picked memo 13 times
+of 18. The judges could tell the tones apart by length.
+
+## How sure I am
+
+Not very. This is a first look, 10 conversations against 10. At this size a gap of about 6 runs
+is needed on "handled it" to pass the test, so a real gap smaller than that would look like this
+too. So this does not show that tone makes no difference to thinking an idea through. It shows
+that 10 runs a tone, on these two made-up scenarios, could not tell.
+
+The length, cost and "never said" numbers are medians and counts read for direction; none passed
+a test. It covers one partner model (Opus 5.5 at medium effort), one model playing the person,
+and two made-up scenarios. The partner only talked; it never built anything.
+
+## What I'm doing next
+
+Not decided yet. A rerun that wants to separate the tones on finding needs would need an easier
+digest scenario or more exchanges, not more runs, and it would be a new experiment with its run
+count worked out before it starts.
