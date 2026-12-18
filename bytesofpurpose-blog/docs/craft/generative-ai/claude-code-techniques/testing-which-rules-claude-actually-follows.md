@@ -7,7 +7,7 @@ usefulness: 3 # 1 to 5: how much a typical Claude Code user gets from it; the si
 sidebar_position: 15.8
 authors: [oeid]
 tags: [claude-code, ai, productivity, evals, claude-md]
-draft: true
+draft: false
 questions:
   - How do I know which lines of my CLAUDE.md or skill Claude actually follows?
   - How do I test a CLAUDE.md rule with claude -p?
