@@ -7,7 +7,7 @@ usefulness: 3 # 1 to 5: how much a typical Claude Code user gets from it; the si
 sidebar_position: 15.6
 authors: [oeid]
 tags: [claude-code, ai, productivity, monitors, code-review]
-draft: true
+draft: false
 questions:
   - How do I get Claude to keep watching something instead of checking once?
   - Can one Claude Code session review another session's pull request without me passing messages?

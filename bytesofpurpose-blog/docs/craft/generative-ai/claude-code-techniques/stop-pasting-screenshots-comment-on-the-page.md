@@ -8,7 +8,7 @@ sidebar_position: 15.55
 authors: [oeid]
 tags: [claude-code, ai, productivity, monitors, feedback]
 image: /img/claude-code/stop-pasting-screenshots-comment-on-the-page.png
-draft: true
+draft: false
 questions:
   - How do I stop pasting screenshots into Claude to say what's wrong with a page?
   - What is a Claude Code monitor, and what can it watch?
@@ -115,11 +115,10 @@ a session, and that is a different feature from Monitor
 
 ## Set it up
 
-My version lives in the development-manager plugin in my Claude Code plugin marketplace: one skill
-adds the comment button and the watcher to a repo, and another is the routine Claude follows for each
-comment. [link to the plugin goes here]
+My version lives in a plugin of my own: one skill adds the comment button and the watcher to a repo,
+and another is the routine Claude follows for each comment.
 
-To build your own instead, [Commenting on Your Own Pages](/craft/generative-ai/claude-code-techniques/commenting-on-your-own-pages)
+To build your own, [Commenting on Your Own Pages](/craft/generative-ai/claude-code-techniques/commenting-on-your-own-pages)
 has one prompt that builds all three pieces, and what happened when I tested it in a fresh session.
 Then, at the start of each session, ask Claude:
 
