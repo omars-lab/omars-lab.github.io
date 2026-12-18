@@ -8,7 +8,7 @@ sidebar_position: 15.5
 authors: [oeid]
 tags: [claude-code, ai, productivity, web-development, feedback]
 image: /img/claude-code/commenting-on-your-own-pages.png
-draft: true
+draft: false
 questions:
   - How do I give Claude Code feedback on a web page without describing it in chat?
   - Can Claude Code react to comments I leave on a local page?
@@ -158,9 +158,6 @@ and said which.
 ## Related
 
 - [Claude Code Techniques](/craft/generative-ai/claude-code-techniques): the other pages in this set.
-- [Looking at the Page Before Reading the CSS](/craft/generative-ai/claude-code-techniques/looking-at-the-page-before-reading-the-css):
-  this builds on it. A comment points Claude at the element; looking at the page shows what's wrong
-  with it.
-- [Testing a Hook in a Throwaway Session](/craft/generative-ai/claude-code-techniques/testing-a-hook-in-a-throwaway-session):
-  another way to have a session react to something without you typing.
+- [Comment on the Page Instead of Pasting Screenshots](/craft/generative-ai/claude-code-techniques/stop-pasting-screenshots-comment-on-the-page):
+  the tip this page sets up, with a Claude Code monitor waking the session on each comment.
 - This page goes with a post in my "How I Used Claude Today" series on LinkedIn.

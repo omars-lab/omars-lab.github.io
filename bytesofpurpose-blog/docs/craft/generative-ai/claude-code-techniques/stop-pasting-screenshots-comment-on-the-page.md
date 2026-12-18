@@ -8,7 +8,7 @@ sidebar_position: 15.55
 authors: [oeid]
 tags: [claude-code, ai, productivity, monitors, feedback]
 image: /img/claude-code/stop-pasting-screenshots-comment-on-the-page.png
-draft: true
+draft: false
 questions:
   - How do I stop pasting screenshots into Claude to say what's wrong with a page?
   - What is a Claude Code monitor, and what can it watch?
@@ -75,8 +75,9 @@ picture and the code at that line. Then it turned the Gallery's checkboxes into 
 fill in when they're on, committed the change, replied on the thread with an after picture, and
 closed it. **About five minutes** passed from my comment to the closed thread.
 
-**Since October 19 I've left 452 comment threads on my own hub, and 357 are fixed and closed**
-(counted December 16, 2026).
+**Since mid-October I've left 987 comments on local pages across 16 of my repos.** 933 of them came
+with their own picture of the element, so those are 933 screenshots I never had to take, and 761 are
+already fixed and closed (counted December 17, 2026, from the comment files in each repo).
 
 ## What others do with monitors
 
@@ -114,11 +115,10 @@ a session, and that is a different feature from Monitor
 
 ## Set it up
 
-My version lives in the development-manager plugin in my Claude Code plugin marketplace: one skill
-adds the comment button and the watcher to a repo, and another is the routine Claude follows for each
-comment. [link to the plugin goes here]
+My version lives in a plugin of my own: one skill adds the comment button and the watcher to a repo,
+and another is the routine Claude follows for each comment.
 
-To build your own instead, [Commenting on Your Own Pages](/craft/generative-ai/claude-code-techniques/commenting-on-your-own-pages)
+To build your own, [Commenting on Your Own Pages](/craft/generative-ai/claude-code-techniques/commenting-on-your-own-pages)
 has one prompt that builds all three pieces, and what happened when I tested it in a fresh session.
 Then, at the start of each session, ask Claude:
 
