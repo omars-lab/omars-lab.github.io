@@ -1,6 +1,6 @@
 ---
 title: 'One Cue for Each Thing Claude Writes'
-description: 'A cheat sheet of short cues, one per kind of writing, each kept in its own skill. Which cues I measured, and which I am still testing.'
+description: 'A cheat sheet of short cues, one per kind of writing, each kept in its own skill. Which cues I measured, which put the most important thing first, and when to use each.'
 slug: /generative-ai/claude-code-techniques/one-cue-for-each-thing-claude-writes
 kind: reference
 usefulness: 4 # 1 to 5: how much a typical Claude Code user gets from it; the sidebar follows it
@@ -11,6 +11,7 @@ draft: true
 questions:
   - Is there one word that makes Claude write shorter replies?
   - Does telling Claude to "text me" work better than "be concise"?
+  - Which cue makes Claude put the most important thing first?
   - Where should a writing cue live in Claude Code, an output style or a skill?
 image: /img/claude-code/one-cue-for-each-thing-claude-writes.png
 ---
@@ -18,14 +19,18 @@ image: /img/claude-code/one-cue-for-each-thing-claude-writes.png
 ## The word I was hunting for
 
 In one session, Claude writes a reply to me, a commit, a pull request and a LinkedIn post. I kept
-looking for the one word that would make all of it shorter and easier to read. My bet was "text me".
+looking for the one word that would make all of it easier to read. My bet was "text me".
 
-So I tested it. On **3 Claude models**, with **30 replies per cue**, "text me" did no better than
-"be concise". One cue stood apart: "One line." put the answer in the first sentence **29 times out
-of 30**.
+"Text me" was never about short. A good text puts the one thing you need to know first, then the
+rest in the order you need it. No warm-up, no backstory before the point.
+
+So I tested it. On **3 Claude models**, with **30 replies per cue**, the words "text me" did not get
+that order. On a status reply, the cues that name the order did: "Point first." moved the key
+warning ahead of the side detail in **8 of 15** replies, "Text me." in **1 of 15**. And "One line."
+put the answer in the first sentence **29 times out of 30**.
 
 That changed the question. There is no one word. Each kind of writing has its own reader, so each
-gets its own short cue.
+gets its own short cue, and the cue should name the shape you want, not the channel.
 
 ## The idea
 
@@ -120,10 +125,58 @@ gap of about **6 of 10** would show, so these could not be told apart. Length di
 **794** told to write a memo. The memo tone also stated things the person never said in **7 of 10**
 runs, against **2 of 10** for text (p = 0.07, short of the usual 0.05).
 
+**The order check, added after both experiments.** I asked a second question of the same saved
+replies, with no new runs: is the most important thing first, and does the rest follow in order? A
+blind grader (Claude Sonnet) read every reply again; Claude Opus graded a fifth of them to check it,
+and the two gave the same answer on **88% to 100%** of the replies they both read, depending on the question. Because I asked after
+seeing the results, this is a first look, not a test.
+
+| Arm | Answer first (of 30) | Key warning before side detail, status reply (of 15) | Brainstorm messages that open with the point |
+|---|---|---|---|
+| "One line." | 30 | **10** | not tested |
+| "Point first." | 30 | **8** | not tested |
+| "BLUF." | 30 | 7 | not tested |
+| "Be concise." | 30 | 1 | **10 of 43** |
+| "Text me." | 30 | 1 | **1 of 43** |
+| No cue | 30 | 0 | 6 of 43 |
+
+- **Answer first was not the hard part.** Almost every cue put the answer in the first sentence
+  (**30 of 30**), even no cue. Only "Voicemail." (**14 of 30**) opened with a greeting.
+- **What comes next is where cues differed.** On the status reply, the warning that changes what the
+  reader does (one export was never checked) came before the side detail in **10 of 15** "one line"
+  replies and **8 of 15** "point first", against **1 of 15** for "text me" and "be concise". Most
+  replies told the fix in the log's time order: cause, fix, tests, review, then the warning. Looked
+  at, not tested: "text me" against "point first" is p = 0.014, one comparison of many.
+- **In a brainstorm, "text me" opened with a reaction.** Told to text, Claude opened **1 of 43**
+  messages with its point ("Love it", "Ooh fun" came first). "Be concise" did it in **10 of 43**.
+  No tone put the first step at the top of its plan message (**0 of 50**).
+
+So the order I mean by "text me" is real, but those two words did not ask for it. The cues that name
+the shape got closer.
+
 So row 2's "Be concise." is a lean, not a win. It was shorter than no cue in both experiments, and on
 the ideas task it answered first in **15 of 15** replies, level with "One line." (which was
 shorter). Picking "be concise" over "one line" for chat is my choice, since a chat turn often needs
 more than one line; the runs didn't test that. For row 1, "One line." is the clear lead.
+
+## When to use each style
+
+Each line says where it comes from. **Data** is a count from the runs above, and every one is a
+first look. **My reading** is my judgment; nothing tested it. Nobody tested "explain something" or "a
+handoff", so those are my reading.
+
+| Situation | Use | Why |
+|---|---|---|
+| Brainstorming or thinking an idea through | "Be concise." | **Data:** it led with the point most often (**10 of 43** messages) and said something the person never said in **1 of 10** runs. "Text me" felt more like a chat but buried the point; a memo ran **794 words a turn** and said something the person never said in **7 of 10**. |
+| A status reply ("is it fixed?") | "One line." or "Point first." | **Data:** answer first in **29 of 30** ("one line"), and the key warning ahead of side detail in **10** and **8 of 15**. |
+| A decision with reasons | "One line." or "BLUF." | **Data:** every cue but "Voicemail." stated the choice first in **15 of 15** (a filler note, "Good morning.", slipped to 13); "one line" kept the reasons in order most often (**13 of 15**, tied with "Between meetings."), "Slack message." least (**6 of 15**). |
+| Explaining something | A memo, point first | **My reading:** length and headings earn their place when someone reads it later. Memo was only tested in a brainstorm, where it hurt. |
+| A handoff to someone new | "BLUF." or "Point first." | **My reading:** a handoff is a status reply for a stranger, so the same order should help. |
+| A warm, back-and-forth chat | "Text me." | **Data:** it felt more like a conversation than a memo (**3 against 1** out of 5). **My reading:** use it for the tone, not for the order. |
+| Anything written | Not "Voicemail." | **Data:** it opened with a greeting; the answer was first in only **14 of 30**. |
+
+To get what I meant by "text me", I now say it outright: "Point first, then the rest in the order I
+need it."
 
 ## Set it up
 
@@ -160,8 +213,8 @@ This part is my reasoning from Claude Code's docs, not something these runs test
   session-wide style can't promise.
 - **A short cue is easy to test.** Two to six words in one place can be swapped and measured, the
   way rows 1 and 2 were.
-- **Testing keeps it honest.** My favourite cue didn't stand out. Without the test, it would be on
-  this page as a rule.
+- **Testing keeps it honest.** My favourite cue didn't stand out, and the order check showed why: it
+  named a channel, not the order I wanted. Without the test, it would be on this page as a rule.
 
 ## Related
 
