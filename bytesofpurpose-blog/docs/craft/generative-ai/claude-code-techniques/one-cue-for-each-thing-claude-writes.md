@@ -73,7 +73,7 @@ Two experiments measured rows 1 and 2. Read them as a first look, with these lim
   "Reply in a single line."). The names below label the arm, not the exact words.
 - **A model graded.** A blind grader (Claude Sonnet) read each reply and said whether its first
   sentence answered the question. I picked that measure after a small pilot run, before the counted
-  runs, and no person checked its calls.
+  runs. I read only a sample of replies by hand.
 
 **The cue experiment.** There were 14 arms, from "Text me." to no cue at all. Each arm got
 **30 replies**: 5 runs on each of **3 models** (Haiku, Sonnet and Opus) and **2 tasks**. One task
@@ -90,9 +90,9 @@ digest. The grader also flagged replies that said something the made-up log didn
 
 - **"Text me" and "be concise" could not be told apart.** It was 13 of 30 against 20 of 30
   (p = 0.119), leaning toward "be concise". With 30 replies each, these runs could only spot a gap
-  of about **10 of 30**, and this gap was 7. The 95% range for the gap runs from about **48 points
-  in favour of "be concise" to 1 point in favour of "text me"**, so a real lead for "be concise" is
-  possible.
+  of about **10 of 30**, and this gap was 7. By my own rough calculation, the 95% range for the gap
+  runs from about **48 points in favour of "be concise" to 1 point in favour of "text me"**, so a
+  real lead for "be concise" is possible.
 - **"Text me" ran shorter than no cue** (**200 words against 251**), and longer than "be concise"
   (**179**). Word counts are averages, read for direction, not tested.
 - **"One line." stood apart**: **29 of 30** first sentences answered, **89 words** on average, and
@@ -111,8 +111,10 @@ gap of about **6 of 10** would show, so these could not be told apart. Length di
 **794** told to write a memo. The memo tone also stated things the person never said in **7 of 10**
 runs, against **2 of 10** for text (p = 0.07, short of the usual 0.05).
 
-So row 2's "Be concise." is a lean, not a win: shorter than no cue in both experiments, and no cue I
-tried beat it clearly in chat. For row 1, "One line." is the clear lead.
+So row 2's "Be concise." is a lean, not a win. It was shorter than no cue in both experiments, and on
+the ideas task it answered first in **15 of 15** replies, level with "One line." (which was
+shorter). Picking "be concise" over "one line" for chat is my choice, since a chat turn often needs
+more than one line; the runs didn't test that. For row 1, "One line." is the clear lead.
 
 ## Set it up
 
