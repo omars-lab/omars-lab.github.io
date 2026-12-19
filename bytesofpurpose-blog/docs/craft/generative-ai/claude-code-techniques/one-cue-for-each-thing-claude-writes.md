@@ -24,10 +24,12 @@ looking for the one word that would make all of it easier to read. My bet was "t
 "Text me" was never about short. A good text puts the one thing you need to know first, then the
 rest in the order you need it. No warm-up, no backstory before the point.
 
-So I tested it. On **3 Claude models**, with **30 replies per cue**, the words "text me" did not get
-that order. On a status reply, the cues that name the order did: "Point first." moved the key
-warning ahead of the side detail in **8 of 15** replies, "Text me." in **1 of 15**. And "One line."
-put the answer in the first sentence **29 times out of 30**.
+So I tested it on **3 Claude models**, with **30 replies per cue**. "Text me" did no better than
+"be concise", and "One line." gave the answer and the change in the first sentence **29 times out of
+30**. A later look at the same replies asked about order. On a status reply, the cues that name the
+order leaned my way: "Point first." put the key warning ahead of the side detail in **8 of 15**
+replies, "Text me." in **1 of 15**. That look came after the results, so it is a lean, not a
+finding.
 
 That changed the question. There is no one word. Each kind of writing has its own reader, so each
 gets its own short cue, and the cue should name the shape you want, not the channel.
@@ -141,18 +143,21 @@ seeing the results, this is a first look, not a test.
 | No cue | 30 | 0 | 6 of 43 |
 
 - **Answer first was not the hard part.** Almost every cue put the answer in the first sentence
-  (**30 of 30**), even no cue. Only "Voicemail." (**14 of 30**) opened with a greeting.
+  (**30 of 30**), even no cue. Only "Voicemail." (**14 of 30**) opened with a greeting. This is a
+  looser bar than the table above, which also wanted the change (the commit) in that first sentence.
 - **What comes next is where cues differed.** On the status reply, the warning that changes what the
   reader does (one export was never checked) came before the side detail in **10 of 15** "one line"
   replies and **8 of 15** "point first", against **1 of 15** for "text me" and "be concise". Most
-  replies told the fix in the log's time order: cause, fix, tests, review, then the warning. Looked
-  at, not tested: "text me" against "point first" is p = 0.014, one comparison of many.
+  replies told the fix in the log's time order: cause, fix, tests, review, then the warning. "Point
+  first" and "BLUF" kept the side detail and moved the warning up; half of the "one line" count
+  came from leaving the side detail out. Looked at, not tested: "text me" against "point first" is
+  p = 0.014, one comparison of many.
 - **In a brainstorm, "text me" opened with a reaction.** Told to text, Claude opened **1 of 43**
-  messages with its point ("Love it", "Ooh fun" came first). "Be concise" did it in **10 of 43**.
-  No tone put the first step at the top of its plan message (**0 of 50**).
+  messages with its point ("Love it", "Ooh fun" came first). "Be concise" did it in **10 of 43**,
+  spread over 5 of its 10 conversations.
 
 So the order I mean by "text me" is real, but those two words did not ask for it. The cues that name
-the shape got closer.
+the shape leaned closer.
 
 So row 2's "Be concise." is a lean, not a win. It was shorter than no cue in both experiments, and on
 the ideas task it answered first in **15 of 15** replies, level with "One line." (which was
@@ -167,11 +172,11 @@ handoff", so those are my reading.
 
 | Situation | Use | Why |
 |---|---|---|
-| Brainstorming or thinking an idea through | "Be concise." | **Data:** it led with the point most often (**10 of 43** messages) and said something the person never said in **1 of 10** runs. "Text me" felt more like a chat but buried the point; a memo ran **794 words a turn** and said something the person never said in **7 of 10**. |
-| A status reply ("is it fixed?") | "One line." or "Point first." | **Data:** answer first in **29 of 30** ("one line"), and the key warning ahead of side detail in **10** and **8 of 15**. |
-| A decision with reasons | "One line." or "BLUF." | **Data:** every cue but "Voicemail." stated the choice first in **15 of 15** (a filler note, "Good morning.", slipped to 13); "one line" kept the reasons in order most often (**13 of 15**, tied with "Between meetings."), "Slack message." least (**6 of 15**). |
+| Brainstorming or thinking an idea through | "Be concise." | **Data:** it led with the point most often (**10 of 43** messages, in 5 of 10 conversations) and said something the person never said in **1 of 10** runs. "Text me" felt more like a chat but buried the point; a memo ran **794 words a turn** and said something the person never said in **7 of 10**. |
+| A status reply ("is it fixed?") | "One line." or "Point first." | **Data:** the answer and the change in the first sentence in **29 of 30** ("one line"), and the key warning ahead of side detail in **10** and **8 of 15** (half of the "one line" count by leaving the detail out). |
+| A decision with reasons | "One line." | **Data:** every cue but "Voicemail." stated the choice first in **15 of 15** (a filler note, "Good morning.", slipped to 13); "one line" kept the reasons in order most often (**13 of 15**, tied with "Between meetings."), "Slack message." least (**6 of 15**). **My reading:** "BLUF." should fit too, but it was level with no cue here. |
 | Explaining something | A memo, point first | **My reading:** length and headings earn their place when someone reads it later. Memo was only tested in a brainstorm, where it hurt. |
-| A handoff to someone new | "BLUF." or "Point first." | **My reading:** a handoff is a status reply for a stranger, so the same order should help. |
+| A handoff to someone new | "BLUF." or "Point first." | **My reading:** a handoff is a status reply for a stranger, so the order that leaned better on the status reply should help. |
 | A warm, back-and-forth chat | "Text me." | **Data:** it felt more like a conversation than a memo (**3 against 1** out of 5). **My reading:** use it for the tone, not for the order. |
 | Anything written | Not "Voicemail." | **Data:** it opened with a greeting; the answer was first in only **14 of 30**. |
 
