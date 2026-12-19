@@ -7,7 +7,7 @@ usefulness: 4 # 1 to 5: how much a typical Claude Code user gets from it; the si
 sidebar_position: 15.1
 authors: [oeid]
 tags: [claude-code, ai, productivity, writing, skills]
-draft: true
+draft: false
 questions:
   - Is there one word that makes Claude write shorter replies?
   - Does telling Claude to "text me" work better than "be concise"?
