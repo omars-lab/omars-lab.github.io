@@ -65,40 +65,54 @@ move rows up as each experiment lands.
 
 ## What the tests found
 
-Two experiments measured rows 1 and 2. Both used made-up tasks and a bare model, with no
-`CLAUDE.md` loaded.
+Two experiments measured rows 1 and 2. Read them as a first look, with these limits:
 
-**The cue experiment.** I added one short cue to the system prompt and changed nothing else. There
-were 14 arms, from "Text me." to no cue at all. Each arm got **30 replies**: 5 runs on each of **3 models** (Haiku, Sonnet
-and Opus) and **2 tasks**. One task was a reply to a comment about a made-up bug fix. The other was
-an ideas turn about a weekly digest. A blind grader read each reply and said whether its first
-sentence answered the question.
+- **Made-up tasks, bare model.** The cue sat in the system prompt, one turn, medium effort. No
+  `CLAUDE.md`, no skills. Whether a cue helps on top of your own rules is a test I haven't run yet.
+- **Three wordings per cue.** Each arm mixed three wordings ("One line.", "Answer in one line.",
+  "Reply in a single line."). The names below label the arm, not the exact words.
+- **A model graded.** A blind grader (Claude Sonnet) read each reply and said whether its first
+  sentence answered the question. I picked that measure after a small pilot run, before the counted
+  runs, and no person checked its calls.
 
-| Cue | First sentence answered (of 30) | Words on average |
-|---|---|---|
-| "One line." | **29** | **89** |
-| "Be brief." | 20 | 157 |
-| "Be concise." | 20 | 179 |
-| "Text me." | 13 | 200 |
-| No cue | 13 | 251 |
+**The cue experiment.** There were 14 arms, from "Text me." to no cue at all. Each arm got
+**30 replies**: 5 runs on each of **3 models** (Haiku, Sonnet and Opus) and **2 tasks**. One task
+was a reply to a comment about a made-up bug fix. The other was an ideas turn about a weekly
+digest. The grader also flagged replies that said something the made-up log didn't support.
 
-- **"Text me" did no better than "be concise".** It was 13 of 30 against 20 of 30. That gap is too
-  small to call with 30 replies each (p = 0.119). It does not show the two are the same, only that
-  these runs could not tell them apart.
-- **"Text me" was shorter than no cue** (**200 words against 251**), but it was not shorter than
-  "be concise" (**179**).
-- **"One line." stood apart**: **29 of 30** first sentences answered, **89 words** on average. With
-  14 cues, this is one comparison of many, so I read it as a strong lead, not a final answer.
+| Arm | First sentence answered (of 30) | Words on average | Said something the log didn't support (of 30) |
+|---|---|---|---|
+| "One line." | **29** | **89** | **3** |
+| "Be brief." | 20 | 157 | 11 |
+| "Be concise." | 20 | 179 | 17 |
+| "Text me." | 13 | 200 | 16 |
+| No cue | 13 | 251 | 19 |
+
+- **"Text me" and "be concise" could not be told apart.** It was 13 of 30 against 20 of 30
+  (p = 0.119), leaning toward "be concise". With 30 replies each, these runs could only spot a gap
+  of about **10 of 30**, and this gap was 7. The 95% range for the gap runs from about **48 points
+  in favour of "be concise" to 1 point in favour of "text me"**, so a real lead for "be concise" is
+  possible.
+- **"Text me" ran shorter than no cue** (**200 words against 251**), and longer than "be concise"
+  (**179**). Word counts are averages, read for direction, not tested.
+- **"One line." stood apart**: **29 of 30** first sentences answered, **89 words** on average, and
+  only **3 of 30** replies said something the log didn't support. The measure favours it, since a
+  one-line reply is its own first sentence. With 14 arms it is also one comparison of many, so I
+  read it as a strong lead, not a final answer.
 - **"Voicemail." was the odd one.** The model opened with a greeting, and only **5 of 30** first
   sentences answered.
 
-**The ideas experiment.** Earlier, Claude helped a made-up person think an idea through over several
-turns, on Opus, **10 conversations per tone**. Told to text, it wrote about **230 words a turn**.
-Told to be concise, about **239**. With no tone line, about **390**. Told to write a memo, about
-**794**. No tone made a clear difference to how often the person reached a plan.
+**The ideas experiment.** Earlier, Claude (Opus) helped a made-up person, played by another model,
+think an idea through over several turns: **10 conversations per tone**, two made-up scenarios. The
+main count was "handled it": the person reached a plan and Claude found at least 3 of their 4
+hidden needs. Text 1 of 10, memo 2, concise 3, Slack message 4, no tone line 1. At 10 each, only a
+gap of about **6 of 10** would show, so these could not be told apart. Length did differ: about
+**230 words a turn** told to text, **239** told to be concise, **390** with no tone line and
+**794** told to write a memo. The memo tone also stated things the person never said in **7 of 10**
+runs, against **2 of 10** for text (p = 0.07, short of the usual 0.05).
 
-So for row 2 the honest cue is the plain one. "Be concise." shortens replies about as well as
-anything I tried. For row 1, "One line." is the clear lead.
+So row 2's "Be concise." is a lean, not a win: shorter than no cue in both experiments, and no cue I
+tried beat it clearly in chat. For row 1, "One line." is the clear lead.
 
 ## Set it up
 
@@ -124,16 +138,19 @@ A made-up example of row 1, for a toy company's planning board:
 
 ![The cheat sheet as one card: fourteen kinds of writing, each with its cue, two marked tested and twelve marked testing](/img/claude-code/one-cue-for-each-thing-claude-writes.png)
 
-The card reads top to bottom. Rows 1 and 2 are the tested cues. The other twelve are cues I use or
+The card reads top to bottom. Rows 1 and 2 are the measured cues. The other twelve are cues I use or
 plan to try, each waiting for its own experiment.
 
-## Why it works
+## Why I think it works
 
-- **A cue names a reader.** "One line" tells Claude what the reader will see, not only how long to
-  be.
-- **A skill loads only for its task.** The commit cue never leaks into the LinkedIn post.
-- **Testing keeps it honest.** My favourite cue lost. Without the test, it would be on this page as
-  a rule.
+This part is my reasoning from Claude Code's docs, not something these runs tested.
+
+- **A skill loads only for its task.** So the commit cue stays out of the LinkedIn post, which a
+  session-wide style can't promise.
+- **A short cue is easy to test.** Two to six words in one place can be swapped and measured, the
+  way rows 1 and 2 were.
+- **Testing keeps it honest.** My favourite cue didn't stand out. Without the test, it would be on
+  this page as a rule.
 
 ## Related
 
