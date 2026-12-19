@@ -63,6 +63,15 @@ move rows up as each experiment lands.
 | 13 | A label in an app | "Say what it opens." | A word or two; every number carries its noun. | Testing |
 | 14 | Family trip page | "As a parent would say it." | Write the label as a parent would say it, then shorten it; weekday on dates. | Testing |
 
+### Under every cue: ASD-STE100
+
+One rule sits under all fourteen cues: "Write to ASD-STE100." ASD-STE100 is Simplified Technical
+English, the controlled English that aircraft maintenance manuals are written in. It asks for short
+sentences, one instruction per sentence, active voice, and one word for one meaning. Claude knows
+the standard by name, so two words stand in for a whole style guide. The cue above each row still
+picks the shape (one line, a question first, numbered arrows); ASD-STE100 keeps the words plain
+inside that shape. It is **Testing**: no experiment here has measured it yet.
+
 ## What the tests found
 
 Two experiments measured rows 1 and 2. Read them as a first look, with these limits:
