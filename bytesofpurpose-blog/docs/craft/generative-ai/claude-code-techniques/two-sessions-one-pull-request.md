@@ -94,7 +94,22 @@ primitive"), [#29359](https://github.com/openai/codex/issues/29359),
 and [#67711](https://github.com/openai/codex/issues/67711) ("scheduled 88 wakes for hourly work, 81
 with nothing due").
 
-## What others publish
+## Other uses of monitors
+
+A review loop is only one use. These come up most in what others have written:
+
+| Watch | What Claude does | Source |
+|---|---|---|
+| An app's log, filtered to errors | Looks into each error as it shows up | [Wmedia](https://wmedia.es/en/tips/claude-code-monitor-tool-event-driven) |
+| A long test run | Starts on the first failure while the other tests are still running | [Pilot Shell](https://pilot-shell.com/blog/monitor) |
+| A dev server | Fixes a crash the moment it happens | [Claude Code, week 15](https://code.claude.com/docs/en/whats-new/2026-w15) |
+| A dev server starting up | Waits for "Ready in", then runs the end-to-end tests | [Wmedia](https://wmedia.es/en/tips/claude-code-monitor-tool-event-driven) |
+| A PR's CI | Tells you when it goes green or red | [Wmedia](https://wmedia.es/en/tips/claude-code-monitor-tool-event-driven) |
+
+Filter for failures as well as success. A watch that only looks for "passed" says nothing when the run
+crashes.
+
+## Review loops others publish
 
 The closest public setup I found is the **`watch-pr` skill** in the claude-elixir-phoenix plugin. Its
 `--codex` mode posts `@codex review` on the PR, a monitor waits for Codex's review, and Claude fixes,
@@ -166,4 +181,6 @@ fixes until it's green" ([Week 15 what's new](https://code.claude.com/docs/en/wh
 - [Nunc on dev.to](https://dev.to/nunc/i-made-claude-code-and-codex-argue-about-my-code-until-they-agreed-1pkd)
 - [ralph-lisa-loop on dev.to](https://dev.to/yw1975/after-2-years-of-ai-assisted-coding-i-automated-the-one-thing-that-actually-improved-quality-ai-2njh)
 - [claudefa.st: Monitor](https://claudefa.st/blog/guide/mechanics/monitor)
+- [Wmedia: Monitor tool](https://wmedia.es/en/tips/claude-code-monitor-tool-event-driven)
+- [Pilot Shell: Monitor](https://pilot-shell.com/blog/monitor)
 - The rest of the product docs are linked in the table above.
