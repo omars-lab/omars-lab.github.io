@@ -29,6 +29,28 @@
   ],
   "buckets": [
     {
+      "id": "job-frontend",
+      "name": "Frontend Engineering",
+      "lane": "skills",
+      "what": "Builds the part people see and press.",
+      "when": "You are building or fixing a screen.",
+      "links": [
+        "agent-apps"
+      ],
+      "icon": "panels-top-left"
+    },
+    {
+      "id": "job-backend",
+      "name": "Backend Engineering",
+      "lane": "skills",
+      "what": "Works on APIs, databases and payments.",
+      "when": "The work is behind the screen.",
+      "links": [
+        "agent-apps"
+      ],
+      "icon": "server"
+    },
+    {
       "id": "job-design",
       "name": "Design",
       "lane": "skills",
@@ -40,30 +62,41 @@
       "icon": "palette"
     },
     {
-      "id": "job-frontend",
-      "name": "Frontend",
+      "id": "job-marketing",
+      "name": "Marketing",
       "lane": "skills",
-      "what": "Builds the part people see and press.",
-      "when": "You are building or fixing a screen.",
+      "what": "Gets the right people to notice, click and sign up.",
+      "when": "The thing is good and nobody knows about it.",
       "links": [
         "agent-apps"
       ],
-      "icon": "panels-top-left"
+      "icon": "megaphone"
     },
     {
-      "id": "job-backend",
-      "name": "Backend and data",
+      "id": "job-content",
+      "name": "Content Creation",
       "lane": "skills",
-      "what": "Works on APIs, databases and payments.",
-      "when": "The work is behind the screen.",
+      "what": "Cuts video, adds voice, builds 3D scenes and cleans up writing.",
+      "when": "You need a demo, a clip, a voiceover or a post.",
       "links": [
         "agent-apps"
       ],
-      "icon": "server"
+      "icon": "clapperboard"
+    },
+    {
+      "id": "job-product",
+      "name": "Product Management",
+      "lane": "skills",
+      "what": "Turns a rough idea into a plan, then tracks it.",
+      "when": "You are about to build before you have thought it through.",
+      "links": [
+        "agent-apps"
+      ],
+      "icon": "list-checks"
     },
     {
       "id": "job-testing",
-      "name": "Testing and code review",
+      "name": "Testing and QA",
       "lane": "skills",
       "what": "Tests the work, finds bugs and reviews changes.",
       "when": "You want proof that it works, not a promise.",
@@ -85,7 +118,7 @@
     },
     {
       "id": "job-cloud",
-      "name": "Cloud and deploy",
+      "name": "Cloud and DevOps",
       "lane": "skills",
       "what": "Puts things live and keeps them running.",
       "when": "It runs on your laptop and needs to run for everyone.",
@@ -96,7 +129,7 @@
     },
     {
       "id": "job-ml",
-      "name": "Data science and AI training",
+      "name": "Data Science",
       "lane": "skills",
       "what": "Works with datasets, notebooks and models.",
       "when": "The question is in the data.",
@@ -106,52 +139,8 @@
       "icon": "chart-line"
     },
     {
-      "id": "job-video",
-      "name": "Video, audio and 3D",
-      "lane": "skills",
-      "what": "Cuts video, adds voice and captions, builds 3D scenes.",
-      "when": "You need a demo, a clip or a voiceover.",
-      "links": [
-        "agent-apps"
-      ],
-      "icon": "clapperboard"
-    },
-    {
-      "id": "job-documents",
-      "name": "Documents and slides",
-      "lane": "skills",
-      "what": "Makes real Word, Excel, PowerPoint and PDF files.",
-      "when": "Someone will open it in Office.",
-      "links": [
-        "agent-apps"
-      ],
-      "icon": "file-text"
-    },
-    {
-      "id": "job-writing",
-      "name": "Writing and marketing",
-      "lane": "skills",
-      "what": "Drafts and sharpens words people will read.",
-      "when": "The words have to win someone over.",
-      "links": [
-        "agent-apps"
-      ],
-      "icon": "pen-line"
-    },
-    {
-      "id": "job-planning",
-      "name": "Planning and project work",
-      "lane": "skills",
-      "what": "Turns a rough idea into a plan, then tracks it.",
-      "when": "You are about to build before you have thought it through.",
-      "links": [
-        "agent-apps"
-      ],
-      "icon": "list-checks"
-    },
-    {
       "id": "job-research",
-      "name": "Research and notes",
+      "name": "Research",
       "lane": "skills",
       "what": "Finds what is current, and keeps what you learn.",
       "when": "The model's own knowledge may be out of date.",
@@ -159,6 +148,17 @@
         "agent-apps"
       ],
       "icon": "book-open"
+    },
+    {
+      "id": "job-documents",
+      "name": "Office Documents",
+      "lane": "skills",
+      "what": "Makes real Word, Excel, PowerPoint and PDF files.",
+      "when": "Someone will open it in Office.",
+      "links": [
+        "agent-apps"
+      ],
+      "icon": "file-text"
     },
     {
       "id": "chat",
@@ -1438,29 +1438,36 @@
       "icon": "mark-jupyter.svg"
     },
     {
+      "name": "Humanizer",
+      "bucket": "job-content",
+      "kind": "skill",
+      "site": "https://github.com/blader/humanizer",
+      "line": "Takes the AI habits out of a text."
+    },
+    {
       "name": "Remotion skills",
-      "bucket": "job-video",
+      "bucket": "job-content",
       "kind": "skill",
       "site": "https://github.com/remotion-dev/skills",
       "line": "Makes videos with React code."
     },
     {
       "name": "HyperFrames",
-      "bucket": "job-video",
+      "bucket": "job-content",
       "kind": "skill",
       "site": "https://github.com/heygen-com/hyperframes",
       "line": "An open source video editor for agents: write HTML, get an MP4."
     },
     {
       "name": "Video Shotcraft",
-      "bucket": "job-video",
+      "bucket": "job-content",
       "kind": "skill",
       "site": "https://github.com/Vincentwei1021/video-shotcraft",
       "line": "Product promo videos built from ready shot recipes."
     },
     {
       "name": "Transcribe",
-      "bucket": "job-video",
+      "bucket": "job-content",
       "kind": "skill",
       "site": "https://github.com/openai/skills/tree/HEAD/skills/.curated/transcribe",
       "line": "Turns speech into text, with who said what.",
@@ -1468,7 +1475,7 @@
     },
     {
       "name": "Speech",
-      "bucket": "job-video",
+      "bucket": "job-content",
       "kind": "skill",
       "site": "https://github.com/openai/skills/tree/HEAD/skills/.curated/speech",
       "line": "Makes a voiceover from text.",
@@ -1476,22 +1483,22 @@
     },
     {
       "name": "DaVinci Resolve MCP",
-      "bucket": "job-video",
+      "bucket": "job-content",
       "kind": "mcp",
       "site": "https://github.com/samuelgursky/davinci-resolve-mcp",
-      "line": "Drives DaVinci Resolve Studio.",
+      "line": "Edits video in DaVinci Resolve Studio.",
       "icon": "mark-davinciresolve.svg"
     },
     {
       "name": "Premiere Pro MCP",
-      "bucket": "job-video",
+      "bucket": "job-content",
       "kind": "mcp",
       "site": "https://github.com/hetpatel-11/Adobe_Premiere_Pro_MCP",
-      "line": "Edits in Adobe Premiere Pro. Made by the community."
+      "line": "Edits video in Adobe Premiere Pro. Made by the community."
     },
     {
       "name": "Blender MCP",
-      "bucket": "job-video",
+      "bucket": "job-content",
       "kind": "mcp",
       "site": "https://github.com/ahujasid/mcp-for-blender",
       "line": "Builds 3D scenes in Blender. Made by the community.",
@@ -1530,22 +1537,8 @@
       "icon": "mark-claude-color.svg"
     },
     {
-      "name": "Guizang slides",
-      "bucket": "job-documents",
-      "kind": "skill",
-      "site": "https://github.com/op7418/guizang-ppt-skill",
-      "line": "Web slide decks in magazine and Swiss styles."
-    },
-    {
-      "name": "Humanizer",
-      "bucket": "job-writing",
-      "kind": "skill",
-      "site": "https://github.com/blader/humanizer",
-      "line": "Takes the AI habits out of a text."
-    },
-    {
       "name": "Doc co-authoring",
-      "bucket": "job-writing",
+      "bucket": "job-documents",
       "kind": "skill",
       "site": "https://github.com/anthropics/skills/tree/HEAD/skills/doc-coauthoring",
       "line": "Writes a proposal or spec with you, step by step.",
@@ -1553,78 +1546,113 @@
     },
     {
       "name": "Internal comms",
-      "bucket": "job-writing",
+      "bucket": "job-documents",
       "kind": "skill",
       "site": "https://github.com/anthropics/skills/tree/HEAD/skills/internal-comms",
       "line": "Status reports and updates in your company's format.",
       "icon": "mark-claude-color.svg"
     },
     {
+      "name": "Guizang slides",
+      "bucket": "job-documents",
+      "kind": "skill",
+      "site": "https://github.com/op7418/guizang-ppt-skill",
+      "line": "Web slide decks in magazine and Swiss styles."
+    },
+    {
       "name": "Copywriting",
-      "bucket": "job-writing",
+      "bucket": "job-marketing",
       "kind": "skill",
       "site": "https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/copywriting",
       "line": "Writes and rewrites page copy."
     },
     {
       "name": "SEO audit",
-      "bucket": "job-writing",
+      "bucket": "job-marketing",
       "kind": "skill",
       "site": "https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/seo-audit",
       "line": "Finds why a page doesn't rank."
     },
     {
       "name": "Conversion review",
-      "bucket": "job-writing",
+      "bucket": "job-marketing",
       "kind": "skill",
       "site": "https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/cro",
       "line": "Finds why a page doesn't get sign-ups or sales."
     },
     {
+      "name": "Content strategy",
+      "bucket": "job-marketing",
+      "kind": "skill",
+      "site": "https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/content-strategy",
+      "line": "Plans which topics to write about, and when."
+    },
+    {
+      "name": "Social posts",
+      "bucket": "job-marketing",
+      "kind": "skill",
+      "site": "https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/social",
+      "line": "Posts, threads and carousels for each network."
+    },
+    {
+      "name": "Email sequences",
+      "bucket": "job-marketing",
+      "kind": "skill",
+      "site": "https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/emails",
+      "line": "Welcome, onboarding and win-back emails."
+    },
+    {
+      "name": "Paid ads",
+      "bucket": "job-marketing",
+      "kind": "skill",
+      "site": "https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/ads",
+      "line": "Plans and fixes ads on Google, Meta and LinkedIn."
+    },
+    {
       "name": "Brainstorming",
-      "bucket": "job-planning",
+      "bucket": "job-product",
       "kind": "skill",
       "site": "https://github.com/obra/superpowers/tree/HEAD/skills/brainstorming",
       "line": "Explores what you want before anything is built."
     },
     {
       "name": "Writing plans",
-      "bucket": "job-planning",
+      "bucket": "job-product",
       "kind": "skill",
       "site": "https://github.com/obra/superpowers/tree/HEAD/skills/writing-plans",
       "line": "Turns a spec into steps an agent can follow."
     },
     {
       "name": "Grill me",
-      "bucket": "job-planning",
+      "bucket": "job-product",
       "kind": "skill",
       "site": "https://github.com/mattpocock/skills/tree/HEAD/skills/productivity/grill-me",
       "line": "Interviews you hard until the plan holds up."
     },
     {
       "name": "To spec",
-      "bucket": "job-planning",
+      "bucket": "job-product",
       "kind": "skill",
       "site": "https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/to-spec",
       "line": "Turns a conversation into a written spec."
     },
     {
       "name": "Planning with files",
-      "bucket": "job-planning",
+      "bucket": "job-product",
       "kind": "skill",
       "site": "https://github.com/OthmanAdi/planning-with-files",
       "line": "Keeps the plan in files, so work can resume."
     },
     {
       "name": "PM skills",
-      "bucket": "job-planning",
+      "bucket": "job-product",
       "kind": "skill",
       "site": "https://github.com/phuryn/pm-skills",
       "line": "Product management, from discovery to launch."
     },
     {
       "name": "GitHub MCP",
-      "bucket": "job-planning",
+      "bucket": "job-product",
       "kind": "mcp",
       "site": "https://github.com/github/github-mcp-server",
       "line": "Works with repos, issues and pull requests.",
@@ -1632,7 +1660,7 @@
     },
     {
       "name": "Atlassian MCP",
-      "bucket": "job-planning",
+      "bucket": "job-product",
       "kind": "mcp",
       "site": "https://github.com/atlassian/atlassian-mcp-server",
       "line": "Connects to Jira, Confluence and Bitbucket.",
