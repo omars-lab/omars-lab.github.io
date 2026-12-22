@@ -1,0 +1,352 @@
+/* The AI tools map. Each layer has its own quiet band of colour; words carry every state, so
+   colour is never the only signal. Logos always sit on white, because many are black. */
+
+.map {
+  --lane-skills: #d3e5ec;
+  --lane-head: #e6f0f4;
+  --lane-use: #dcebe2;
+  --lane-build: #c6dfd0;
+  --lane-trust: #f1e3b8;
+  --lane-store: #e6cfa6;
+  --edge: var(--ifm-color-emphasis-300);
+}
+
+[data-theme='dark'] .map {
+  --lane-skills: #1e333d;
+  --lane-head: #294652;
+  --lane-use: #22352b;
+  --lane-build: #264233;
+  --lane-trust: #443a1c;
+  --lane-store: #4a371f;
+}
+
+.map button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.map :focus-visible {
+  outline: 3px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.bar input {
+  flex: 1 1 14rem;
+  max-width: 26rem;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  color: inherit;
+  font: inherit;
+}
+
+.bar button {
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--ifm-color-primary);
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--ifm-color-primary);
+  font-weight: 600;
+}
+
+/* Layers */
+.lane {
+  padding: var(--space-4);
+}
+
+.lane:first-of-type,
+.bar + .lane {
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.lane:has(+ .results) {
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.lane_skills { background: var(--lane-skills); }
+.lane_use { background: var(--lane-use); }
+.lane_build { background: var(--lane-build); }
+.lane_trust { background: var(--lane-trust); }
+.lane_store { background: var(--lane-store); }
+
+.laneBoxes {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: var(--space-2) var(--space-4);
+  align-items: center;
+}
+
+.laneName {
+  margin: 0;
+  font-size: var(--text-h4);
+  line-height: 1.15;
+}
+
+.laneLine {
+  margin: var(--space-1) 0 var(--space-2);
+  font-size: var(--text-body-sm);
+  color: var(--text-body);
+}
+
+/* The field columns: every column shares the same rows, so skills line up with skills. */
+.columns {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 13rem;
+  grid-template-rows: repeat(4, auto);
+  gap: 0 var(--space-2);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding: var(--space-1) var(--space-1) var(--space-3);
+}
+
+.column {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  min-width: 0;
+  overflow: clip;
+  scroll-snap-align: start;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+}
+
+.columnHead {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 5rem;
+  padding: var(--space-3);
+  border: 0;
+  background: var(--lane-head);
+  text-align: left;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.columnHead:hover { text-decoration: underline; }
+.map .columnHead:focus-visible { outline-offset: -4px; }
+
+.columnHead small,
+.box small {
+  font-size: var(--text-caption);
+  font-weight: 400;
+}
+
+.group {
+  padding: var(--space-2);
+  border-top: 1px solid var(--edge);
+}
+
+.groupName {
+  margin: 0 var(--space-1) var(--space-1);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.none {
+  margin: var(--space-1);
+  font-size: var(--text-body-sm);
+  color: var(--text-secondary);
+}
+
+.item {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: 36px;
+  padding: 2px var(--space-1);
+  border-radius: var(--radius-sm);
+  color: inherit;
+  font-size: var(--text-body-sm);
+  line-height: 1.25;
+}
+
+.item:hover {
+  background: var(--lane-head);
+  color: inherit;
+}
+
+.dim { opacity: 0.35; }
+
+/* The boxes in the lower layers */
+.boxes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: var(--space-2);
+}
+
+.box {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: 6.5rem;
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid var(--edge);
+  border-radius: var(--radius-md);
+  background: var(--surface-card);
+  text-align: left;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.box:hover { border-color: var(--ifm-color-primary); }
+.near { border: 2px dashed var(--ifm-color-primary); }
+
+.map .columnHead[aria-pressed='true'],
+.map .box[aria-pressed='true'] {
+  border-color: var(--ifm-color-primary);
+  background: var(--ifm-color-primary);
+  color: var(--ifm-background-color);
+}
+
+.name {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.glyph {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.strip {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.strip img {
+  width: 20px;
+  height: 20px;
+  padding: 2px;
+  border-radius: 4px;
+  background: #fff;
+  object-fit: contain;
+}
+
+.mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  background: #fff;
+  color: #4f5a54; /* the tile is white in both themes */
+}
+
+.mark img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.markLarge {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-md);
+}
+
+.markLarge img,
+.markLarge svg {
+  width: 28px;
+  height: 28px;
+}
+
+/* What is in the group you pressed */
+.results {
+  scroll-margin-top: calc(var(--ifm-navbar-height) + var(--space-3));
+  padding-top: var(--space-5);
+}
+
+.detail + .detail { margin-top: var(--space-6); }
+.detail p { margin-bottom: var(--space-1); }
+
+.detailName {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.detailName svg { color: var(--ifm-color-primary); }
+
+.soft,
+.foot { color: var(--text-secondary); }
+
+.foot {
+  margin-top: var(--space-5);
+  font-size: var(--text-body-sm);
+}
+
+.map .linkButton {
+  min-height: 44px;
+  padding: 0 var(--space-2);
+  border: 0;
+  background: none;
+  color: var(--ifm-color-primary);
+  text-decoration: underline;
+}
+
+.kindName { margin: var(--space-4) 0 0; }
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: 0 var(--space-5);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 0 var(--space-3);
+  align-items: start;
+  margin: 0;
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--edge);
+}
+
+.list a { font-weight: 600; }
+
+.note {
+  display: inline-block;
+  margin-top: var(--space-1);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--lane-trust);
+  font-size: var(--text-caption);
+}
+
+@media (pointer: coarse) {
+  .item { min-height: 44px; }
+}
+
+@media (max-width: 996px) {
+  .laneBoxes { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .lane { padding: var(--space-3) var(--space-2); }
+  .columns { grid-auto-columns: 72vw; }
+}

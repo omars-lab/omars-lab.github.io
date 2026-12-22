@@ -1203,6 +1203,13 @@
       "icon": "mark-recraft.svg"
     },
     {
+      "name": "ctxline",
+      "bucket": "job-design",
+      "kind": "app",
+      "site": "https://ctxline.js.org/",
+      "line": "A styling library for the terminal, with a look worth borrowing."
+    },
+    {
       "name": "Frontend design",
       "bucket": "job-frontend",
       "kind": "skill",
@@ -1965,6 +1972,13 @@
       "site": "https://suno.com/",
       "line": "Makes songs from a description.",
       "icon": "mark-suno.svg"
+    },
+    {
+      "name": "Artlist Music",
+      "bucket": "job-content",
+      "kind": "app",
+      "site": "https://toolkit.artlist.io/music-generator",
+      "line": "Makes royalty-free music for videos and demos."
     },
     {
       "name": "Word documents",

@@ -1,0 +1,32 @@
+---
+slug: /components/structural/tools-map
+usage_pattern:
+  - '<ToolsMap'
+kind: showcase
+title: '🧩 Tools map (ToolsMap)'
+description: 'A searchable map of AI tools: one column per field of work, then layers of boxes, with the details of the group you press shown below.'
+authors: [oeid]
+tags: [docusaurus, react, components, tools]
+draft: true
+---
+
+import ToolsMap from '@site/src/components/ToolsMap';
+
+**ToolsMap** draws the AI tools map from one data file, `src/data/ai-tools.json`. It takes no
+props. To add a tool, add a row to `tools` with its `name`, `bucket`, `site` and `line`. Rows in
+the top columns also need a `kind`: `skill`, `mcp` or `app`. An `icon` names a logo in
+`static/img/ai-tools`; without one, the group's own icon is shown.
+
+```mdx
+import ToolsMap from '@site/src/components/ToolsMap';
+
+<ToolsMap />
+```
+
+## Live
+
+<ToolsMap />
+
+## Used in
+
+<UsedIn slug="/components/structural/tools-map" />
