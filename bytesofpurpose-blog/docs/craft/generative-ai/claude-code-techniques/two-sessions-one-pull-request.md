@@ -96,11 +96,15 @@ with nothing due").
 
 ## Other uses of monitors
 
-A review loop is only one use. These public projects set up monitors for other things:
+A review loop is only one use. These public projects set up monitors for other things.
+Anthropic's own comes first, then companies, then other projects:
 
 | Project | What it watches | What Claude does |
 |---|---|---|
+| Anthropic's [`m5-onboard` skill](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/cwc-makers/skills/m5-onboard/SKILL.md) | The install on a small M5Stack hardware device | Tells you the moment to press its buttons |
+| DataRobot's [`datarobot-gap-analysis` skill](https://github.com/datarobot-oss/datarobot-agent-skills/blob/main/skills/datarobot-gap-analysis/SKILL.md) | A scan that checks if an AI agent is ready for production | Shows you each check as it finishes |
 | [Convex plugin](https://github.com/convex/convex-backend-skill/blob/main/monitors/monitors.json) | Your app's Convex logs | Hears about a server error as it happens, and is told to look up the cause and fix the file |
+| Redpanda's [`commit-push-pr` skill](https://github.com/redpanda-data/ui-harness/blob/main/commit-push-pr/SKILL.md) | A pull request's CI checks | Reads the logs of a failed check, fixes it and pushes again |
 | [MockServer's `build-monitor` skill](https://github.com/mock-server/mockserver-monorepo/blob/master/.opencode/skills/build-monitor/SKILL.md) | The project's Buildkite builds | Finds why a build failed, fixes it and pushes the fix |
 | [claude-code-my-workflow](https://github.com/pedrohcgs/claude-code-my-workflow/blob/main/.claude/skills/simulation-study/SKILL.md), a template for academic research | The log of a long simulation | Sees progress and errors as they come in |
 | [claudops `dev-server` skill](https://github.com/alexandrbasis/claudops/blob/main/plugins/claudops/skills/dev-server/SKILL.md) | Your dev server's output | Speaks up only when something breaks |
