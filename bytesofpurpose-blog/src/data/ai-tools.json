@@ -3,8 +3,8 @@
   "lanes": [
     {
       "id": "skills",
-      "name": "Skills and MCP servers",
-      "line": "A skill teaches an agent how to do a job. An MCP server connects it to an app."
+      "name": "By field: skills, MCP servers and apps",
+      "line": "A skill teaches an agent how to do a job. An MCP server connects it to an app. An app is a finished product you open."
     },
     {
       "id": "use",
@@ -87,12 +87,23 @@
       "id": "job-product",
       "name": "Product Management",
       "lane": "skills",
-      "what": "Turns a rough idea into a plan, then tracks it.",
+      "what": "Works out what to build, and why.",
       "when": "You are about to build before you have thought it through.",
       "links": [
         "agent-apps"
       ],
       "icon": "list-checks"
+    },
+    {
+      "id": "job-project",
+      "name": "Project Management and Personal Productivity",
+      "lane": "skills",
+      "what": "Tracks the work, the notes and the follow-ups.",
+      "when": "Things are slipping, or your notes are in five places.",
+      "links": [
+        "agent-apps"
+      ],
+      "icon": "calendar-check"
     },
     {
       "id": "job-testing",
@@ -107,7 +118,7 @@
     },
     {
       "id": "job-security",
-      "name": "Security",
+      "name": "Security Engineering",
       "lane": "skills",
       "what": "Looks for holes before someone else does.",
       "when": "The code handles logins, money or private data.",
@@ -1088,6 +1099,77 @@
       "icon": "mark-figma.svg"
     },
     {
+      "name": "Framer",
+      "bucket": "job-design",
+      "kind": "app",
+      "site": "https://www.framer.com/",
+      "line": "Designs and publishes a website, with a design agent.",
+      "icon": "mark-framer.svg"
+    },
+    {
+      "name": "Figma",
+      "bucket": "job-design",
+      "kind": "app",
+      "site": "https://www.figma.com/",
+      "line": "The shared canvas for design, code and AI.",
+      "icon": "mark-figma.svg"
+    },
+    {
+      "name": "Webflow",
+      "bucket": "job-design",
+      "kind": "app",
+      "site": "https://webflow.com/",
+      "line": "Designs, hosts and tunes a website.",
+      "icon": "mark-webflow.svg"
+    },
+    {
+      "name": "Canva",
+      "bucket": "job-design",
+      "kind": "app",
+      "site": "https://www.canva.com/",
+      "line": "Quick graphics, slides and social pictures."
+    },
+    {
+      "name": "Midjourney",
+      "bucket": "job-design",
+      "kind": "app",
+      "site": "https://www.midjourney.com/",
+      "line": "Makes pictures from words.",
+      "icon": "mark-midjourney.svg"
+    },
+    {
+      "name": "Adobe Firefly",
+      "bucket": "job-design",
+      "kind": "app",
+      "site": "https://www.adobe.com/products/firefly.html",
+      "line": "Adobe's picture and video maker.",
+      "icon": "mark-adobefirefly-color.svg"
+    },
+    {
+      "name": "Krea",
+      "bucket": "job-design",
+      "kind": "app",
+      "site": "https://www.krea.ai/",
+      "line": "Makes and sharpens pictures and video.",
+      "icon": "mark-krea.svg"
+    },
+    {
+      "name": "Ideogram",
+      "bucket": "job-design",
+      "kind": "app",
+      "site": "https://ideogram.ai/",
+      "line": "Makes and edits pictures.",
+      "icon": "mark-ideogram.svg"
+    },
+    {
+      "name": "Recraft",
+      "bucket": "job-design",
+      "kind": "app",
+      "site": "https://www.recraft.ai/",
+      "line": "Makes pictures, vectors and mock-ups.",
+      "icon": "mark-recraft.svg"
+    },
+    {
       "name": "Frontend design",
       "bucket": "job-frontend",
       "kind": "skill",
@@ -1149,6 +1231,44 @@
       "site": "https://ui.shadcn.com/docs/mcp",
       "line": "Finds and installs ready-made interface parts.",
       "icon": "mark-shadcnui.svg"
+    },
+    {
+      "name": "v0",
+      "bucket": "job-frontend",
+      "kind": "app",
+      "site": "https://v0.app/",
+      "line": "Vercel's builder: describe an app, get working code.",
+      "icon": "mark-v0.svg"
+    },
+    {
+      "name": "Lovable",
+      "bucket": "job-frontend",
+      "kind": "app",
+      "site": "https://lovable.dev/",
+      "line": "Builds a web app from a chat.",
+      "icon": "mark-lovable-color.svg"
+    },
+    {
+      "name": "Bolt",
+      "bucket": "job-frontend",
+      "kind": "app",
+      "site": "https://bolt.new/",
+      "line": "Builds sites and apps from your words."
+    },
+    {
+      "name": "Replit",
+      "bucket": "job-frontend",
+      "kind": "app",
+      "site": "https://replit.com/",
+      "line": "Builds and hosts apps with an agent.",
+      "icon": "mark-replit-color.svg"
+    },
+    {
+      "name": "Base44",
+      "bucket": "job-frontend",
+      "kind": "app",
+      "site": "https://base44.com/",
+      "line": "Builds an app with no code."
     },
     {
       "name": "API design",
@@ -1214,6 +1334,30 @@
       "icon": "mark-postman.svg"
     },
     {
+      "name": "Supabase",
+      "bucket": "job-backend",
+      "kind": "app",
+      "site": "https://supabase.com/",
+      "line": "Postgres, sign-in, storage and functions in one place.",
+      "icon": "mark-supabase.svg"
+    },
+    {
+      "name": "Convex",
+      "bucket": "job-backend",
+      "kind": "app",
+      "site": "https://www.convex.dev/",
+      "line": "A backend that updates the screen as data changes.",
+      "icon": "mark-convex.svg"
+    },
+    {
+      "name": "Neon",
+      "bucket": "job-backend",
+      "kind": "app",
+      "site": "https://neon.com/",
+      "line": "Postgres you can branch like code.",
+      "icon": "mark-neon.svg"
+    },
+    {
       "name": "Test-driven development",
       "bucket": "job-testing",
       "kind": "skill",
@@ -1267,6 +1411,45 @@
       "icon": "mark-openai.svg"
     },
     {
+      "name": "CodeRabbit",
+      "bucket": "job-testing",
+      "kind": "app",
+      "site": "https://www.coderabbit.ai/",
+      "line": "Reviews pull requests with AI.",
+      "icon": "mark-coderabbit.svg"
+    },
+    {
+      "name": "Greptile",
+      "bucket": "job-testing",
+      "kind": "app",
+      "site": "https://www.greptile.com/",
+      "line": "Reviews changes against your whole codebase.",
+      "icon": "mark-greptile-color.svg"
+    },
+    {
+      "name": "Graphite",
+      "bucket": "job-testing",
+      "kind": "app",
+      "site": "https://graphite.com/",
+      "line": "Code review for teams on GitHub.",
+      "icon": "mark-graphite.svg"
+    },
+    {
+      "name": "Qodo",
+      "bucket": "job-testing",
+      "kind": "app",
+      "site": "https://www.qodo.ai/",
+      "line": "Reviews code against your own rules.",
+      "icon": "mark-qodo.svg"
+    },
+    {
+      "name": "QA Wolf",
+      "bucket": "job-testing",
+      "kind": "app",
+      "site": "https://www.qawolf.com/",
+      "line": "Writes and runs full tests for web and mobile apps."
+    },
+    {
       "name": "Security audit",
       "bucket": "job-security",
       "kind": "skill",
@@ -1310,6 +1493,75 @@
       "kind": "skill",
       "site": "https://github.com/trailofbits/skills/tree/HEAD/plugins/differential-review/skills/differential-review",
       "line": "Reviews a change for new risks."
+    },
+    {
+      "name": "SonarQube MCP",
+      "bucket": "job-security",
+      "kind": "mcp",
+      "site": "https://github.com/SonarSource/sonarqube-mcp-server",
+      "line": "Brings SonarQube's code checks to an agent.",
+      "icon": "mark-sonar.svg"
+    },
+    {
+      "name": "Socket MCP",
+      "bucket": "job-security",
+      "kind": "mcp",
+      "site": "https://github.com/SocketDev/socket-mcp",
+      "line": "Scores a package's safety before you install it.",
+      "icon": "mark-socket.svg"
+    },
+    {
+      "name": "Burp Suite MCP",
+      "bucket": "job-security",
+      "kind": "mcp",
+      "site": "https://github.com/PortSwigger/mcp-server",
+      "line": "Connects an agent to Burp Suite for web testing.",
+      "icon": "mark-burpsuite.svg"
+    },
+    {
+      "name": "Google Security MCP",
+      "bucket": "job-security",
+      "kind": "mcp",
+      "site": "https://github.com/google/mcp-security",
+      "line": "Google's threat hunting and threat data.",
+      "icon": "mark-google-color.svg"
+    },
+    {
+      "name": "Ghidra MCP",
+      "bucket": "job-security",
+      "kind": "mcp",
+      "site": "https://github.com/LaurieWired/GhidraMCP",
+      "line": "Reads compiled programs in Ghidra. Made by the community."
+    },
+    {
+      "name": "Snyk",
+      "bucket": "job-security",
+      "kind": "app",
+      "site": "https://snyk.io/",
+      "line": "Checks code, packages and agents for holes.",
+      "icon": "mark-snyk.svg"
+    },
+    {
+      "name": "Semgrep",
+      "bucket": "job-security",
+      "kind": "app",
+      "site": "https://semgrep.dev/",
+      "line": "Scans code, packages and secrets."
+    },
+    {
+      "name": "Socket",
+      "bucket": "job-security",
+      "kind": "app",
+      "site": "https://socket.dev/",
+      "line": "Blocks bad packages before they get in.",
+      "icon": "mark-socket.svg"
+    },
+    {
+      "name": "Aikido",
+      "bucket": "job-security",
+      "kind": "app",
+      "site": "https://www.aikido.dev/",
+      "line": "Security checks from code to cloud."
     },
     {
       "name": "Deploy to Vercel",
@@ -1391,6 +1643,46 @@
       "icon": "mark-sentry.svg"
     },
     {
+      "name": "Vercel",
+      "bucket": "job-cloud",
+      "kind": "app",
+      "site": "https://vercel.com/",
+      "line": "Hosts web apps and agents.",
+      "icon": "mark-vercel.svg"
+    },
+    {
+      "name": "Netlify",
+      "bucket": "job-cloud",
+      "kind": "app",
+      "site": "https://www.netlify.com/",
+      "line": "Builds and hosts sites and apps.",
+      "icon": "mark-netlify.svg"
+    },
+    {
+      "name": "Railway",
+      "bucket": "job-cloud",
+      "kind": "app",
+      "site": "https://railway.com/",
+      "line": "Runs servers, databases and apps.",
+      "icon": "mark-railway.svg"
+    },
+    {
+      "name": "Render",
+      "bucket": "job-cloud",
+      "kind": "app",
+      "site": "https://render.com/",
+      "line": "Runs apps and agents, and scales them.",
+      "icon": "mark-render.svg"
+    },
+    {
+      "name": "Datadog Bits AI",
+      "bucket": "job-cloud",
+      "kind": "app",
+      "site": "https://www.datadoghq.com/product/ai/",
+      "line": "Answers questions about your logs and alerts.",
+      "icon": "mark-datadog.svg"
+    },
+    {
       "name": "Jupyter notebooks",
       "bucket": "job-ml",
       "kind": "skill",
@@ -1436,6 +1728,44 @@
       "site": "https://github.com/datalayer/jupyter-mcp-server",
       "line": "Lets an agent work in a live notebook.",
       "icon": "mark-jupyter.svg"
+    },
+    {
+      "name": "Hex",
+      "bucket": "job-ml",
+      "kind": "app",
+      "site": "https://hex.tech/",
+      "line": "Ask questions of your company's data."
+    },
+    {
+      "name": "Julius",
+      "bucket": "job-ml",
+      "kind": "app",
+      "site": "https://julius.ai/",
+      "line": "Upload data, ask questions, get charts."
+    },
+    {
+      "name": "Google Colab",
+      "bucket": "job-ml",
+      "kind": "app",
+      "site": "https://colab.google/",
+      "line": "Free notebooks in the browser.",
+      "icon": "mark-googlecolab.svg"
+    },
+    {
+      "name": "Deepnote",
+      "bucket": "job-ml",
+      "kind": "app",
+      "site": "https://deepnote.com/",
+      "line": "Shared notebooks for Python and SQL.",
+      "icon": "mark-deepnote.svg"
+    },
+    {
+      "name": "Databricks",
+      "bucket": "job-ml",
+      "kind": "app",
+      "site": "https://www.databricks.com/",
+      "line": "Data and AI on one platform.",
+      "icon": "mark-databricks.svg"
     },
     {
       "name": "Humanizer",
@@ -1505,6 +1835,105 @@
       "icon": "mark-blender.svg"
     },
     {
+      "name": "Higgsfield",
+      "bucket": "job-content",
+      "kind": "app",
+      "site": "https://higgsfield.ai/",
+      "line": "A creative suite for AI video and pictures."
+    },
+    {
+      "name": "Runway",
+      "bucket": "job-content",
+      "kind": "app",
+      "site": "https://runwayml.com/",
+      "line": "Makes and edits video with AI.",
+      "icon": "mark-runway.svg"
+    },
+    {
+      "name": "Kling",
+      "bucket": "job-content",
+      "kind": "app",
+      "site": "https://kling.ai/",
+      "line": "Turns text or pictures into video.",
+      "icon": "mark-kling-color.svg"
+    },
+    {
+      "name": "Pika",
+      "bucket": "job-content",
+      "kind": "app",
+      "site": "https://pika.art/",
+      "line": "Makes video, pictures and audio.",
+      "icon": "mark-pika.svg"
+    },
+    {
+      "name": "Luma",
+      "bucket": "job-content",
+      "kind": "app",
+      "site": "https://lumalabs.ai/",
+      "line": "Agents that make video and pictures.",
+      "icon": "mark-luma-color.svg"
+    },
+    {
+      "name": "Google Flow",
+      "bucket": "job-content",
+      "kind": "app",
+      "site": "https://labs.google/flow/about",
+      "line": "Google's studio for AI video and pictures.",
+      "icon": "mark-google-color.svg"
+    },
+    {
+      "name": "HeyGen",
+      "bucket": "job-content",
+      "kind": "app",
+      "site": "https://www.heygen.com/",
+      "line": "Video with an avatar of you."
+    },
+    {
+      "name": "Synthesia",
+      "bucket": "job-content",
+      "kind": "app",
+      "site": "https://www.synthesia.io/",
+      "line": "Avatar videos for training and work."
+    },
+    {
+      "name": "Descript",
+      "bucket": "job-content",
+      "kind": "app",
+      "site": "https://www.descript.com/",
+      "line": "Edits video and audio by editing the text."
+    },
+    {
+      "name": "CapCut",
+      "bucket": "job-content",
+      "kind": "app",
+      "site": "https://www.capcut.com/",
+      "line": "A video editor with AI tools.",
+      "icon": "mark-capcut.svg"
+    },
+    {
+      "name": "OpusClip",
+      "bucket": "job-content",
+      "kind": "app",
+      "site": "https://www.opus.pro/",
+      "line": "Cuts long videos into short clips."
+    },
+    {
+      "name": "ElevenLabs",
+      "bucket": "job-content",
+      "kind": "app",
+      "site": "https://elevenlabs.io/",
+      "line": "Lifelike voices and voice agents.",
+      "icon": "mark-elevenlabs.svg"
+    },
+    {
+      "name": "Suno",
+      "bucket": "job-content",
+      "kind": "app",
+      "site": "https://suno.com/",
+      "line": "Makes songs from a description.",
+      "icon": "mark-suno.svg"
+    },
+    {
       "name": "Word documents",
       "bucket": "job-documents",
       "kind": "skill",
@@ -1560,6 +1989,28 @@
       "line": "Web slide decks in magazine and Swiss styles."
     },
     {
+      "name": "Gamma",
+      "bucket": "job-documents",
+      "kind": "app",
+      "site": "https://gamma.app/",
+      "line": "Turns notes into slides and pages."
+    },
+    {
+      "name": "Beautiful.ai",
+      "bucket": "job-documents",
+      "kind": "app",
+      "site": "https://www.beautiful.ai/",
+      "line": "Slides that stay on brand."
+    },
+    {
+      "name": "Grammarly",
+      "bucket": "job-documents",
+      "kind": "app",
+      "site": "https://www.grammarly.com/",
+      "line": "Fixes and improves your writing anywhere.",
+      "icon": "mark-grammarly.svg"
+    },
+    {
       "name": "Copywriting",
       "bucket": "job-marketing",
       "kind": "skill",
@@ -1609,6 +2060,50 @@
       "line": "Plans and fixes ads on Google, Meta and LinkedIn."
     },
     {
+      "name": "Jasper",
+      "bucket": "job-marketing",
+      "kind": "app",
+      "site": "https://www.jasper.ai/",
+      "line": "Agents that run marketing work."
+    },
+    {
+      "name": "Copy.ai",
+      "bucket": "job-marketing",
+      "kind": "app",
+      "site": "https://www.copy.ai/",
+      "line": "Automates sales and marketing tasks."
+    },
+    {
+      "name": "Clay",
+      "bucket": "job-marketing",
+      "kind": "app",
+      "site": "https://www.clay.com/",
+      "line": "Finds and enriches leads, then starts the outreach."
+    },
+    {
+      "name": "HubSpot Agent Hub",
+      "bucket": "job-marketing",
+      "kind": "app",
+      "site": "https://www.hubspot.com/products/artificial-intelligence",
+      "line": "Agents on top of your customer records.",
+      "icon": "mark-hubspot.svg"
+    },
+    {
+      "name": "AdCreative.ai",
+      "bucket": "job-marketing",
+      "kind": "app",
+      "site": "https://www.adcreative.ai/",
+      "line": "Makes ad pictures, video and copy."
+    },
+    {
+      "name": "Semrush",
+      "bucket": "job-marketing",
+      "kind": "app",
+      "site": "https://www.semrush.com/",
+      "line": "Tracks how you show up in search and AI answers.",
+      "icon": "mark-semrush.svg"
+    },
+    {
       "name": "Brainstorming",
       "bucket": "job-product",
       "kind": "skill",
@@ -1637,13 +2132,6 @@
       "line": "Turns a conversation into a written spec."
     },
     {
-      "name": "Planning with files",
-      "bucket": "job-product",
-      "kind": "skill",
-      "site": "https://github.com/OthmanAdi/planning-with-files",
-      "line": "Keeps the plan in files, so work can resume."
-    },
-    {
       "name": "PM skills",
       "bucket": "job-product",
       "kind": "skill",
@@ -1651,20 +2139,27 @@
       "line": "Product management, from discovery to launch."
     },
     {
-      "name": "GitHub MCP",
+      "name": "ChatPRD",
       "bucket": "job-product",
-      "kind": "mcp",
-      "site": "https://github.com/github/github-mcp-server",
-      "line": "Works with repos, issues and pull requests.",
-      "icon": "mark-github.svg"
+      "kind": "app",
+      "site": "https://www.chatprd.ai/",
+      "line": "Helps product managers write their documents."
     },
     {
-      "name": "Atlassian MCP",
+      "name": "Dovetail",
       "bucket": "job-product",
-      "kind": "mcp",
-      "site": "https://github.com/atlassian/atlassian-mcp-server",
-      "line": "Connects to Jira, Confluence and Bitbucket.",
-      "icon": "mark-atlassian.svg"
+      "kind": "app",
+      "site": "https://dovetail.com/",
+      "line": "Sorts and searches customer feedback.",
+      "icon": "mark-dovetail.svg"
+    },
+    {
+      "name": "Miro",
+      "bucket": "job-product",
+      "kind": "app",
+      "site": "https://miro.com/ai/",
+      "line": "A shared whiteboard with AI.",
+      "icon": "mark-miro.svg"
     },
     {
       "name": "Last 30 days",
@@ -1674,27 +2169,11 @@
       "line": "Searches what people said lately on Reddit, X, YouTube and more."
     },
     {
-      "name": "Obsidian skills",
-      "bucket": "job-research",
-      "kind": "skill",
-      "site": "https://github.com/obsidianmd/obsidian-skills",
-      "line": "Works with Obsidian notes and canvases.",
-      "icon": "mark-obsidian.svg"
-    },
-    {
       "name": "Context7",
       "bucket": "job-research",
       "kind": "mcp",
       "site": "https://github.com/upstash/context7",
       "line": "Gives an agent current docs for code libraries."
-    },
-    {
-      "name": "Notion MCP",
-      "bucket": "job-research",
-      "kind": "mcp",
-      "site": "https://github.com/makenotion/notion-mcp-server",
-      "line": "Reads and writes your Notion pages.",
-      "icon": "mark-notion.svg"
     },
     {
       "name": "Firecrawl MCP",
@@ -1719,6 +2198,106 @@
       "site": "https://github.com/tavily-ai/tavily-mcp",
       "line": "Web search and page reading for agents.",
       "icon": "mark-tavily-color.svg"
+    },
+    {
+      "name": "Gemini Notebook",
+      "bucket": "job-research",
+      "kind": "app",
+      "site": "https://notebooklm.google/",
+      "line": "Answers from your own sources. It used to be NotebookLM.",
+      "icon": "mark-notebooklm.svg"
+    },
+    {
+      "name": "Elicit",
+      "bucket": "job-research",
+      "kind": "app",
+      "site": "https://elicit.com/",
+      "line": "Helps you work through research papers."
+    },
+    {
+      "name": "Consensus",
+      "bucket": "job-research",
+      "kind": "app",
+      "site": "https://consensus.app/",
+      "line": "Searches peer-reviewed papers."
+    },
+    {
+      "name": "Planning with files",
+      "bucket": "job-project",
+      "kind": "skill",
+      "site": "https://github.com/OthmanAdi/planning-with-files",
+      "line": "Keeps the plan in files, so work can resume."
+    },
+    {
+      "name": "Obsidian skills",
+      "bucket": "job-project",
+      "kind": "skill",
+      "site": "https://github.com/obsidianmd/obsidian-skills",
+      "line": "Works with Obsidian notes and canvases.",
+      "icon": "mark-obsidian.svg"
+    },
+    {
+      "name": "GitHub MCP",
+      "bucket": "job-project",
+      "kind": "mcp",
+      "site": "https://github.com/github/github-mcp-server",
+      "line": "Works with repos, issues and pull requests.",
+      "icon": "mark-github.svg"
+    },
+    {
+      "name": "Atlassian MCP",
+      "bucket": "job-project",
+      "kind": "mcp",
+      "site": "https://github.com/atlassian/atlassian-mcp-server",
+      "line": "Connects to Jira, Confluence and Bitbucket.",
+      "icon": "mark-atlassian.svg"
+    },
+    {
+      "name": "Notion MCP",
+      "bucket": "job-project",
+      "kind": "mcp",
+      "site": "https://github.com/makenotion/notion-mcp-server",
+      "line": "Reads and writes your Notion pages.",
+      "icon": "mark-notion.svg"
+    },
+    {
+      "name": "Linear",
+      "bucket": "job-project",
+      "kind": "app",
+      "site": "https://linear.app/",
+      "line": "Plans and tracks work for teams and agents.",
+      "icon": "mark-linear.svg"
+    },
+    {
+      "name": "Notion",
+      "bucket": "job-project",
+      "kind": "app",
+      "site": "https://www.notion.com/product/ai",
+      "line": "Notes, docs and tasks, with AI inside.",
+      "icon": "mark-notion.svg"
+    },
+    {
+      "name": "Granola",
+      "bucket": "job-project",
+      "kind": "app",
+      "site": "https://www.granola.ai/",
+      "line": "Takes meeting notes from the ones you jot."
+    },
+    {
+      "name": "Zapier",
+      "bucket": "job-project",
+      "kind": "app",
+      "site": "https://zapier.com/",
+      "line": "Connects your apps and automates the steps.",
+      "icon": "mark-zapier-color.svg"
+    },
+    {
+      "name": "Make",
+      "bucket": "job-project",
+      "kind": "app",
+      "site": "https://www.make.com/",
+      "line": "Builds automations you can see.",
+      "icon": "mark-make-color.svg"
     }
   ]
 }
