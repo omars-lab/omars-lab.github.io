@@ -50,7 +50,7 @@ Three things in the guide are worth knowing:
 
 - **Its goal isn't a shorter file.** It looks for lines that no longer fit, and it can suggest adding
   text. It also has a long list of what to leave alone, such as context only you know.
-- **It doesn't measure anything.** Its report has to say: "This audit did not run your code or
+- **It doesn't measure anything.** The guide tells a report with findings to say: "This audit did not run your code or
   prompts, so it has not measured what any change does on your project."
 - **It tells you to test next.** The last step says "every change is a hypothesis, not a
   conclusion". It also says: "Asking the model whether it needs an instruction is not a measurement."
@@ -73,8 +73,8 @@ My skill is part of a free plugin, [trim-manager](https://github.com/omars-lab/c
 5. **Read the proposed diff.** Nothing is applied for you.
 
 When I ran this on my 492-line `CLAUDE.md`, **only 8 of 37 tests failed every time without the file**.
-In the other 29, Claude got it right at least once with no file at all. That was 2 runs each way, on
-one mid-level model. It didn't compare an old model with a new one. The full story is in
+2 more failed some of the time. In the other 27, Claude did the right thing either way. That was 2
+runs each way, on one mid-level model. It didn't compare an old model with a new one. The full story is in
 [Testing Which Rules Claude Actually Follows](/craft/generative-ai/claude-code-techniques/testing-which-rules-claude-actually-follows).
 
 ## Side by side
@@ -119,7 +119,7 @@ not proof.
 **A line that looks like clutter and isn't.** The guide lists history as a pattern to drop: "State the
 current rule; drop the archaeology." It also says to keep the reasons behind a rule. In my file, one
 "added after" note turned out to carry its rule. With the note cut and the rule kept, the test failed
-both times. The note said the rule in plainer words. So before you drop a story, test it.
+both times. The note said the rule in plainer words. That is one note and 2 runs. So before you drop a story, test it.
 
 ## Which one to use when
 
@@ -128,8 +128,8 @@ flowchart TD
   A["Run /doctor prompt-audit"] --> B{What kind of finding?}
   B -- "Stale path, or files disagree" --> C[Check the repo, then fix it]
   B -- "Dated or doubtful line" --> D[A/B test it]
-  D -- "Score holds without it" --> E[Cut it]
-  D -- "Score drops" --> F[Keep it, or reword and retest]
+  D -- "Its tests still pass without it" --> E[Propose the cut]
+  D -- "Its tests fail without it" --> F[Keep it, or reword and retest]
 ```
 
 - **A new model came out:** run the audit. The guide itself says to audit again at every model
