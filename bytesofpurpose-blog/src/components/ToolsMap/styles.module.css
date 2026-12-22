@@ -20,7 +20,8 @@
   --lane-store: #4a371f;
 }
 
-.map button {
+/* :where keeps this reset weaker than the classes below */
+:where(.map) button {
   font: inherit;
   color: inherit;
   cursor: pointer;
@@ -104,7 +105,7 @@
 .columns {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: 13rem;
+  grid-auto-columns: 12rem;
   grid-template-rows: repeat(4, auto);
   gap: 0 var(--space-2);
   overflow-x: auto;
@@ -317,7 +318,7 @@
   list-style: none;
 }
 
-.list li {
+.map .list li {
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr);
   gap: 0 var(--space-3);
