@@ -96,15 +96,20 @@ with nothing due").
 
 ## Other uses of monitors
 
-A review loop is only one use. These come up most in what others have written:
+A review loop is only one use. These public projects set up monitors for other things:
 
-| Watch | What Claude does | Source |
+| Project | What it watches | What Claude does |
 |---|---|---|
-| An app's log, filtered to errors | Looks into each error as it shows up | [Wmedia](https://wmedia.es/en/tips/claude-code-monitor-tool-event-driven) |
-| A long test run | Starts on the first failure while the other tests are still running | [Pilot Shell](https://pilot-shell.com/blog/monitor) |
-| A dev server | Fixes a crash the moment it happens | [Claude Code, week 15](https://code.claude.com/docs/en/whats-new/2026-w15) |
-| A dev server starting up | Waits for "Ready in", then runs the end-to-end tests | [Wmedia](https://wmedia.es/en/tips/claude-code-monitor-tool-event-driven) |
-| A PR's CI | Tells you when it goes green or red | [Wmedia](https://wmedia.es/en/tips/claude-code-monitor-tool-event-driven) |
+| [Convex plugin](https://github.com/convex/convex-backend-skill/blob/main/monitors/monitors.json) | Your app's Convex logs | Hears about a server error as it happens, and is told to look up the cause and fix the file |
+| [MockServer's `build-monitor` skill](https://github.com/mock-server/mockserver-monorepo/blob/master/.opencode/skills/build-monitor/SKILL.md) | The project's Buildkite builds | Finds why a build failed, fixes it and pushes the fix |
+| [claude-code-my-workflow](https://github.com/pedrohcgs/claude-code-my-workflow/blob/main/.claude/skills/simulation-study/SKILL.md), a template for academic research | The log of a long simulation | Sees progress and errors as they come in |
+| [claudops `dev-server` skill](https://github.com/alexandrbasis/claudops/blob/main/plugins/claudops/skills/dev-server/SKILL.md) | Your dev server's output | Speaks up only when something breaks |
+
+I read how each one is set up. I haven't run them.
+
+Two more ideas from guides: start on the first failing test while the rest are still running
+([Pilot Shell](https://pilot-shell.com/blog/monitor)), or wait for a dev server to say "Ready in" and
+then run the end-to-end tests ([Wmedia](https://wmedia.es/en/tips/claude-code-monitor-tool-event-driven)).
 
 Filter for failures as well as success. A watch that only looks for "passed" says nothing when the run
 crashes.
