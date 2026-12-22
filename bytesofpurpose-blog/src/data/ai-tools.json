@@ -2,6 +2,11 @@
   "checked": "2026-12-22",
   "lanes": [
     {
+      "id": "skills",
+      "name": "Skills and MCP servers",
+      "line": "A skill teaches an agent how to do a job. An MCP server connects it to an app."
+    },
+    {
       "id": "use",
       "name": "What you use",
       "line": "Open it and work with it."
@@ -23,6 +28,138 @@
     }
   ],
   "buckets": [
+    {
+      "id": "job-design",
+      "name": "Design",
+      "lane": "skills",
+      "what": "Makes pages, posters and design files look considered.",
+      "when": "It works, but it looks like every other AI page.",
+      "links": [
+        "agent-apps"
+      ],
+      "icon": "palette"
+    },
+    {
+      "id": "job-frontend",
+      "name": "Frontend",
+      "lane": "skills",
+      "what": "Builds the part people see and press.",
+      "when": "You are building or fixing a screen.",
+      "links": [
+        "agent-apps"
+      ],
+      "icon": "panels-top-left"
+    },
+    {
+      "id": "job-backend",
+      "name": "Backend and data",
+      "lane": "skills",
+      "what": "Works on APIs, databases and payments.",
+      "when": "The work is behind the screen.",
+      "links": [
+        "agent-apps"
+      ],
+      "icon": "server"
+    },
+    {
+      "id": "job-testing",
+      "name": "Testing and code review",
+      "lane": "skills",
+      "what": "Tests the work, finds bugs and reviews changes.",
+      "when": "You want proof that it works, not a promise.",
+      "links": [
+        "agent-apps"
+      ],
+      "icon": "check-check"
+    },
+    {
+      "id": "job-security",
+      "name": "Security",
+      "lane": "skills",
+      "what": "Looks for holes before someone else does.",
+      "when": "The code handles logins, money or private data.",
+      "links": [
+        "agent-apps"
+      ],
+      "icon": "lock-keyhole"
+    },
+    {
+      "id": "job-cloud",
+      "name": "Cloud and deploy",
+      "lane": "skills",
+      "what": "Puts things live and keeps them running.",
+      "when": "It runs on your laptop and needs to run for everyone.",
+      "links": [
+        "agent-apps"
+      ],
+      "icon": "cloud"
+    },
+    {
+      "id": "job-ml",
+      "name": "Data science and AI training",
+      "lane": "skills",
+      "what": "Works with datasets, notebooks and models.",
+      "when": "The question is in the data.",
+      "links": [
+        "agent-apps"
+      ],
+      "icon": "chart-line"
+    },
+    {
+      "id": "job-video",
+      "name": "Video, audio and 3D",
+      "lane": "skills",
+      "what": "Cuts video, adds voice and captions, builds 3D scenes.",
+      "when": "You need a demo, a clip or a voiceover.",
+      "links": [
+        "agent-apps"
+      ],
+      "icon": "clapperboard"
+    },
+    {
+      "id": "job-documents",
+      "name": "Documents and slides",
+      "lane": "skills",
+      "what": "Makes real Word, Excel, PowerPoint and PDF files.",
+      "when": "Someone will open it in Office.",
+      "links": [
+        "agent-apps"
+      ],
+      "icon": "file-text"
+    },
+    {
+      "id": "job-writing",
+      "name": "Writing and marketing",
+      "lane": "skills",
+      "what": "Drafts and sharpens words people will read.",
+      "when": "The words have to win someone over.",
+      "links": [
+        "agent-apps"
+      ],
+      "icon": "pen-line"
+    },
+    {
+      "id": "job-planning",
+      "name": "Planning and project work",
+      "lane": "skills",
+      "what": "Turns a rough idea into a plan, then tracks it.",
+      "when": "You are about to build before you have thought it through.",
+      "links": [
+        "agent-apps"
+      ],
+      "icon": "list-checks"
+    },
+    {
+      "id": "job-research",
+      "name": "Research and notes",
+      "lane": "skills",
+      "what": "Finds what is current, and keeps what you learn.",
+      "when": "The model's own knowledge may be out of date.",
+      "links": [
+        "agent-apps"
+      ],
+      "icon": "book-open"
+    },
     {
       "id": "chat",
       "name": "Chat",
@@ -439,16 +576,18 @@
     },
     {
       "name": "Playwright MCP",
-      "bucket": "tools-mcp",
+      "bucket": "job-testing",
       "site": "https://github.com/microsoft/playwright-mcp",
       "line": "Lets an agent drive a browser.",
+      "kind": "mcp",
       "icon": "playwright-mcp.png"
     },
     {
       "name": "Chrome DevTools MCP",
-      "bucket": "tools-mcp",
+      "bucket": "job-testing",
       "site": "https://developer.chrome.com/docs/devtools/agents",
       "line": "Lets an agent inspect a page in a real Chrome.",
+      "kind": "mcp",
       "icon": "chrome-devtools-mcp.png"
     },
     {
@@ -886,6 +1025,672 @@
       "site": "https://n8n.io/",
       "line": "Build automations by joining boxes, with AI steps in between.",
       "icon": "n8n.svg"
+    },
+    {
+      "name": "Canvas design",
+      "bucket": "job-design",
+      "kind": "skill",
+      "site": "https://github.com/anthropics/skills/tree/HEAD/skills/canvas-design",
+      "line": "Makes posters and art as PNG or PDF.",
+      "icon": "mark-claude-color.svg"
+    },
+    {
+      "name": "Theme factory",
+      "bucket": "job-design",
+      "kind": "skill",
+      "site": "https://github.com/anthropics/skills/tree/HEAD/skills/theme-factory",
+      "line": "Ten ready colour and font themes for slides, docs and pages.",
+      "icon": "mark-claude-color.svg"
+    },
+    {
+      "name": "Taste",
+      "bucket": "job-design",
+      "kind": "skill",
+      "site": "https://github.com/Leonxlnx/taste-skill",
+      "line": "Art direction and reference pictures, so pages don't look generic."
+    },
+    {
+      "name": "Hallmark",
+      "bucket": "job-design",
+      "kind": "skill",
+      "site": "https://github.com/Nutlope/hallmark",
+      "line": "A design skill against pages that look AI-made."
+    },
+    {
+      "name": "Superdesign",
+      "bucket": "job-design",
+      "kind": "skill",
+      "site": "https://github.com/superdesigndev/superdesign-skill",
+      "line": "Designs an interface before the code is written."
+    },
+    {
+      "name": "Figma design system",
+      "bucket": "job-design",
+      "kind": "skill",
+      "site": "https://github.com/figma/mcp-server-guide/tree/HEAD/skills/figma-generate-library",
+      "line": "Builds a design system in Figma from your code.",
+      "icon": "mark-figma.svg"
+    },
+    {
+      "name": "Figma MCP",
+      "bucket": "job-design",
+      "kind": "mcp",
+      "site": "https://github.com/figma/mcp-server-guide",
+      "line": "Lets an agent read and edit your Figma files.",
+      "icon": "mark-figma.svg"
+    },
+    {
+      "name": "Framelink for Figma",
+      "bucket": "job-design",
+      "kind": "mcp",
+      "site": "https://github.com/GLips/Figma-Context-MCP",
+      "line": "Gives a coding agent the layout of a Figma file.",
+      "icon": "mark-figma.svg"
+    },
+    {
+      "name": "Frontend design",
+      "bucket": "job-frontend",
+      "kind": "skill",
+      "site": "https://github.com/anthropics/skills/tree/HEAD/skills/frontend-design",
+      "line": "Sets the look and the type before building a page.",
+      "icon": "mark-claude-color.svg"
+    },
+    {
+      "name": "React best practices",
+      "bucket": "job-frontend",
+      "kind": "skill",
+      "site": "https://github.com/vercel-labs/agent-skills/tree/HEAD/skills/react-best-practices",
+      "line": "Vercel's rules for fast React and Next.js code.",
+      "icon": "mark-vercel.svg"
+    },
+    {
+      "name": "Web design guidelines",
+      "bucket": "job-frontend",
+      "kind": "skill",
+      "site": "https://github.com/vercel-labs/agent-skills/tree/HEAD/skills/web-design-guidelines",
+      "line": "Reviews a page for access, layout and usability.",
+      "icon": "mark-vercel.svg"
+    },
+    {
+      "name": "React Native",
+      "bucket": "job-frontend",
+      "kind": "skill",
+      "site": "https://github.com/vercel-labs/agent-skills/tree/HEAD/skills/react-native-skills",
+      "line": "Good habits for mobile apps in React Native.",
+      "icon": "mark-vercel.svg"
+    },
+    {
+      "name": "Expo native UI",
+      "bucket": "job-frontend",
+      "kind": "skill",
+      "site": "https://github.com/expo/skills/tree/HEAD/plugins/expo/skills/expo-native-ui",
+      "line": "Mobile screens that feel native.",
+      "icon": "mark-expo.svg"
+    },
+    {
+      "name": "Figma to code",
+      "bucket": "job-frontend",
+      "kind": "skill",
+      "site": "https://github.com/figma/mcp-server-guide/tree/HEAD/skills/figma-design-to-code",
+      "line": "Turns a Figma design into working code.",
+      "icon": "mark-figma.svg"
+    },
+    {
+      "name": "Accessibility",
+      "bucket": "job-frontend",
+      "kind": "skill",
+      "site": "https://github.com/addyosmani/agent-skills/tree/HEAD/skills/accessibility-engineering",
+      "line": "Finds and fixes what blocks people using a screen reader or keyboard."
+    },
+    {
+      "name": "shadcn MCP",
+      "bucket": "job-frontend",
+      "kind": "mcp",
+      "site": "https://ui.shadcn.com/docs/mcp",
+      "line": "Finds and installs ready-made interface parts.",
+      "icon": "mark-shadcnui.svg"
+    },
+    {
+      "name": "API design",
+      "bucket": "job-backend",
+      "kind": "skill",
+      "site": "https://github.com/addyosmani/agent-skills/tree/HEAD/skills/api-and-interface-design",
+      "line": "Designs APIs that stay stable."
+    },
+    {
+      "name": "Postgres best practices",
+      "bucket": "job-backend",
+      "kind": "skill",
+      "site": "https://github.com/supabase/agent-skills/tree/HEAD/skills/supabase-postgres-best-practices",
+      "line": "Supabase's rules for tables, indexes and queries.",
+      "icon": "mark-supabase.svg"
+    },
+    {
+      "name": "Stripe best practices",
+      "bucket": "job-backend",
+      "kind": "skill",
+      "site": "https://github.com/stripe/ai/tree/HEAD/skills/stripe-best-practices",
+      "line": "Picks the right Stripe API and sets it up safely.",
+      "icon": "mark-stripe.svg"
+    },
+    {
+      "name": "Convex backend",
+      "bucket": "job-backend",
+      "kind": "skill",
+      "site": "https://github.com/convex/convex-backend-skill",
+      "line": "Builds backends on Convex.",
+      "icon": "mark-convex.svg"
+    },
+    {
+      "name": "Supabase MCP",
+      "bucket": "job-backend",
+      "kind": "mcp",
+      "site": "https://github.com/supabase/mcp",
+      "line": "Works with your Supabase projects and database.",
+      "icon": "mark-supabase.svg"
+    },
+    {
+      "name": "Neon MCP",
+      "bucket": "job-backend",
+      "kind": "mcp",
+      "site": "https://github.com/neondatabase/mcp-server-neon",
+      "line": "Manages Neon Postgres databases.",
+      "icon": "mark-neon.svg"
+    },
+    {
+      "name": "MongoDB MCP",
+      "bucket": "job-backend",
+      "kind": "mcp",
+      "site": "https://github.com/mongodb-js/mongodb-mcp-server",
+      "line": "Connects to MongoDB and Atlas.",
+      "icon": "mark-mongodb.svg"
+    },
+    {
+      "name": "Postman MCP",
+      "bucket": "job-backend",
+      "kind": "mcp",
+      "site": "https://github.com/postmanlabs/postman-mcp-server",
+      "line": "Uses your API collections and specs.",
+      "icon": "mark-postman.svg"
+    },
+    {
+      "name": "Test-driven development",
+      "bucket": "job-testing",
+      "kind": "skill",
+      "site": "https://github.com/obra/superpowers/tree/HEAD/skills/test-driven-development",
+      "line": "Writes the test first, then the code."
+    },
+    {
+      "name": "Systematic debugging",
+      "bucket": "job-testing",
+      "kind": "skill",
+      "site": "https://github.com/obra/superpowers/tree/HEAD/skills/systematic-debugging",
+      "line": "Finds the cause before trying a fix."
+    },
+    {
+      "name": "Web app testing",
+      "bucket": "job-testing",
+      "kind": "skill",
+      "site": "https://github.com/anthropics/skills/tree/HEAD/skills/webapp-testing",
+      "line": "Tests a local web app in a real browser.",
+      "icon": "mark-claude-color.svg"
+    },
+    {
+      "name": "Property-based testing",
+      "bucket": "job-testing",
+      "kind": "skill",
+      "site": "https://github.com/trailofbits/skills/tree/HEAD/plugins/property-based-testing/skills/property-based-testing",
+      "line": "Tests a rule over many inputs, not a few examples."
+    },
+    {
+      "name": "Sentry code review",
+      "bucket": "job-testing",
+      "kind": "skill",
+      "site": "https://github.com/getsentry/skills/tree/HEAD/skills/code-review",
+      "line": "Reviews a change the way Sentry's engineers do.",
+      "icon": "mark-sentry.svg"
+    },
+    {
+      "name": "Find bugs",
+      "bucket": "job-testing",
+      "kind": "skill",
+      "site": "https://github.com/getsentry/skills/tree/HEAD/skills/find-bugs",
+      "line": "Looks for bugs in the changes on your branch.",
+      "icon": "mark-sentry.svg"
+    },
+    {
+      "name": "Fix failing checks",
+      "bucket": "job-testing",
+      "kind": "skill",
+      "site": "https://github.com/openai/skills/tree/HEAD/skills/.curated/gh-fix-ci",
+      "line": "Reads failing GitHub checks and plans the fix.",
+      "icon": "mark-openai.svg"
+    },
+    {
+      "name": "Security audit",
+      "bucket": "job-security",
+      "kind": "skill",
+      "site": "https://github.com/cloudflare/security-audit-skill",
+      "line": "Audits code in phases, and checks each finding again.",
+      "icon": "mark-cloudflare.svg"
+    },
+    {
+      "name": "Security review",
+      "bucket": "job-security",
+      "kind": "skill",
+      "site": "https://github.com/getsentry/skills/tree/HEAD/skills/security-review",
+      "line": "Reviews code for common holes.",
+      "icon": "mark-sentry.svg"
+    },
+    {
+      "name": "Threat model",
+      "bucket": "job-security",
+      "kind": "skill",
+      "site": "https://github.com/openai/skills/tree/HEAD/skills/.curated/security-threat-model",
+      "line": "Lists who could attack a repo, and how.",
+      "icon": "mark-openai.svg"
+    },
+    {
+      "name": "CodeQL scan",
+      "bucket": "job-security",
+      "kind": "skill",
+      "site": "https://github.com/trailofbits/skills/tree/HEAD/plugins/static-analysis/skills/codeql",
+      "line": "Follows unsafe input through the code."
+    },
+    {
+      "name": "Semgrep scan",
+      "bucket": "job-security",
+      "kind": "skill",
+      "site": "https://github.com/trailofbits/skills/tree/HEAD/plugins/static-analysis/skills/semgrep",
+      "line": "Runs the Semgrep scanner with the right rules."
+    },
+    {
+      "name": "Security diff review",
+      "bucket": "job-security",
+      "kind": "skill",
+      "site": "https://github.com/trailofbits/skills/tree/HEAD/plugins/differential-review/skills/differential-review",
+      "line": "Reviews a change for new risks."
+    },
+    {
+      "name": "Deploy to Vercel",
+      "bucket": "job-cloud",
+      "kind": "skill",
+      "site": "https://github.com/vercel-labs/agent-skills/tree/HEAD/skills/deploy-to-vercel",
+      "line": "Puts a site live and hands you the link.",
+      "icon": "mark-vercel.svg"
+    },
+    {
+      "name": "Cloudflare Workers",
+      "bucket": "job-cloud",
+      "kind": "skill",
+      "site": "https://github.com/cloudflare/skills/tree/HEAD/skills/workers-best-practices",
+      "line": "Good practice for Cloudflare Workers.",
+      "icon": "mark-cloudflare.svg"
+    },
+    {
+      "name": "Terraform style",
+      "bucket": "job-cloud",
+      "kind": "skill",
+      "site": "https://github.com/hashicorp/agent-skills/tree/HEAD/plugins/terraform/skills/terraform-style-guide",
+      "line": "Writes Terraform the way HashiCorp does.",
+      "icon": "mark-terraform.svg"
+    },
+    {
+      "name": "CI and CD",
+      "bucket": "job-cloud",
+      "kind": "skill",
+      "site": "https://github.com/addyosmani/agent-skills/tree/HEAD/skills/ci-cd-and-automation",
+      "line": "Sets up build and deploy pipelines."
+    },
+    {
+      "name": "AWS MCP servers",
+      "bucket": "job-cloud",
+      "kind": "mcp",
+      "site": "https://github.com/awslabs/mcp",
+      "line": "A set of servers for AWS services.",
+      "icon": "mark-aws-color.svg"
+    },
+    {
+      "name": "Cloudflare MCP servers",
+      "bucket": "job-cloud",
+      "kind": "mcp",
+      "site": "https://github.com/cloudflare/mcp-server-cloudflare",
+      "line": "One server per Cloudflare product.",
+      "icon": "mark-cloudflare.svg"
+    },
+    {
+      "name": "Terraform MCP",
+      "bucket": "job-cloud",
+      "kind": "mcp",
+      "site": "https://github.com/hashicorp/terraform-mcp-server",
+      "line": "Works with Terraform and its registry.",
+      "icon": "mark-terraform.svg"
+    },
+    {
+      "name": "Kubernetes MCP",
+      "bucket": "job-cloud",
+      "kind": "mcp",
+      "site": "https://github.com/containers/kubernetes-mcp-server",
+      "line": "Works with Kubernetes and OpenShift clusters.",
+      "icon": "mark-kubernetes.svg"
+    },
+    {
+      "name": "Grafana MCP",
+      "bucket": "job-cloud",
+      "kind": "mcp",
+      "site": "https://github.com/grafana/mcp-grafana",
+      "line": "Reads your Grafana dashboards and data.",
+      "icon": "mark-grafana.svg"
+    },
+    {
+      "name": "Sentry MCP",
+      "bucket": "job-cloud",
+      "kind": "mcp",
+      "site": "https://github.com/getsentry/sentry-mcp",
+      "line": "Lets an agent look into errors in Sentry.",
+      "icon": "mark-sentry.svg"
+    },
+    {
+      "name": "Jupyter notebooks",
+      "bucket": "job-ml",
+      "kind": "skill",
+      "site": "https://github.com/openai/skills/tree/HEAD/skills/.curated/jupyter-notebook",
+      "line": "Starts and edits notebooks for experiments.",
+      "icon": "mark-jupyter.svg"
+    },
+    {
+      "name": "Hugging Face datasets",
+      "bucket": "job-ml",
+      "kind": "skill",
+      "site": "https://github.com/huggingface/skills/tree/HEAD/skills/huggingface-datasets",
+      "line": "Searches and filters datasets.",
+      "icon": "mark-huggingface-color.svg"
+    },
+    {
+      "name": "TRL training",
+      "bucket": "job-ml",
+      "kind": "skill",
+      "site": "https://github.com/huggingface/skills/tree/HEAD/skills/trl-training",
+      "line": "Fine-tunes language models.",
+      "icon": "mark-huggingface-color.svg"
+    },
+    {
+      "name": "Scientific skills",
+      "bucket": "job-ml",
+      "kind": "skill",
+      "site": "https://github.com/K-Dense-AI/scientific-agent-skills",
+      "line": "A large library of skills for scientists."
+    },
+    {
+      "name": "Hugging Face MCP",
+      "bucket": "job-ml",
+      "kind": "mcp",
+      "site": "https://github.com/huggingface/hf-mcp-server",
+      "line": "Connects an agent to Hugging Face.",
+      "icon": "mark-huggingface-color.svg"
+    },
+    {
+      "name": "Jupyter MCP",
+      "bucket": "job-ml",
+      "kind": "mcp",
+      "site": "https://github.com/datalayer/jupyter-mcp-server",
+      "line": "Lets an agent work in a live notebook.",
+      "icon": "mark-jupyter.svg"
+    },
+    {
+      "name": "Remotion skills",
+      "bucket": "job-video",
+      "kind": "skill",
+      "site": "https://github.com/remotion-dev/skills",
+      "line": "Makes videos with React code."
+    },
+    {
+      "name": "HyperFrames",
+      "bucket": "job-video",
+      "kind": "skill",
+      "site": "https://github.com/heygen-com/hyperframes",
+      "line": "An open source video editor for agents: write HTML, get an MP4."
+    },
+    {
+      "name": "Video Shotcraft",
+      "bucket": "job-video",
+      "kind": "skill",
+      "site": "https://github.com/Vincentwei1021/video-shotcraft",
+      "line": "Product promo videos built from ready shot recipes."
+    },
+    {
+      "name": "Transcribe",
+      "bucket": "job-video",
+      "kind": "skill",
+      "site": "https://github.com/openai/skills/tree/HEAD/skills/.curated/transcribe",
+      "line": "Turns speech into text, with who said what.",
+      "icon": "mark-openai.svg"
+    },
+    {
+      "name": "Speech",
+      "bucket": "job-video",
+      "kind": "skill",
+      "site": "https://github.com/openai/skills/tree/HEAD/skills/.curated/speech",
+      "line": "Makes a voiceover from text.",
+      "icon": "mark-openai.svg"
+    },
+    {
+      "name": "DaVinci Resolve MCP",
+      "bucket": "job-video",
+      "kind": "mcp",
+      "site": "https://github.com/samuelgursky/davinci-resolve-mcp",
+      "line": "Drives DaVinci Resolve Studio.",
+      "icon": "mark-davinciresolve.svg"
+    },
+    {
+      "name": "Premiere Pro MCP",
+      "bucket": "job-video",
+      "kind": "mcp",
+      "site": "https://github.com/hetpatel-11/Adobe_Premiere_Pro_MCP",
+      "line": "Edits in Adobe Premiere Pro. Made by the community."
+    },
+    {
+      "name": "Blender MCP",
+      "bucket": "job-video",
+      "kind": "mcp",
+      "site": "https://github.com/ahujasid/mcp-for-blender",
+      "line": "Builds 3D scenes in Blender. Made by the community.",
+      "icon": "mark-blender.svg"
+    },
+    {
+      "name": "Word documents",
+      "bucket": "job-documents",
+      "kind": "skill",
+      "site": "https://github.com/anthropics/skills/tree/HEAD/skills/docx",
+      "line": "Creates and edits Word files.",
+      "icon": "mark-claude-color.svg"
+    },
+    {
+      "name": "Spreadsheets",
+      "bucket": "job-documents",
+      "kind": "skill",
+      "site": "https://github.com/anthropics/skills/tree/HEAD/skills/xlsx",
+      "line": "Creates and fixes Excel files.",
+      "icon": "mark-claude-color.svg"
+    },
+    {
+      "name": "PowerPoint",
+      "bucket": "job-documents",
+      "kind": "skill",
+      "site": "https://github.com/anthropics/skills/tree/HEAD/skills/pptx",
+      "line": "Creates and reads slide decks.",
+      "icon": "mark-claude-color.svg"
+    },
+    {
+      "name": "PDF",
+      "bucket": "job-documents",
+      "kind": "skill",
+      "site": "https://github.com/anthropics/skills/tree/HEAD/skills/pdf",
+      "line": "Reads, joins, splits and fills PDFs.",
+      "icon": "mark-claude-color.svg"
+    },
+    {
+      "name": "Guizang slides",
+      "bucket": "job-documents",
+      "kind": "skill",
+      "site": "https://github.com/op7418/guizang-ppt-skill",
+      "line": "Web slide decks in magazine and Swiss styles."
+    },
+    {
+      "name": "Humanizer",
+      "bucket": "job-writing",
+      "kind": "skill",
+      "site": "https://github.com/blader/humanizer",
+      "line": "Takes the AI habits out of a text."
+    },
+    {
+      "name": "Doc co-authoring",
+      "bucket": "job-writing",
+      "kind": "skill",
+      "site": "https://github.com/anthropics/skills/tree/HEAD/skills/doc-coauthoring",
+      "line": "Writes a proposal or spec with you, step by step.",
+      "icon": "mark-claude-color.svg"
+    },
+    {
+      "name": "Internal comms",
+      "bucket": "job-writing",
+      "kind": "skill",
+      "site": "https://github.com/anthropics/skills/tree/HEAD/skills/internal-comms",
+      "line": "Status reports and updates in your company's format.",
+      "icon": "mark-claude-color.svg"
+    },
+    {
+      "name": "Copywriting",
+      "bucket": "job-writing",
+      "kind": "skill",
+      "site": "https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/copywriting",
+      "line": "Writes and rewrites page copy."
+    },
+    {
+      "name": "SEO audit",
+      "bucket": "job-writing",
+      "kind": "skill",
+      "site": "https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/seo-audit",
+      "line": "Finds why a page doesn't rank."
+    },
+    {
+      "name": "Conversion review",
+      "bucket": "job-writing",
+      "kind": "skill",
+      "site": "https://github.com/coreyhaines31/marketingskills/tree/HEAD/skills/cro",
+      "line": "Finds why a page doesn't get sign-ups or sales."
+    },
+    {
+      "name": "Brainstorming",
+      "bucket": "job-planning",
+      "kind": "skill",
+      "site": "https://github.com/obra/superpowers/tree/HEAD/skills/brainstorming",
+      "line": "Explores what you want before anything is built."
+    },
+    {
+      "name": "Writing plans",
+      "bucket": "job-planning",
+      "kind": "skill",
+      "site": "https://github.com/obra/superpowers/tree/HEAD/skills/writing-plans",
+      "line": "Turns a spec into steps an agent can follow."
+    },
+    {
+      "name": "Grill me",
+      "bucket": "job-planning",
+      "kind": "skill",
+      "site": "https://github.com/mattpocock/skills/tree/HEAD/skills/productivity/grill-me",
+      "line": "Interviews you hard until the plan holds up."
+    },
+    {
+      "name": "To spec",
+      "bucket": "job-planning",
+      "kind": "skill",
+      "site": "https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/to-spec",
+      "line": "Turns a conversation into a written spec."
+    },
+    {
+      "name": "Planning with files",
+      "bucket": "job-planning",
+      "kind": "skill",
+      "site": "https://github.com/OthmanAdi/planning-with-files",
+      "line": "Keeps the plan in files, so work can resume."
+    },
+    {
+      "name": "PM skills",
+      "bucket": "job-planning",
+      "kind": "skill",
+      "site": "https://github.com/phuryn/pm-skills",
+      "line": "Product management, from discovery to launch."
+    },
+    {
+      "name": "GitHub MCP",
+      "bucket": "job-planning",
+      "kind": "mcp",
+      "site": "https://github.com/github/github-mcp-server",
+      "line": "Works with repos, issues and pull requests.",
+      "icon": "mark-github.svg"
+    },
+    {
+      "name": "Atlassian MCP",
+      "bucket": "job-planning",
+      "kind": "mcp",
+      "site": "https://github.com/atlassian/atlassian-mcp-server",
+      "line": "Connects to Jira, Confluence and Bitbucket.",
+      "icon": "mark-atlassian.svg"
+    },
+    {
+      "name": "Last 30 days",
+      "bucket": "job-research",
+      "kind": "skill",
+      "site": "https://github.com/mvanhorn/last30days-skill",
+      "line": "Searches what people said lately on Reddit, X, YouTube and more."
+    },
+    {
+      "name": "Obsidian skills",
+      "bucket": "job-research",
+      "kind": "skill",
+      "site": "https://github.com/obsidianmd/obsidian-skills",
+      "line": "Works with Obsidian notes and canvases.",
+      "icon": "mark-obsidian.svg"
+    },
+    {
+      "name": "Context7",
+      "bucket": "job-research",
+      "kind": "mcp",
+      "site": "https://github.com/upstash/context7",
+      "line": "Gives an agent current docs for code libraries."
+    },
+    {
+      "name": "Notion MCP",
+      "bucket": "job-research",
+      "kind": "mcp",
+      "site": "https://github.com/makenotion/notion-mcp-server",
+      "line": "Reads and writes your Notion pages.",
+      "icon": "mark-notion.svg"
+    },
+    {
+      "name": "Firecrawl MCP",
+      "bucket": "job-research",
+      "kind": "mcp",
+      "site": "https://github.com/firecrawl/firecrawl-mcp-server",
+      "line": "Searches the web and turns pages into clean text.",
+      "icon": "mark-firecrawl-color.svg"
+    },
+    {
+      "name": "Exa MCP",
+      "bucket": "job-research",
+      "kind": "mcp",
+      "site": "https://github.com/exa-labs/exa-mcp-server",
+      "line": "Web search made for agents.",
+      "icon": "mark-exa-color.svg"
+    },
+    {
+      "name": "Tavily MCP",
+      "bucket": "job-research",
+      "kind": "mcp",
+      "site": "https://github.com/tavily-ai/tavily-mcp",
+      "line": "Web search and page reading for agents.",
+      "icon": "mark-tavily-color.svg"
     }
   ]
 }
