@@ -31,7 +31,8 @@
       "when": "You want an answer, a draft or a second opinion.",
       "links": [
         "models"
-      ]
+      ],
+      "icon": "message-circle"
     },
     {
       "id": "agent-apps",
@@ -43,7 +44,8 @@
         "models",
         "tools-mcp",
         "agent-sandbox"
-      ]
+      ],
+      "icon": "bot"
     },
     {
       "id": "browser-agents",
@@ -53,7 +55,8 @@
       "when": "The task lives on a site that has no API.",
       "links": [
         "models"
-      ]
+      ],
+      "icon": "globe"
     },
     {
       "id": "coding-agent-addons",
@@ -63,7 +66,8 @@
       "when": "Your agent is good, but you keep telling it that something changed.",
       "links": [
         "agent-apps"
-      ]
+      ],
+      "icon": "puzzle"
     },
     {
       "id": "models",
@@ -74,7 +78,8 @@
       "links": [
         "evals",
         "guardrails"
-      ]
+      ],
+      "icon": "cpu"
     },
     {
       "id": "agent-frameworks",
@@ -88,7 +93,8 @@
         "retrieval",
         "agent-memory",
         "evals"
-      ]
+      ],
+      "icon": "repeat"
     },
     {
       "id": "tools-mcp",
@@ -98,7 +104,8 @@
       "when": "The model has to do something, not only say something.",
       "links": [
         "guardrails"
-      ]
+      ],
+      "icon": "plug"
     },
     {
       "id": "retrieval",
@@ -108,7 +115,8 @@
       "when": "The answer is in your documents, not in the model.",
       "links": [
         "vector"
-      ]
+      ],
+      "icon": "search"
     },
     {
       "id": "agent-memory",
@@ -118,7 +126,8 @@
       "when": "You are tired of telling the agent the same thing twice.",
       "links": [
         "vector"
-      ]
+      ],
+      "icon": "brain"
     },
     {
       "id": "evals",
@@ -128,7 +137,8 @@
       "when": "You changed a prompt and need to know if it got better.",
       "links": [
         "models"
-      ]
+      ],
+      "icon": "gauge"
     },
     {
       "id": "guardrails",
@@ -138,7 +148,8 @@
       "when": "Other people will use it, or it can touch something that matters.",
       "links": [
         "models"
-      ]
+      ],
+      "icon": "shield-check"
     },
     {
       "id": "agent-sandbox",
@@ -146,7 +157,8 @@
       "lane": "trust",
       "what": "A closed place to run an agent, or the code it writes.",
       "when": "The agent runs code you have not read.",
-      "links": []
+      "links": [],
+      "icon": "box"
     },
     {
       "id": "vector",
@@ -154,7 +166,8 @@
       "lane": "store",
       "what": "Finds text or images by meaning, not by matching words.",
       "when": "You search by idea, over more text than fits in a prompt.",
-      "links": []
+      "links": [],
+      "icon": "database"
     }
   ],
   "tools": [
@@ -162,289 +175,337 @@
       "name": "ChatGPT",
       "bucket": "chat",
       "site": "https://chatgpt.com/overview/",
-      "line": "OpenAI's assistant for questions, writing, files and images."
+      "line": "OpenAI's assistant for questions, writing, files and images.",
+      "icon": "chatgpt.svg"
     },
     {
       "name": "Claude",
       "bucket": "chat",
       "site": "https://claude.com/product/overview",
-      "line": "Anthropic's assistant for questions, documents, spreadsheets and scheduled tasks."
+      "line": "Anthropic's assistant for questions, documents, spreadsheets and scheduled tasks.",
+      "icon": "claude.svg"
     },
     {
       "name": "Gemini",
       "bucket": "chat",
       "site": "https://gemini.google/about/",
-      "line": "Google's assistant, with live voice."
+      "line": "Google's assistant, with live voice.",
+      "icon": "gemini.svg"
     },
     {
       "name": "Microsoft Copilot",
       "bucket": "chat",
       "site": "https://www.microsoft.com/en-us/microsoft-365-copilot",
-      "line": "Microsoft's assistant, built into its office apps."
+      "line": "Microsoft's assistant, built into its office apps.",
+      "icon": "microsoft-copilot.svg"
     },
     {
       "name": "Perplexity",
       "bucket": "chat",
       "site": "https://www.perplexity.ai/",
-      "line": "Answers questions from the web and shows its sources."
+      "line": "Answers questions from the web and shows its sources.",
+      "icon": "perplexity.svg"
     },
     {
       "name": "Open WebUI",
       "bucket": "chat",
       "site": "https://openwebui.com/",
-      "line": "A chat page you host yourself and connect to any model."
+      "line": "A chat page you host yourself and connect to any model.",
+      "icon": "open-webui.svg"
     },
     {
       "name": "LibreChat",
       "bucket": "chat",
       "site": "https://www.librechat.ai/",
-      "line": "One self-hosted chat page for models from many companies."
+      "line": "One self-hosted chat page for models from many companies.",
+      "icon": "librechat.png"
     },
     {
       "name": "assistant-ui",
       "bucket": "chat",
       "site": "https://www.assistant-ui.com/",
-      "line": "React parts for building your own chat screen."
+      "line": "React parts for building your own chat screen.",
+      "icon": "assistant-ui.svg"
     },
     {
       "name": "Claude Code",
       "bucket": "agent-apps",
       "site": "https://claude.com/product/claude-code",
-      "line": "Anthropic's coding agent for the terminal and editor."
+      "line": "Anthropic's coding agent for the terminal and editor.",
+      "icon": "claude-code.svg"
     },
     {
       "name": "OpenAI Codex",
       "bucket": "agent-apps",
       "site": "https://openai.com/codex/",
-      "line": "OpenAI's coding agent, from planning to review."
+      "line": "OpenAI's coding agent, from planning to review.",
+      "icon": "openai-codex.svg"
     },
     {
       "name": "GitHub Copilot",
       "bucket": "agent-apps",
       "site": "https://github.com/features/copilot",
-      "line": "Takes a GitHub issue through to a reviewed pull request."
+      "line": "Takes a GitHub issue through to a reviewed pull request.",
+      "icon": "github-copilot.svg"
     },
     {
       "name": "Cursor",
       "bucket": "agent-apps",
       "site": "https://cursor.com/",
-      "line": "A code editor with agents built in."
+      "line": "A code editor with agents built in.",
+      "icon": "cursor.svg"
     },
     {
       "name": "Google Antigravity",
       "bucket": "agent-apps",
       "site": "https://antigravity.google/",
-      "line": "Google's agent platform: a desktop app, an editor and a command line."
+      "line": "Google's agent platform: a desktop app, an editor and a command line.",
+      "icon": "google-antigravity.svg"
     },
     {
       "name": "OpenCode",
       "bucket": "agent-apps",
       "site": "https://opencode.ai/",
-      "line": "An open source coding agent that works with many model providers."
+      "line": "An open source coding agent that works with many model providers.",
+      "icon": "opencode.svg"
     },
     {
       "name": "goose",
       "bucket": "agent-apps",
       "site": "https://goose-docs.ai/",
-      "line": "An open source agent for your desktop or terminal, for more than code."
+      "line": "An open source agent for your desktop or terminal, for more than code.",
+      "icon": "goose.svg"
     },
     {
       "name": "OpenClaw",
       "bucket": "agent-apps",
       "site": "https://openclaw.ai/",
-      "line": "An open source agent that uses a computer, and takes orders by chat."
+      "line": "An open source agent that uses a computer, and takes orders by chat.",
+      "icon": "openclaw.svg"
     },
     {
       "name": "Claude Agent SDK",
       "bucket": "agent-frameworks",
       "site": "https://code.claude.com/docs/en/agent-sdk/overview",
-      "line": "Claude Code's agent loop as a library."
+      "line": "Claude Code's agent loop as a library.",
+      "icon": "claude-agent-sdk.svg"
     },
     {
       "name": "LangChain",
       "bucket": "agent-frameworks",
       "site": "https://www.langchain.com/langchain",
-      "line": "Ready-made agent patterns and many integrations."
+      "line": "Ready-made agent patterns and many integrations.",
+      "icon": "langchain.svg"
     },
     {
       "name": "LangGraph",
       "bucket": "agent-frameworks",
       "site": "https://www.langchain.com/langgraph",
-      "line": "Agents as a graph of steps that can pause, resume and ask a person."
+      "line": "Agents as a graph of steps that can pause, resume and ask a person.",
+      "icon": "langgraph.svg"
     },
     {
       "name": "OpenAI Agents SDK",
       "bucket": "agent-frameworks",
       "site": "https://openai.github.io/openai-agents-python/",
-      "line": "OpenAI's library for agents that use tools and hand work to each other."
+      "line": "OpenAI's library for agents that use tools and hand work to each other.",
+      "icon": "openai-agents-sdk.svg"
     },
     {
       "name": "Pydantic AI",
       "bucket": "agent-frameworks",
       "site": "https://pydantic.dev/docs/ai/overview/",
-      "line": "Agents in Python with typed inputs and outputs."
+      "line": "Agents in Python with typed inputs and outputs.",
+      "icon": "pydantic-ai.svg"
     },
     {
       "name": "Vercel AI SDK",
       "bucket": "agent-frameworks",
       "site": "https://ai-sdk.dev/",
-      "line": "A TypeScript kit for AI features in web apps."
+      "line": "A TypeScript kit for AI features in web apps.",
+      "icon": "vercel-ai-sdk.svg"
     },
     {
       "name": "CrewAI",
       "bucket": "agent-frameworks",
       "site": "https://crewai.com/",
-      "line": "Teams of agents, each with a role."
+      "line": "Teams of agents, each with a role.",
+      "icon": "crewai.svg"
     },
     {
       "name": "Microsoft Agent Framework",
       "bucket": "agent-frameworks",
       "site": "https://learn.microsoft.com/en-us/agent-framework/",
-      "line": "Microsoft's framework for agents in .NET and Python."
+      "line": "Microsoft's framework for agents in .NET and Python.",
+      "icon": "microsoft-agent-framework.svg"
     },
     {
       "name": "Claude (Anthropic API)",
       "bucket": "models",
       "site": "https://platform.claude.com/docs",
-      "line": "Claude models through an API."
+      "line": "Claude models through an API.",
+      "icon": "claude-anthropic-api.svg"
     },
     {
       "name": "OpenAI API",
       "bucket": "models",
       "site": "https://developers.openai.com/api/docs",
-      "line": "OpenAI's models through an API."
+      "line": "OpenAI's models through an API.",
+      "icon": "openai-api.svg"
     },
     {
       "name": "Gemini API",
       "bucket": "models",
       "site": "https://ai.google.dev/gemini-api/docs",
-      "line": "Google's Gemini models through an API."
+      "line": "Google's Gemini models through an API.",
+      "icon": "gemini-api.svg"
     },
     {
       "name": "Ollama",
       "bucket": "models",
       "site": "https://ollama.com/",
-      "line": "Runs open models on your own computer."
+      "line": "Runs open models on your own computer.",
+      "icon": "ollama.svg"
     },
     {
       "name": "LM Studio",
       "bucket": "models",
       "site": "https://lmstudio.ai/",
-      "line": "A desktop app for running open models, now with its own agent."
+      "line": "A desktop app for running open models, now with its own agent.",
+      "icon": "lm-studio.svg"
     },
     {
       "name": "LiteLLM",
       "bucket": "models",
       "site": "https://docs.litellm.ai/",
-      "line": "One API in front of 100+ model providers, with keys and budgets."
+      "line": "One API in front of 100+ model providers, with keys and budgets.",
+      "icon": "litellm.svg"
     },
     {
       "name": "Amazon Bedrock",
       "bucket": "models",
       "site": "https://aws.amazon.com/bedrock/",
-      "line": "Models from several companies, inside AWS."
+      "line": "Models from several companies, inside AWS.",
+      "icon": "amazon-bedrock.svg"
     },
     {
       "name": "Hugging Face",
       "bucket": "models",
       "site": "https://huggingface.co/",
-      "line": "Where open models and datasets are shared."
+      "line": "Where open models and datasets are shared.",
+      "icon": "hugging-face.svg"
     },
     {
       "name": "vLLM",
       "bucket": "models",
       "site": "https://vllm.ai/",
-      "line": "Serves open models fast on your own GPUs."
+      "line": "Serves open models fast on your own GPUs.",
+      "icon": "vllm.svg"
     },
     {
       "name": "Model Context Protocol",
       "bucket": "tools-mcp",
       "site": "https://modelcontextprotocol.io/",
-      "line": "The open standard for connecting models to tools and data."
+      "line": "The open standard for connecting models to tools and data.",
+      "icon": "model-context-protocol.svg"
     },
     {
       "name": "FastMCP",
       "bucket": "tools-mcp",
       "site": "https://gofastmcp.com/",
-      "line": "Write an MCP server without handling the protocol."
+      "line": "Write an MCP server without handling the protocol.",
+      "icon": "fastmcp.svg"
     },
     {
       "name": "MCP Inspector",
       "bucket": "tools-mcp",
       "site": "https://modelcontextprotocol.io/docs/tools/inspector",
-      "line": "Test and debug an MCP server."
+      "line": "Test and debug an MCP server.",
+      "icon": "mcp-inspector.svg"
     },
     {
       "name": "MCP Toolbox for Databases",
       "bucket": "tools-mcp",
       "site": "https://mcp-toolbox.dev/",
-      "line": "Ready-made MCP tools for databases."
+      "line": "Ready-made MCP tools for databases.",
+      "icon": "mcp-toolbox-for-databases.png"
     },
     {
       "name": "Docker MCP Toolkit",
       "bucket": "tools-mcp",
       "site": "https://docs.docker.com/ai/mcp-catalog-and-toolkit/",
-      "line": "Find MCP servers and run them in containers."
+      "line": "Find MCP servers and run them in containers.",
+      "icon": "docker-mcp-toolkit.svg"
     },
     {
       "name": "Playwright MCP",
       "bucket": "tools-mcp",
       "site": "https://github.com/microsoft/playwright-mcp",
-      "line": "Lets an agent drive a browser."
+      "line": "Lets an agent drive a browser.",
+      "icon": "playwright-mcp.png"
     },
     {
       "name": "Chrome DevTools MCP",
       "bucket": "tools-mcp",
       "site": "https://developer.chrome.com/docs/devtools/agents",
-      "line": "Lets an agent inspect a page in a real Chrome."
+      "line": "Lets an agent inspect a page in a real Chrome.",
+      "icon": "chrome-devtools-mcp.png"
     },
     {
       "name": "Composio",
       "bucket": "tools-mcp",
       "site": "https://composio.dev/",
-      "line": "Connects an agent to a large set of apps."
+      "line": "Connects an agent to a large set of apps.",
+      "icon": "composio.svg"
     },
     {
       "name": "LlamaIndex",
       "bucket": "retrieval",
       "site": "https://www.llamaindex.ai/",
-      "line": "Turns PDFs and other documents into something a model can use."
+      "line": "Turns PDFs and other documents into something a model can use.",
+      "icon": "llamaindex.svg"
     },
     {
       "name": "Haystack",
       "bucket": "retrieval",
       "site": "https://haystack.deepset.ai/",
-      "line": "Building blocks for search and question answering."
+      "line": "Building blocks for search and question answering.",
+      "icon": "haystack.png"
     },
     {
       "name": "Sentence Transformers",
       "bucket": "retrieval",
       "site": "https://sbert.net/",
-      "line": "A Python library that turns text into vectors."
+      "line": "A Python library that turns text into vectors.",
+      "icon": "sentence-transformers.png"
     },
     {
       "name": "Docling",
       "bucket": "retrieval",
       "site": "https://docling.ai/",
-      "line": "Reads documents and keeps their tables and layout."
+      "line": "Reads documents and keeps their tables and layout.",
+      "icon": "docling.svg"
     },
     {
       "name": "Cohere Embed and Rerank",
       "bucket": "retrieval",
       "site": "https://cohere.com/rerank",
-      "line": "Turns text into vectors, then puts the best results first."
+      "line": "Turns text into vectors, then puts the best results first.",
+      "icon": "cohere-embed-and-rerank.svg"
     },
     {
       "name": "Voyage AI",
       "bucket": "retrieval",
       "site": "https://www.voyageai.com/",
-      "line": "Embedding and reranking models for search."
+      "line": "Embedding and reranking models for search.",
+      "icon": "voyage-ai.svg"
     },
     {
       "name": "Microsoft GraphRAG",
       "bucket": "retrieval",
       "site": "https://microsoft.github.io/graphrag/",
-      "line": "Builds a graph from your text, then answers from it."
+      "line": "Builds a graph from your text, then answers from it.",
+      "icon": "microsoft-graphrag.svg"
     },
     {
       "name": "LightRAG",
@@ -456,55 +517,64 @@
       "name": "Langfuse",
       "bucket": "evals",
       "site": "https://langfuse.com/",
-      "line": "Open platform for tracing and scoring AI apps."
+      "line": "Open platform for tracing and scoring AI apps.",
+      "icon": "langfuse.svg"
     },
     {
       "name": "LangSmith",
       "bucket": "evals",
       "site": "https://www.langchain.com/langsmith/observability",
-      "line": "LangChain's tracing and monitoring."
+      "line": "LangChain's tracing and monitoring.",
+      "icon": "langsmith.svg"
     },
     {
       "name": "Arize Phoenix",
       "bucket": "evals",
       "site": "https://arize.com/phoenix/",
-      "line": "Tracing and experiments you can host yourself."
+      "line": "Tracing and experiments you can host yourself.",
+      "icon": "arize-phoenix.png"
     },
     {
       "name": "Braintrust",
       "bucket": "evals",
       "site": "https://www.braintrust.dev/",
-      "line": "Turns problems found in logs into tests."
+      "line": "Turns problems found in logs into tests.",
+      "icon": "braintrust.svg"
     },
     {
       "name": "Ragas",
       "bucket": "evals",
       "site": "https://docs.ragas.io/",
-      "line": "Scores for answers built on retrieval."
+      "line": "Scores for answers built on retrieval.",
+      "icon": "ragas.png"
     },
     {
       "name": "DeepEval",
       "bucket": "evals",
       "site": "https://deepeval.com/",
-      "line": "Tests for AI output, written like unit tests."
+      "line": "Tests for AI output, written like unit tests.",
+      "icon": "deepeval.svg"
     },
     {
       "name": "promptfoo",
       "bucket": "evals",
       "site": "https://www.promptfoo.dev/",
-      "line": "Compares prompts and looks for security holes."
+      "line": "Compares prompts and looks for security holes.",
+      "icon": "promptfoo.png"
     },
     {
       "name": "Inspect",
       "bucket": "evals",
       "site": "https://inspect.aisi.org.uk/",
-      "line": "An open framework for evaluating models."
+      "line": "An open framework for evaluating models.",
+      "icon": "inspect.svg"
     },
     {
       "name": "Mem0",
       "bucket": "agent-memory",
       "site": "https://mem0.ai/",
-      "line": "Remembers each user across sessions."
+      "line": "Remembers each user across sessions.",
+      "icon": "mem0.svg"
     },
     {
       "name": "Letta",
@@ -516,67 +586,78 @@
       "name": "Graphiti",
       "bucket": "agent-memory",
       "site": "https://help.getzep.com/graphiti",
-      "line": "A graph of facts that knows when each one was true."
+      "line": "A graph of facts that knows when each one was true.",
+      "icon": "graphiti.png"
     },
     {
       "name": "Zep",
       "bucket": "agent-memory",
       "site": "https://www.getzep.com/",
-      "line": "A managed context layer for agents, from the makers of Graphiti."
+      "line": "A managed context layer for agents, from the makers of Graphiti.",
+      "icon": "zep.png"
     },
     {
       "name": "Cognee",
       "bucket": "agent-memory",
       "site": "https://www.cognee.ai/",
-      "line": "Builds a memory from your company's tools."
+      "line": "Builds a memory from your company's tools.",
+      "icon": "cognee.png"
     },
     {
       "name": "LangMem",
       "bucket": "agent-memory",
       "site": "https://langchain-ai.github.io/langmem/",
-      "line": "Long-term memory for LangGraph agents."
+      "line": "Long-term memory for LangGraph agents.",
+      "icon": "langmem.svg"
     },
     {
       "name": "NeMo Guardrails",
       "bucket": "guardrails",
       "site": "https://docs.nvidia.com/nemo/guardrails/latest/index.html",
-      "line": "NVIDIA's library for rules around a chat or agent."
+      "line": "NVIDIA's library for rules around a chat or agent.",
+      "icon": "nemo-guardrails.svg"
     },
     {
       "name": "Guardrails AI",
       "bucket": "guardrails",
       "site": "https://guardrailsai.com/hub",
-      "line": "A set of checks you can put on a model's output."
+      "line": "A set of checks you can put on a model's output.",
+      "icon": "guardrails-ai.png"
     },
     {
       "name": "Presidio",
       "bucket": "guardrails",
       "site": "https://presidio.dataprivacystack.org/",
-      "line": "Finds and hides personal data."
+      "line": "Finds and hides personal data.",
+      "icon": "presidio.svg"
     },
     {
       "name": "Cedar",
       "bucket": "guardrails",
       "site": "https://www.cedarpolicy.com/",
-      "line": "A small language for saying who may do what."
+      "line": "A small language for saying who may do what.",
+      "icon": "cedar.png"
     },
     {
       "name": "Amazon Bedrock Guardrails",
       "bucket": "guardrails",
       "site": "https://aws.amazon.com/bedrock/guardrails/",
-      "line": "Content and privacy filters for models on AWS."
+      "line": "Content and privacy filters for models on AWS.",
+      "icon": "amazon-bedrock-guardrails.svg"
     },
     {
       "name": "Google Model Armor",
       "bucket": "guardrails",
       "site": "https://cloud.google.com/security/products/model-armor",
-      "line": "Screens prompts and answers for attacks and leaks."
+      "line": "Screens prompts and answers for attacks and leaks.",
+      "icon": "google-model-armor.svg"
     },
     {
       "name": "LLM Guard",
       "bucket": "guardrails",
       "site": "https://protectai.github.io/llm-guard/",
-      "line": "Scanners for prompts and answers."
+      "line": "Scanners for prompts and answers.",
+      "icon": "llm-guard.png"
     },
     {
       "name": "pgvector",
@@ -588,104 +669,121 @@
       "name": "Qdrant",
       "bucket": "vector",
       "site": "https://qdrant.tech/",
-      "line": "A vector search engine written in Rust."
+      "line": "A vector search engine written in Rust.",
+      "icon": "qdrant.svg"
     },
     {
       "name": "Chroma",
       "bucket": "vector",
       "site": "https://www.trychroma.com/",
-      "line": "Open source search storage for AI apps."
+      "line": "Open source search storage for AI apps.",
+      "icon": "chroma.png"
     },
     {
       "name": "Pinecone",
       "bucket": "vector",
       "site": "https://www.pinecone.io/",
-      "line": "A managed vector database."
+      "line": "A managed vector database.",
+      "icon": "pinecone.png"
     },
     {
       "name": "Weaviate",
       "bucket": "vector",
       "site": "https://weaviate.io/",
-      "line": "A vector database with keyword search too."
+      "line": "A vector database with keyword search too.",
+      "icon": "weaviate.png"
     },
     {
       "name": "Milvus",
       "bucket": "vector",
       "site": "https://milvus.io/",
-      "line": "A vector database for very large collections."
+      "line": "A vector database for very large collections.",
+      "icon": "milvus.svg"
     },
     {
       "name": "LanceDB",
       "bucket": "vector",
       "site": "https://lancedb.com/",
-      "line": "Stores vectors next to images, video and text."
+      "line": "Stores vectors next to images, video and text.",
+      "icon": "lancedb.png"
     },
     {
       "name": "FAISS",
       "bucket": "vector",
       "site": "https://faiss.ai/",
-      "line": "Meta's library for fast vector search, with no server."
+      "line": "Meta's library for fast vector search, with no server.",
+      "icon": "faiss.svg"
     },
     {
       "name": "E2B",
       "bucket": "agent-sandbox",
       "site": "https://e2b.dev/",
-      "line": "A separate cloud machine for each agent."
+      "line": "A separate cloud machine for each agent.",
+      "icon": "e2b.png"
     },
     {
       "name": "Daytona",
       "bucket": "agent-sandbox",
       "site": "https://www.daytona.io/",
-      "line": "Fast throwaway environments for running AI code."
+      "line": "Fast throwaway environments for running AI code.",
+      "icon": "daytona.png"
     },
     {
       "name": "Modal",
       "bucket": "agent-sandbox",
       "site": "https://modal.com/",
-      "line": "Cloud compute for AI jobs, started from code."
+      "line": "Cloud compute for AI jobs, started from code.",
+      "icon": "modal.svg"
     },
     {
       "name": "Firecracker",
       "bucket": "agent-sandbox",
       "site": "https://firecracker-microvm.github.io/",
-      "line": "Tiny virtual machines that start fast."
+      "line": "Tiny virtual machines that start fast.",
+      "icon": "firecracker.png"
     },
     {
       "name": "gVisor",
       "bucket": "agent-sandbox",
       "site": "https://gvisor.dev/",
-      "line": "A safety layer between a container and the machine."
+      "line": "A safety layer between a container and the machine.",
+      "icon": "gvisor.png"
     },
     {
       "name": "Anthropic Sandbox Runtime",
       "bucket": "agent-sandbox",
       "site": "https://github.com/anthropics/sandbox-runtime",
-      "line": "Limits which files and sites a process may reach, without a container."
+      "line": "Limits which files and sites a process may reach, without a container.",
+      "icon": "anthropic-sandbox-runtime.svg"
     },
     {
       "name": "Microsandbox",
       "bucket": "agent-sandbox",
       "site": "https://microsandbox.dev/",
-      "line": "Small virtual machines for untrusted code, on your own computer."
+      "line": "Small virtual machines for untrusted code, on your own computer.",
+      "icon": "microsandbox.png"
     },
     {
       "name": "Gemini CLI",
       "bucket": "agent-apps",
       "site": "https://geminicli.com/",
       "line": "Google's coding agent for the terminal.",
-      "note": "Being replaced by Google Antigravity"
+      "note": "Being replaced by Google Antigravity",
+      "icon": "gemini-cli.svg"
     },
     {
       "name": "Google Jules",
       "bucket": "agent-apps",
       "site": "https://jules.google/",
-      "line": "Google's coding agent that works on a repo in the background."
+      "line": "Google's coding agent that works on a repo in the background.",
+      "icon": "google-jules.svg"
     },
     {
       "name": "Gemini Code Assist",
       "bucket": "agent-apps",
       "site": "https://developers.google.com/gemini-code-assist/docs/use-code-assist-github",
-      "line": "Google's reviewer for pull requests on GitHub."
+      "line": "Google's reviewer for pull requests on GitHub.",
+      "icon": "gemini-code-assist.svg"
     },
     {
       "name": "Aider",
@@ -698,44 +796,51 @@
       "bucket": "agent-apps",
       "site": "https://cline.bot/",
       "line": "An open source coding agent.",
-      "note": "Says it is joining Replit"
+      "note": "Says it is joining Replit",
+      "icon": "cline.svg"
     },
     {
       "name": "Roo Code",
       "bucket": "agent-apps",
       "site": "https://docs.roocode.com/",
-      "line": "A coding agent inside VS Code."
+      "line": "A coding agent inside VS Code.",
+      "icon": "roo-code.svg"
     },
     {
       "name": "Devin",
       "bucket": "agent-apps",
       "site": "https://devin.ai/",
-      "line": "A cloud software engineer that wakes up for comments on its own pull requests."
+      "line": "A cloud software engineer that wakes up for comments on its own pull requests.",
+      "icon": "devin.svg"
     },
     {
       "name": "Sourcegraph Amp",
       "bucket": "agent-apps",
       "site": "https://ampcode.com/",
-      "line": "A coding agent whose threads can follow a pull request."
+      "line": "A coding agent whose threads can follow a pull request.",
+      "icon": "sourcegraph-amp.svg"
     },
     {
       "name": "Windsurf",
       "bucket": "agent-apps",
       "site": "https://docs.windsurf.com/",
       "line": "A code editor with an agent inside.",
-      "note": "Its docs now open Devin Desktop"
+      "note": "Its docs now open Devin Desktop",
+      "icon": "windsurf.svg"
     },
     {
       "name": "Factory",
       "bucket": "agent-apps",
       "site": "https://factory.com/",
-      "line": "Coding agents, called Droids, that run on events or a schedule."
+      "line": "Coding agents, called Droids, that run on events or a schedule.",
+      "icon": "factory.svg"
     },
     {
       "name": "Kiro",
       "bucket": "agent-apps",
       "site": "https://kiro.dev/",
-      "line": "Agents that plan, build and review, on your machine or in the cloud."
+      "line": "Agents that plan, build and review, on your machine or in the cloud.",
+      "icon": "kiro.svg"
     },
     {
       "name": "claude-pr-sentinel",
@@ -765,19 +870,22 @@
       "name": "Claude in Chrome",
       "bucket": "browser-agents",
       "site": "https://claude.com/chrome",
-      "line": "Claude reads the page you are signed in to, then clicks and types while you decide."
+      "line": "Claude reads the page you are signed in to, then clicks and types while you decide.",
+      "icon": "claude-in-chrome.svg"
     },
     {
       "name": "Perplexity Comet",
       "bucket": "browser-agents",
       "site": "https://www.perplexity.ai/comet",
-      "line": "A web browser with an assistant built in."
+      "line": "A web browser with an assistant built in.",
+      "icon": "perplexity-comet.svg"
     },
     {
       "name": "n8n",
       "bucket": "agent-frameworks",
       "site": "https://n8n.io/",
-      "line": "Build automations by joining boxes, with AI steps in between."
+      "line": "Build automations by joining boxes, with AI steps in between.",
+      "icon": "n8n.svg"
     }
   ]
 }
