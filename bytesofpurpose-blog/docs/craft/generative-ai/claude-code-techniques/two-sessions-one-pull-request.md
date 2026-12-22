@@ -94,7 +94,31 @@ primitive"), [#29359](https://github.com/openai/codex/issues/29359),
 and [#67711](https://github.com/openai/codex/issues/67711) ("scheduled 88 wakes for hourly work, 81
 with nothing due").
 
-## What others publish
+## Other uses of monitors
+
+A review loop is only one use. These public projects set up monitors for other things.
+Anthropic's own comes first, then companies, then other projects:
+
+| Project | What it watches | What Claude does |
+|---|---|---|
+| Anthropic's [`m5-onboard` skill](https://github.com/anthropics/claude-plugins-official/blob/main/plugins/cwc-makers/skills/m5-onboard/SKILL.md) | The install on a small M5Stack hardware device | Tells you the moment to press its buttons |
+| DataRobot's [`datarobot-gap-analysis` skill](https://github.com/datarobot-oss/datarobot-agent-skills/blob/main/skills/datarobot-gap-analysis/SKILL.md) | A scan that checks if an AI agent is ready for production | Shows you each check as it finishes |
+| [Convex plugin](https://github.com/convex/convex-backend-skill/blob/main/monitors/monitors.json) | Your app's Convex logs | Hears about a server error as it happens, and is told to look up the cause and fix the file |
+| Redpanda's [`commit-push-pr` skill](https://github.com/redpanda-data/ui-harness/blob/main/commit-push-pr/SKILL.md) | A pull request's CI checks | Reads the logs of a failed check, fixes it and pushes again |
+| [MockServer's `build-monitor` skill](https://github.com/mock-server/mockserver-monorepo/blob/master/.opencode/skills/build-monitor/SKILL.md) | The project's Buildkite builds | Finds why a build failed, fixes it and pushes the fix |
+| [claude-code-my-workflow](https://github.com/pedrohcgs/claude-code-my-workflow/blob/main/.claude/skills/simulation-study/SKILL.md), a template for academic research | The log of a long simulation | Sees progress and errors as they come in |
+| [claudops `dev-server` skill](https://github.com/alexandrbasis/claudops/blob/main/plugins/claudops/skills/dev-server/SKILL.md) | Your dev server's output | Speaks up only when something breaks |
+
+I read how each one is set up. I haven't run them.
+
+Two more ideas from guides: start on the first failing test while the rest are still running
+([Pilot Shell](https://pilot-shell.com/blog/monitor)), or wait for a dev server to say "Ready in" and
+then run the end-to-end tests ([Wmedia](https://wmedia.es/en/tips/claude-code-monitor-tool-event-driven)).
+
+Filter for failures as well as success. A watch that only looks for "passed" says nothing when the run
+crashes.
+
+## Review loops others publish
 
 The closest public setup I found is the **`watch-pr` skill** in the claude-elixir-phoenix plugin. Its
 `--codex` mode posts `@codex review` on the PR, a monitor waits for Codex's review, and Claude fixes,
@@ -109,7 +133,7 @@ Other two-agent loops run locally, not through a PR. Every one has a hard stop:
 | Loop | Agents | How it stops |
 |---|---|---|
 | [watch-pr `--codex`](https://github.com/oliver-kriska/claude-elixir-phoenix/blob/main/plugins/elixir-phoenix/skills/watch-pr/SKILL.md) | Claude and Codex, through a PR | 3 rounds by default, or Codex clean and CI green, or merge, close or time limit |
-| [claude-review-loop](https://github.com/hamelsmu/claude-review-loop) | Claude and up to 4 Codex reviewers | One pass: Claude handles what it agrees with, then the session may end |
+| [claude-review-loop](https://github.com/hamelsmu/claude-review-loop) | Claude and up to 4 Codex reviewers | One pass: a Stop hook won't let Claude finish until Codex has reviewed. Claude handles what it agrees with, then the session may end |
 | [axeldelafosse/loop](https://cdn.jsdelivr.net/gh/axeldelafosse/loop@main/README.md) | Codex and Claude in tmux | A `DONE` promise, or 20 rounds at most, then a draft PR |
 | [Nunc's Claude and Codex loop](https://dev.to/nunc/i-made-claude-code-and-codex-argue-about-my-code-until-they-agreed-1pkd) | Claude and Codex | 3 rounds of plan review, 2 at the done gate, then "NOT CONVERGED" |
 | [ralph-lisa-loop](https://dev.to/yw1975/after-2-years-of-ai-assisted-coding-i-automated-the-one-thing-that-actually-improved-quality-ai-2njh) | Two agents | Hands the call to a person after 5 rounds without agreement |
@@ -166,4 +190,6 @@ fixes until it's green" ([Week 15 what's new](https://code.claude.com/docs/en/wh
 - [Nunc on dev.to](https://dev.to/nunc/i-made-claude-code-and-codex-argue-about-my-code-until-they-agreed-1pkd)
 - [ralph-lisa-loop on dev.to](https://dev.to/yw1975/after-2-years-of-ai-assisted-coding-i-automated-the-one-thing-that-actually-improved-quality-ai-2njh)
 - [claudefa.st: Monitor](https://claudefa.st/blog/guide/mechanics/monitor)
+- [Wmedia: Monitor tool](https://wmedia.es/en/tips/claude-code-monitor-tool-event-driven)
+- [Pilot Shell: Monitor](https://pilot-shell.com/blog/monitor)
 - The rest of the product docs are linked in the table above.
