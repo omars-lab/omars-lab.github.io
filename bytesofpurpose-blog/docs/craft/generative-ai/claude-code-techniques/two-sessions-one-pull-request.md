@@ -109,7 +109,7 @@ Other two-agent loops run locally, not through a PR. Every one has a hard stop:
 | Loop | Agents | How it stops |
 |---|---|---|
 | [watch-pr `--codex`](https://github.com/oliver-kriska/claude-elixir-phoenix/blob/main/plugins/elixir-phoenix/skills/watch-pr/SKILL.md) | Claude and Codex, through a PR | 3 rounds by default, or Codex clean and CI green, or merge, close or time limit |
-| [claude-review-loop](https://github.com/hamelsmu/claude-review-loop) | Claude and up to 4 Codex reviewers | One pass: Claude handles what it agrees with, then the session may end |
+| [claude-review-loop](https://github.com/hamelsmu/claude-review-loop) | Claude and up to 4 Codex reviewers | One pass: a Stop hook won't let Claude finish until Codex has reviewed. Claude handles what it agrees with, then the session may end |
 | [axeldelafosse/loop](https://cdn.jsdelivr.net/gh/axeldelafosse/loop@main/README.md) | Codex and Claude in tmux | A `DONE` promise, or 20 rounds at most, then a draft PR |
 | [Nunc's Claude and Codex loop](https://dev.to/nunc/i-made-claude-code-and-codex-argue-about-my-code-until-they-agreed-1pkd) | Claude and Codex | 3 rounds of plan review, 2 at the done gate, then "NOT CONVERGED" |
 | [ralph-lisa-loop](https://dev.to/yw1975/after-2-years-of-ai-assisted-coding-i-automated-the-one-thing-that-actually-improved-quality-ai-2njh) | Two agents | Hands the call to a person after 5 rounds without agreement |
