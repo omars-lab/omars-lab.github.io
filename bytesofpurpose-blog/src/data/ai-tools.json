@@ -51,6 +51,17 @@
       "icon": "server"
     },
     {
+      "id": "job-architecture",
+      "name": "Architecture",
+      "lane": "skills",
+      "what": "Shapes a software system, and draws it.",
+      "when": "You are choosing how the parts fit together.",
+      "links": [
+        "agent-apps"
+      ],
+      "icon": "network"
+    },
+    {
       "id": "job-design",
       "name": "Design",
       "lane": "skills",
@@ -159,6 +170,28 @@
         "agent-apps"
       ],
       "icon": "book-open"
+    },
+    {
+      "id": "job-finance",
+      "name": "Financial Planning and Budgeting",
+      "lane": "skills",
+      "what": "Tracks spending, builds budgets and models the future.",
+      "when": "You want to know where the money goes, and if it will last.",
+      "links": [
+        "agent-apps"
+      ],
+      "icon": "piggy-bank"
+    },
+    {
+      "id": "job-trading",
+      "name": "Stock Trading",
+      "lane": "skills",
+      "what": "Researches stocks, tests ideas and places trades.",
+      "when": "You are studying the market. Start with paper money.",
+      "links": [
+        "agent-apps"
+      ],
+      "icon": "chart-candlestick"
     },
     {
       "id": "job-documents",
@@ -2298,6 +2331,385 @@
       "site": "https://www.make.com/",
       "line": "Builds automations you can see.",
       "icon": "mark-make-color.svg"
+    },
+    {
+      "name": "Improve codebase architecture",
+      "bucket": "job-architecture",
+      "kind": "skill",
+      "site": "https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/improve-codebase-architecture",
+      "line": "Finds where a codebase's structure needs work."
+    },
+    {
+      "name": "Domain modeling",
+      "bucket": "job-architecture",
+      "kind": "skill",
+      "site": "https://github.com/mattpocock/skills/tree/HEAD/skills/engineering/domain-modeling",
+      "line": "Settles what the parts of a system are called and mean."
+    },
+    {
+      "name": "Architecture patterns",
+      "bucket": "job-architecture",
+      "kind": "skill",
+      "site": "https://github.com/wshobson/agents/tree/HEAD/plugins/backend-development/skills/architecture-patterns",
+      "line": "Clean, hexagonal and domain-driven design for backends."
+    },
+    {
+      "name": "Decision records",
+      "bucket": "job-architecture",
+      "kind": "skill",
+      "site": "https://github.com/wshobson/agents/tree/HEAD/plugins/documentation-generation/skills/architecture-decision-records",
+      "line": "Writes down each big technical choice, and why."
+    },
+    {
+      "name": "Docs and decision records",
+      "bucket": "job-architecture",
+      "kind": "skill",
+      "site": "https://github.com/addyosmani/agent-skills/tree/HEAD/skills/documentation-and-adrs",
+      "line": "Keeps the docs and the decisions with the code."
+    },
+    {
+      "name": "Excalidraw diagrams",
+      "bucket": "job-architecture",
+      "kind": "skill",
+      "site": "https://github.com/coleam00/excalidraw-diagram-skill",
+      "line": "Draws a system as an Excalidraw sketch.",
+      "icon": "mark-excalidraw.svg"
+    },
+    {
+      "name": "draw.io MCP",
+      "bucket": "job-architecture",
+      "kind": "mcp",
+      "site": "https://github.com/jgraph/drawio-mcp",
+      "line": "Makes and edits draw.io diagrams.",
+      "icon": "mark-diagramsdotnet.svg"
+    },
+    {
+      "name": "Excalidraw MCP",
+      "bucket": "job-architecture",
+      "kind": "mcp",
+      "site": "https://github.com/excalidraw/excalidraw-mcp",
+      "line": "Draws Excalidraw sketches in the chat.",
+      "icon": "mark-excalidraw.svg"
+    },
+    {
+      "name": "Eraser MCP",
+      "bucket": "job-architecture",
+      "kind": "mcp",
+      "site": "https://docs.eraser.io/mcp",
+      "line": "Creates and updates diagrams in Eraser."
+    },
+    {
+      "name": "IcePanel MCP",
+      "bucket": "job-architecture",
+      "kind": "mcp",
+      "site": "https://github.com/IcePanel/mcp-server",
+      "line": "Connects an agent to your IcePanel model."
+    },
+    {
+      "name": "Mermaid MCP",
+      "bucket": "job-architecture",
+      "kind": "mcp",
+      "site": "https://github.com/hustcc/mcp-mermaid",
+      "line": "Turns text into Mermaid diagrams. Made by the community.",
+      "icon": "mark-mermaid.svg"
+    },
+    {
+      "name": "Eraser",
+      "bucket": "job-architecture",
+      "kind": "app",
+      "site": "https://www.eraser.io/",
+      "line": "Diagrams and design reviews drawn from your code and cloud."
+    },
+    {
+      "name": "IcePanel",
+      "bucket": "job-architecture",
+      "kind": "app",
+      "site": "https://icepanel.io/",
+      "line": "A map of your software you can zoom into."
+    },
+    {
+      "name": "Structurizr",
+      "bucket": "job-architecture",
+      "kind": "app",
+      "site": "https://structurizr.com/",
+      "line": "Describe a system in code, get its C4 diagrams."
+    },
+    {
+      "name": "LikeC4",
+      "bucket": "job-architecture",
+      "kind": "app",
+      "site": "https://likec4.dev/",
+      "line": "Architecture as code, with diagrams that stay current."
+    },
+    {
+      "name": "draw.io",
+      "bucket": "job-architecture",
+      "kind": "app",
+      "site": "https://www.drawio.com/",
+      "line": "Free diagrams, stored where you choose.",
+      "icon": "mark-diagramsdotnet.svg"
+    },
+    {
+      "name": "Excalidraw",
+      "bucket": "job-architecture",
+      "kind": "app",
+      "site": "https://excalidraw.com/",
+      "line": "A shared whiteboard with a hand-drawn look.",
+      "icon": "mark-excalidraw.svg"
+    },
+    {
+      "name": "Mermaid",
+      "bucket": "job-architecture",
+      "kind": "app",
+      "site": "https://mermaid.ai/",
+      "line": "Text in, diagram out.",
+      "icon": "mark-mermaid.svg"
+    },
+    {
+      "name": "D2",
+      "bucket": "job-architecture",
+      "kind": "app",
+      "site": "https://d2lang.com/",
+      "line": "A small language for drawing diagrams."
+    },
+    {
+      "name": "Three-statement model",
+      "bucket": "job-finance",
+      "kind": "skill",
+      "site": "https://github.com/anthropics/financial-services/tree/HEAD/plugins/vertical-plugins/financial-analysis/skills/3-statement-model",
+      "line": "Builds income, balance sheet and cash flow in one model.",
+      "icon": "mark-claude-color.svg"
+    },
+    {
+      "name": "Discounted cash flow",
+      "bucket": "job-finance",
+      "kind": "skill",
+      "site": "https://github.com/anthropics/financial-services/tree/HEAD/plugins/vertical-plugins/financial-analysis/skills/dcf-model",
+      "line": "Works out what a business is worth from its future cash.",
+      "icon": "mark-claude-color.svg"
+    },
+    {
+      "name": "Spreadsheet audit",
+      "bucket": "job-finance",
+      "kind": "skill",
+      "site": "https://github.com/anthropics/financial-services/tree/HEAD/plugins/vertical-plugins/financial-analysis/skills/audit-xls",
+      "line": "Finds mistakes in a financial spreadsheet.",
+      "icon": "mark-claude-color.svg"
+    },
+    {
+      "name": "YNAB MCP",
+      "bucket": "job-finance",
+      "kind": "mcp",
+      "site": "https://support.ynab.com/en_us/mcp-S1wvNaXAMe",
+      "line": "Reads and updates your YNAB budget."
+    },
+    {
+      "name": "Monarch MCP",
+      "bucket": "job-finance",
+      "kind": "mcp",
+      "site": "https://www.monarch.com/blog/monarch-mcp",
+      "line": "Brings your Monarch accounts and budget into a chat."
+    },
+    {
+      "name": "Copilot Money connector",
+      "bucket": "job-finance",
+      "kind": "mcp",
+      "site": "https://www.copilot.money/connector",
+      "line": "Lets an assistant read your money. It can't change anything."
+    },
+    {
+      "name": "YNAB",
+      "bucket": "job-finance",
+      "kind": "app",
+      "site": "https://www.ynab.com/",
+      "line": "Gives every dollar a job."
+    },
+    {
+      "name": "Monarch",
+      "bucket": "job-finance",
+      "kind": "app",
+      "site": "https://www.monarch.com/",
+      "line": "Accounts, budgets and goals in one place."
+    },
+    {
+      "name": "Copilot Money",
+      "bucket": "job-finance",
+      "kind": "app",
+      "site": "https://www.copilot.money/",
+      "line": "Tracks spending, budgets and net worth."
+    },
+    {
+      "name": "Rocket Money",
+      "bucket": "job-finance",
+      "kind": "app",
+      "site": "https://www.rocketmoney.com/",
+      "line": "Finds and cancels subscriptions, and sets a budget."
+    },
+    {
+      "name": "Origin",
+      "bucket": "job-finance",
+      "kind": "app",
+      "site": "https://useorigin.com/",
+      "line": "Budgeting, investing and AI planning together."
+    },
+    {
+      "name": "Era",
+      "bucket": "job-finance",
+      "kind": "app",
+      "site": "https://era.app/",
+      "line": "Lets your AI assistant help manage your money."
+    },
+    {
+      "name": "Boldin",
+      "bucket": "job-finance",
+      "kind": "app",
+      "site": "https://www.boldin.com/",
+      "line": "Plans retirement, with what-if scenarios."
+    },
+    {
+      "name": "ProjectionLab",
+      "bucket": "job-finance",
+      "kind": "app",
+      "site": "https://projectionlab.com/",
+      "line": "Simulates your money years ahead."
+    },
+    {
+      "name": "Actual Budget",
+      "bucket": "job-finance",
+      "kind": "app",
+      "site": "https://actualbudget.org/",
+      "line": "Open source budgeting that keeps your data with you.",
+      "icon": "mark-actualbudget.svg"
+    },
+    {
+      "name": "Earnings analysis",
+      "bucket": "job-trading",
+      "kind": "skill",
+      "site": "https://github.com/anthropics/financial-services/tree/HEAD/plugins/vertical-plugins/equity-research/skills/earnings-analysis",
+      "line": "Works through a company's results after they come out.",
+      "icon": "mark-claude-color.svg"
+    },
+    {
+      "name": "Thesis tracker",
+      "bucket": "job-trading",
+      "kind": "skill",
+      "site": "https://github.com/anthropics/financial-services/tree/HEAD/plugins/vertical-plugins/equity-research/skills/thesis-tracker",
+      "line": "Keeps the reasons you own a stock, and checks them.",
+      "icon": "mark-claude-color.svg"
+    },
+    {
+      "name": "US stock analysis",
+      "bucket": "job-trading",
+      "kind": "skill",
+      "site": "https://github.com/tradermonty/claude-trading-skills/tree/HEAD/skills/us-stock-analysis",
+      "line": "Looks at a US company's numbers and chart."
+    },
+    {
+      "name": "Technical analyst",
+      "bucket": "job-trading",
+      "kind": "skill",
+      "site": "https://github.com/tradermonty/claude-trading-skills/tree/HEAD/skills/technical-analyst",
+      "line": "Reads price charts."
+    },
+    {
+      "name": "Backtest expert",
+      "bucket": "job-trading",
+      "kind": "skill",
+      "site": "https://github.com/tradermonty/claude-trading-skills/tree/HEAD/skills/backtest-expert",
+      "line": "Tests a trading idea on past prices."
+    },
+    {
+      "name": "Position sizer",
+      "bucket": "job-trading",
+      "kind": "skill",
+      "site": "https://github.com/tradermonty/claude-trading-skills/tree/HEAD/skills/position-sizer",
+      "line": "Works out how much to risk on one trade."
+    },
+    {
+      "name": "Alpaca MCP",
+      "bucket": "job-trading",
+      "kind": "mcp",
+      "site": "https://github.com/alpacahq/alpaca-mcp-server",
+      "line": "Trades stocks, funds, options and crypto on Alpaca."
+    },
+    {
+      "name": "Robinhood Trading MCP",
+      "bucket": "job-trading",
+      "kind": "mcp",
+      "site": "https://robinhood.com/us/en/agents/external-agents/",
+      "line": "Lets an agent trade from its own Robinhood account.",
+      "icon": "mark-robinhood.svg"
+    },
+    {
+      "name": "Alpha Vantage MCP",
+      "bucket": "job-trading",
+      "kind": "mcp",
+      "site": "https://mcp.alphavantage.co/",
+      "line": "Stock prices and company data."
+    },
+    {
+      "name": "Massive MCP",
+      "bucket": "job-trading",
+      "kind": "mcp",
+      "site": "https://github.com/massive-com/mcp_massive",
+      "line": "Market data. It used to be Polygon.io."
+    },
+    {
+      "name": "TradingView",
+      "bucket": "job-trading",
+      "kind": "app",
+      "site": "https://www.tradingview.com/",
+      "line": "Charts and a community of traders.",
+      "icon": "mark-tradingview.svg"
+    },
+    {
+      "name": "TrendSpider",
+      "bucket": "job-trading",
+      "kind": "app",
+      "site": "https://trendspider.com/",
+      "line": "Automates chart reading and market research."
+    },
+    {
+      "name": "Composer",
+      "bucket": "job-trading",
+      "kind": "app",
+      "site": "https://www.composer.trade/",
+      "line": "Builds, tests and runs trading rules with AI."
+    },
+    {
+      "name": "Trade Ideas",
+      "bucket": "job-trading",
+      "kind": "app",
+      "site": "https://www.trade-ideas.com/",
+      "line": "Scans the market live for setups."
+    },
+    {
+      "name": "AlphaSense",
+      "bucket": "job-trading",
+      "kind": "app",
+      "site": "https://www.alpha-sense.com/",
+      "line": "Searches filings, research and company news."
+    },
+    {
+      "name": "Public",
+      "bucket": "job-trading",
+      "kind": "app",
+      "site": "https://public.com/",
+      "line": "A brokerage where you can build trading agents."
+    },
+    {
+      "name": "OpenBB",
+      "bucket": "job-trading",
+      "kind": "app",
+      "site": "https://github.com/OpenBB-finance/OpenBB",
+      "line": "Open source market data for analysts and agents."
+    },
+    {
+      "name": "TradingAgents",
+      "bucket": "job-trading",
+      "kind": "app",
+      "site": "https://github.com/TauricResearch/TradingAgents",
+      "line": "Open source agents that debate a trade. For research."
     }
   ]
 }
