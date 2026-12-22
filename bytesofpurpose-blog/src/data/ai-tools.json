@@ -1,0 +1,783 @@
+{
+  "checked": "2026-12-22",
+  "lanes": [
+    {
+      "id": "use",
+      "name": "What you use",
+      "line": "Open it and work with it."
+    },
+    {
+      "id": "build",
+      "name": "What you build with",
+      "line": "The parts inside an AI app."
+    },
+    {
+      "id": "trust",
+      "name": "What keeps it honest",
+      "line": "Checks, limits and safe places to run."
+    },
+    {
+      "id": "store",
+      "name": "What it remembers from",
+      "line": "Where the meaning is stored."
+    }
+  ],
+  "buckets": [
+    {
+      "id": "chat",
+      "name": "Chat",
+      "lane": "use",
+      "what": "Ask in plain words, get an answer back.",
+      "when": "You want an answer, a draft or a second opinion.",
+      "links": [
+        "models"
+      ]
+    },
+    {
+      "id": "agent-apps",
+      "name": "Agent apps",
+      "lane": "use",
+      "what": "Give it a goal. It plans, edits files, runs commands and shows you the result.",
+      "when": "The work has steps, and you would rather review than type.",
+      "links": [
+        "models",
+        "tools-mcp",
+        "agent-sandbox"
+      ]
+    },
+    {
+      "id": "browser-agents",
+      "name": "Browser agents",
+      "lane": "use",
+      "what": "An agent that reads and clicks web pages for you.",
+      "when": "The task lives on a site that has no API.",
+      "links": [
+        "models"
+      ]
+    },
+    {
+      "id": "coding-agent-addons",
+      "name": "Add-ons for coding agents",
+      "lane": "use",
+      "what": "Small plugins that give a coding agent one more sense, such as hearing a new PR comment.",
+      "when": "Your agent is good, but you keep telling it that something changed.",
+      "links": [
+        "agent-apps"
+      ]
+    },
+    {
+      "id": "models",
+      "name": "Models and gateways",
+      "lane": "build",
+      "what": "The language models, the places that run them, and the layer that routes calls to them.",
+      "when": "Every AI app needs one. Pick by quality, price and where your data may go.",
+      "links": [
+        "evals",
+        "guardrails"
+      ]
+    },
+    {
+      "id": "agent-frameworks",
+      "name": "Agent loop and frameworks",
+      "lane": "build",
+      "what": "Libraries that run the loop: think, call a tool, read the result, repeat.",
+      "when": "You are building your own agent instead of using a ready-made one.",
+      "links": [
+        "models",
+        "tools-mcp",
+        "retrieval",
+        "agent-memory",
+        "evals"
+      ]
+    },
+    {
+      "id": "tools-mcp",
+      "name": "Tools and MCP",
+      "lane": "build",
+      "what": "A standard way to let a model use your files, databases and apps.",
+      "when": "The model has to do something, not only say something.",
+      "links": [
+        "guardrails"
+      ]
+    },
+    {
+      "id": "retrieval",
+      "name": "Retrieval",
+      "lane": "build",
+      "what": "Finds the right passages first, so the answer comes from your own material.",
+      "when": "The answer is in your documents, not in the model.",
+      "links": [
+        "vector"
+      ]
+    },
+    {
+      "id": "agent-memory",
+      "name": "Agent memory",
+      "lane": "build",
+      "what": "Keeps what was said and learned between sessions.",
+      "when": "You are tired of telling the agent the same thing twice.",
+      "links": [
+        "vector"
+      ]
+    },
+    {
+      "id": "evals",
+      "name": "Evals and tracing",
+      "lane": "trust",
+      "what": "Shows what the model did, and scores whether it was any good.",
+      "when": "You changed a prompt and need to know if it got better.",
+      "links": [
+        "models"
+      ]
+    },
+    {
+      "id": "guardrails",
+      "name": "Guardrails",
+      "lane": "trust",
+      "what": "Checks what goes in and what comes out, and limits what tools may do.",
+      "when": "Other people will use it, or it can touch something that matters.",
+      "links": [
+        "models"
+      ]
+    },
+    {
+      "id": "agent-sandbox",
+      "name": "Agent sandbox",
+      "lane": "trust",
+      "what": "A closed place to run an agent, or the code it writes.",
+      "when": "The agent runs code you have not read.",
+      "links": []
+    },
+    {
+      "id": "vector",
+      "name": "Vector store",
+      "lane": "store",
+      "what": "Finds text or images by meaning, not by matching words.",
+      "when": "You search by idea, over more text than fits in a prompt.",
+      "links": []
+    }
+  ],
+  "tools": [
+    {
+      "name": "ChatGPT",
+      "bucket": "chat",
+      "site": "https://chatgpt.com/overview/",
+      "line": "OpenAI's assistant for questions, writing, files and images."
+    },
+    {
+      "name": "Claude",
+      "bucket": "chat",
+      "site": "https://claude.com/product/overview",
+      "line": "Anthropic's assistant for questions, documents, spreadsheets and scheduled tasks."
+    },
+    {
+      "name": "Gemini",
+      "bucket": "chat",
+      "site": "https://gemini.google/about/",
+      "line": "Google's assistant, with live voice."
+    },
+    {
+      "name": "Microsoft Copilot",
+      "bucket": "chat",
+      "site": "https://www.microsoft.com/en-us/microsoft-365-copilot",
+      "line": "Microsoft's assistant, built into its office apps."
+    },
+    {
+      "name": "Perplexity",
+      "bucket": "chat",
+      "site": "https://www.perplexity.ai/",
+      "line": "Answers questions from the web and shows its sources."
+    },
+    {
+      "name": "Open WebUI",
+      "bucket": "chat",
+      "site": "https://openwebui.com/",
+      "line": "A chat page you host yourself and connect to any model."
+    },
+    {
+      "name": "LibreChat",
+      "bucket": "chat",
+      "site": "https://www.librechat.ai/",
+      "line": "One self-hosted chat page for models from many companies."
+    },
+    {
+      "name": "assistant-ui",
+      "bucket": "chat",
+      "site": "https://www.assistant-ui.com/",
+      "line": "React parts for building your own chat screen."
+    },
+    {
+      "name": "Claude Code",
+      "bucket": "agent-apps",
+      "site": "https://claude.com/product/claude-code",
+      "line": "Anthropic's coding agent for the terminal and editor."
+    },
+    {
+      "name": "OpenAI Codex",
+      "bucket": "agent-apps",
+      "site": "https://openai.com/codex/",
+      "line": "OpenAI's coding agent, from planning to review."
+    },
+    {
+      "name": "GitHub Copilot",
+      "bucket": "agent-apps",
+      "site": "https://github.com/features/copilot",
+      "line": "Takes a GitHub issue through to a reviewed pull request."
+    },
+    {
+      "name": "Cursor",
+      "bucket": "agent-apps",
+      "site": "https://cursor.com/",
+      "line": "A code editor with agents built in."
+    },
+    {
+      "name": "Google Antigravity",
+      "bucket": "agent-apps",
+      "site": "https://antigravity.google/",
+      "line": "Google's agent platform: a desktop app, an editor and a command line."
+    },
+    {
+      "name": "OpenCode",
+      "bucket": "agent-apps",
+      "site": "https://opencode.ai/",
+      "line": "An open source coding agent that works with many model providers."
+    },
+    {
+      "name": "goose",
+      "bucket": "agent-apps",
+      "site": "https://goose-docs.ai/",
+      "line": "An open source agent for your desktop or terminal, for more than code."
+    },
+    {
+      "name": "OpenClaw",
+      "bucket": "agent-apps",
+      "site": "https://openclaw.ai/",
+      "line": "An open source agent that uses a computer, and takes orders by chat."
+    },
+    {
+      "name": "Claude Agent SDK",
+      "bucket": "agent-frameworks",
+      "site": "https://code.claude.com/docs/en/agent-sdk/overview",
+      "line": "Claude Code's agent loop as a library."
+    },
+    {
+      "name": "LangChain",
+      "bucket": "agent-frameworks",
+      "site": "https://www.langchain.com/langchain",
+      "line": "Ready-made agent patterns and many integrations."
+    },
+    {
+      "name": "LangGraph",
+      "bucket": "agent-frameworks",
+      "site": "https://www.langchain.com/langgraph",
+      "line": "Agents as a graph of steps that can pause, resume and ask a person."
+    },
+    {
+      "name": "OpenAI Agents SDK",
+      "bucket": "agent-frameworks",
+      "site": "https://openai.github.io/openai-agents-python/",
+      "line": "OpenAI's library for agents that use tools and hand work to each other."
+    },
+    {
+      "name": "Pydantic AI",
+      "bucket": "agent-frameworks",
+      "site": "https://pydantic.dev/docs/ai/overview/",
+      "line": "Agents in Python with typed inputs and outputs."
+    },
+    {
+      "name": "Vercel AI SDK",
+      "bucket": "agent-frameworks",
+      "site": "https://ai-sdk.dev/",
+      "line": "A TypeScript kit for AI features in web apps."
+    },
+    {
+      "name": "CrewAI",
+      "bucket": "agent-frameworks",
+      "site": "https://crewai.com/",
+      "line": "Teams of agents, each with a role."
+    },
+    {
+      "name": "Microsoft Agent Framework",
+      "bucket": "agent-frameworks",
+      "site": "https://learn.microsoft.com/en-us/agent-framework/",
+      "line": "Microsoft's framework for agents in .NET and Python."
+    },
+    {
+      "name": "Claude (Anthropic API)",
+      "bucket": "models",
+      "site": "https://platform.claude.com/docs",
+      "line": "Claude models through an API."
+    },
+    {
+      "name": "OpenAI API",
+      "bucket": "models",
+      "site": "https://developers.openai.com/api/docs",
+      "line": "OpenAI's models through an API."
+    },
+    {
+      "name": "Gemini API",
+      "bucket": "models",
+      "site": "https://ai.google.dev/gemini-api/docs",
+      "line": "Google's Gemini models through an API."
+    },
+    {
+      "name": "Ollama",
+      "bucket": "models",
+      "site": "https://ollama.com/",
+      "line": "Runs open models on your own computer."
+    },
+    {
+      "name": "LM Studio",
+      "bucket": "models",
+      "site": "https://lmstudio.ai/",
+      "line": "A desktop app for running open models, now with its own agent."
+    },
+    {
+      "name": "LiteLLM",
+      "bucket": "models",
+      "site": "https://docs.litellm.ai/",
+      "line": "One API in front of 100+ model providers, with keys and budgets."
+    },
+    {
+      "name": "Amazon Bedrock",
+      "bucket": "models",
+      "site": "https://aws.amazon.com/bedrock/",
+      "line": "Models from several companies, inside AWS."
+    },
+    {
+      "name": "Hugging Face",
+      "bucket": "models",
+      "site": "https://huggingface.co/",
+      "line": "Where open models and datasets are shared."
+    },
+    {
+      "name": "vLLM",
+      "bucket": "models",
+      "site": "https://vllm.ai/",
+      "line": "Serves open models fast on your own GPUs."
+    },
+    {
+      "name": "Model Context Protocol",
+      "bucket": "tools-mcp",
+      "site": "https://modelcontextprotocol.io/",
+      "line": "The open standard for connecting models to tools and data."
+    },
+    {
+      "name": "FastMCP",
+      "bucket": "tools-mcp",
+      "site": "https://gofastmcp.com/",
+      "line": "Write an MCP server without handling the protocol."
+    },
+    {
+      "name": "MCP Inspector",
+      "bucket": "tools-mcp",
+      "site": "https://modelcontextprotocol.io/docs/tools/inspector",
+      "line": "Test and debug an MCP server."
+    },
+    {
+      "name": "MCP Toolbox for Databases",
+      "bucket": "tools-mcp",
+      "site": "https://mcp-toolbox.dev/",
+      "line": "Ready-made MCP tools for databases."
+    },
+    {
+      "name": "Docker MCP Toolkit",
+      "bucket": "tools-mcp",
+      "site": "https://docs.docker.com/ai/mcp-catalog-and-toolkit/",
+      "line": "Find MCP servers and run them in containers."
+    },
+    {
+      "name": "Playwright MCP",
+      "bucket": "tools-mcp",
+      "site": "https://github.com/microsoft/playwright-mcp",
+      "line": "Lets an agent drive a browser."
+    },
+    {
+      "name": "Chrome DevTools MCP",
+      "bucket": "tools-mcp",
+      "site": "https://developer.chrome.com/docs/devtools/agents",
+      "line": "Lets an agent inspect a page in a real Chrome."
+    },
+    {
+      "name": "Composio",
+      "bucket": "tools-mcp",
+      "site": "https://composio.dev/",
+      "line": "Connects an agent to a large set of apps."
+    },
+    {
+      "name": "LlamaIndex",
+      "bucket": "retrieval",
+      "site": "https://www.llamaindex.ai/",
+      "line": "Turns PDFs and other documents into something a model can use."
+    },
+    {
+      "name": "Haystack",
+      "bucket": "retrieval",
+      "site": "https://haystack.deepset.ai/",
+      "line": "Building blocks for search and question answering."
+    },
+    {
+      "name": "Sentence Transformers",
+      "bucket": "retrieval",
+      "site": "https://sbert.net/",
+      "line": "A Python library that turns text into vectors."
+    },
+    {
+      "name": "Docling",
+      "bucket": "retrieval",
+      "site": "https://docling.ai/",
+      "line": "Reads documents and keeps their tables and layout."
+    },
+    {
+      "name": "Cohere Embed and Rerank",
+      "bucket": "retrieval",
+      "site": "https://cohere.com/rerank",
+      "line": "Turns text into vectors, then puts the best results first."
+    },
+    {
+      "name": "Voyage AI",
+      "bucket": "retrieval",
+      "site": "https://www.voyageai.com/",
+      "line": "Embedding and reranking models for search."
+    },
+    {
+      "name": "Microsoft GraphRAG",
+      "bucket": "retrieval",
+      "site": "https://microsoft.github.io/graphrag/",
+      "line": "Builds a graph from your text, then answers from it."
+    },
+    {
+      "name": "LightRAG",
+      "bucket": "retrieval",
+      "site": "https://github.com/HKUDS/LightRAG",
+      "line": "A lighter way to mix a graph with retrieval."
+    },
+    {
+      "name": "Langfuse",
+      "bucket": "evals",
+      "site": "https://langfuse.com/",
+      "line": "Open platform for tracing and scoring AI apps."
+    },
+    {
+      "name": "LangSmith",
+      "bucket": "evals",
+      "site": "https://www.langchain.com/langsmith/observability",
+      "line": "LangChain's tracing and monitoring."
+    },
+    {
+      "name": "Arize Phoenix",
+      "bucket": "evals",
+      "site": "https://arize.com/phoenix/",
+      "line": "Tracing and experiments you can host yourself."
+    },
+    {
+      "name": "Braintrust",
+      "bucket": "evals",
+      "site": "https://www.braintrust.dev/",
+      "line": "Turns problems found in logs into tests."
+    },
+    {
+      "name": "Ragas",
+      "bucket": "evals",
+      "site": "https://docs.ragas.io/",
+      "line": "Scores for answers built on retrieval."
+    },
+    {
+      "name": "DeepEval",
+      "bucket": "evals",
+      "site": "https://deepeval.com/",
+      "line": "Tests for AI output, written like unit tests."
+    },
+    {
+      "name": "promptfoo",
+      "bucket": "evals",
+      "site": "https://www.promptfoo.dev/",
+      "line": "Compares prompts and looks for security holes."
+    },
+    {
+      "name": "Inspect",
+      "bucket": "evals",
+      "site": "https://inspect.aisi.org.uk/",
+      "line": "An open framework for evaluating models."
+    },
+    {
+      "name": "Mem0",
+      "bucket": "agent-memory",
+      "site": "https://mem0.ai/",
+      "line": "Remembers each user across sessions."
+    },
+    {
+      "name": "Letta",
+      "bucket": "agent-memory",
+      "site": "https://docs.letta.com/",
+      "line": "A platform for agents that keep their state."
+    },
+    {
+      "name": "Graphiti",
+      "bucket": "agent-memory",
+      "site": "https://help.getzep.com/graphiti",
+      "line": "A graph of facts that knows when each one was true."
+    },
+    {
+      "name": "Zep",
+      "bucket": "agent-memory",
+      "site": "https://www.getzep.com/",
+      "line": "A managed context layer for agents, from the makers of Graphiti."
+    },
+    {
+      "name": "Cognee",
+      "bucket": "agent-memory",
+      "site": "https://www.cognee.ai/",
+      "line": "Builds a memory from your company's tools."
+    },
+    {
+      "name": "LangMem",
+      "bucket": "agent-memory",
+      "site": "https://langchain-ai.github.io/langmem/",
+      "line": "Long-term memory for LangGraph agents."
+    },
+    {
+      "name": "NeMo Guardrails",
+      "bucket": "guardrails",
+      "site": "https://docs.nvidia.com/nemo/guardrails/latest/index.html",
+      "line": "NVIDIA's library for rules around a chat or agent."
+    },
+    {
+      "name": "Guardrails AI",
+      "bucket": "guardrails",
+      "site": "https://guardrailsai.com/hub",
+      "line": "A set of checks you can put on a model's output."
+    },
+    {
+      "name": "Presidio",
+      "bucket": "guardrails",
+      "site": "https://presidio.dataprivacystack.org/",
+      "line": "Finds and hides personal data."
+    },
+    {
+      "name": "Cedar",
+      "bucket": "guardrails",
+      "site": "https://www.cedarpolicy.com/",
+      "line": "A small language for saying who may do what."
+    },
+    {
+      "name": "Amazon Bedrock Guardrails",
+      "bucket": "guardrails",
+      "site": "https://aws.amazon.com/bedrock/guardrails/",
+      "line": "Content and privacy filters for models on AWS."
+    },
+    {
+      "name": "Google Model Armor",
+      "bucket": "guardrails",
+      "site": "https://cloud.google.com/security/products/model-armor",
+      "line": "Screens prompts and answers for attacks and leaks."
+    },
+    {
+      "name": "LLM Guard",
+      "bucket": "guardrails",
+      "site": "https://protectai.github.io/llm-guard/",
+      "line": "Scanners for prompts and answers."
+    },
+    {
+      "name": "pgvector",
+      "bucket": "vector",
+      "site": "https://github.com/pgvector/pgvector",
+      "line": "Vector search inside Postgres."
+    },
+    {
+      "name": "Qdrant",
+      "bucket": "vector",
+      "site": "https://qdrant.tech/",
+      "line": "A vector search engine written in Rust."
+    },
+    {
+      "name": "Chroma",
+      "bucket": "vector",
+      "site": "https://www.trychroma.com/",
+      "line": "Open source search storage for AI apps."
+    },
+    {
+      "name": "Pinecone",
+      "bucket": "vector",
+      "site": "https://www.pinecone.io/",
+      "line": "A managed vector database."
+    },
+    {
+      "name": "Weaviate",
+      "bucket": "vector",
+      "site": "https://weaviate.io/",
+      "line": "A vector database with keyword search too."
+    },
+    {
+      "name": "Milvus",
+      "bucket": "vector",
+      "site": "https://milvus.io/",
+      "line": "A vector database for very large collections."
+    },
+    {
+      "name": "LanceDB",
+      "bucket": "vector",
+      "site": "https://lancedb.com/",
+      "line": "Stores vectors next to images, video and text."
+    },
+    {
+      "name": "FAISS",
+      "bucket": "vector",
+      "site": "https://faiss.ai/",
+      "line": "Meta's library for fast vector search, with no server."
+    },
+    {
+      "name": "E2B",
+      "bucket": "agent-sandbox",
+      "site": "https://e2b.dev/",
+      "line": "A separate cloud machine for each agent."
+    },
+    {
+      "name": "Daytona",
+      "bucket": "agent-sandbox",
+      "site": "https://www.daytona.io/",
+      "line": "Fast throwaway environments for running AI code."
+    },
+    {
+      "name": "Modal",
+      "bucket": "agent-sandbox",
+      "site": "https://modal.com/",
+      "line": "Cloud compute for AI jobs, started from code."
+    },
+    {
+      "name": "Firecracker",
+      "bucket": "agent-sandbox",
+      "site": "https://firecracker-microvm.github.io/",
+      "line": "Tiny virtual machines that start fast."
+    },
+    {
+      "name": "gVisor",
+      "bucket": "agent-sandbox",
+      "site": "https://gvisor.dev/",
+      "line": "A safety layer between a container and the machine."
+    },
+    {
+      "name": "Anthropic Sandbox Runtime",
+      "bucket": "agent-sandbox",
+      "site": "https://github.com/anthropics/sandbox-runtime",
+      "line": "Limits which files and sites a process may reach, without a container."
+    },
+    {
+      "name": "Microsandbox",
+      "bucket": "agent-sandbox",
+      "site": "https://microsandbox.dev/",
+      "line": "Small virtual machines for untrusted code, on your own computer."
+    },
+    {
+      "name": "Gemini CLI",
+      "bucket": "agent-apps",
+      "site": "https://geminicli.com/",
+      "line": "Google's coding agent for the terminal.",
+      "note": "Being replaced by Google Antigravity"
+    },
+    {
+      "name": "Google Jules",
+      "bucket": "agent-apps",
+      "site": "https://jules.google/",
+      "line": "Google's coding agent that works on a repo in the background."
+    },
+    {
+      "name": "Gemini Code Assist",
+      "bucket": "agent-apps",
+      "site": "https://developers.google.com/gemini-code-assist/docs/use-code-assist-github",
+      "line": "Google's reviewer for pull requests on GitHub."
+    },
+    {
+      "name": "Aider",
+      "bucket": "agent-apps",
+      "site": "https://aider.chat/",
+      "line": "Pair programming in the terminal. It can act on comments you leave in the code."
+    },
+    {
+      "name": "Cline",
+      "bucket": "agent-apps",
+      "site": "https://cline.bot/",
+      "line": "An open source coding agent.",
+      "note": "Says it is joining Replit"
+    },
+    {
+      "name": "Roo Code",
+      "bucket": "agent-apps",
+      "site": "https://docs.roocode.com/",
+      "line": "A coding agent inside VS Code."
+    },
+    {
+      "name": "Devin",
+      "bucket": "agent-apps",
+      "site": "https://devin.ai/",
+      "line": "A cloud software engineer that wakes up for comments on its own pull requests."
+    },
+    {
+      "name": "Sourcegraph Amp",
+      "bucket": "agent-apps",
+      "site": "https://ampcode.com/",
+      "line": "A coding agent whose threads can follow a pull request."
+    },
+    {
+      "name": "Windsurf",
+      "bucket": "agent-apps",
+      "site": "https://docs.windsurf.com/",
+      "line": "A code editor with an agent inside.",
+      "note": "Its docs now open Devin Desktop"
+    },
+    {
+      "name": "Factory",
+      "bucket": "agent-apps",
+      "site": "https://factory.com/",
+      "line": "Coding agents, called Droids, that run on events or a schedule."
+    },
+    {
+      "name": "Kiro",
+      "bucket": "agent-apps",
+      "site": "https://kiro.dev/",
+      "line": "Agents that plan, build and review, on your machine or in the cloud."
+    },
+    {
+      "name": "claude-pr-sentinel",
+      "bucket": "coding-agent-addons",
+      "site": "https://github.com/karlkfi/claude-pr-sentinel",
+      "line": "Wakes a Claude Code session when a PR's checks fail or it has a merge conflict."
+    },
+    {
+      "name": "claude-pr-watch",
+      "bucket": "coding-agent-addons",
+      "site": "https://github.com/Serisium/claude-pr-watch",
+      "line": "Tells a running Claude Code session about new PR comments, checks and merges."
+    },
+    {
+      "name": "claude-annotate",
+      "bucket": "coding-agent-addons",
+      "site": "https://github.com/csark0812/claude-annotate",
+      "line": "Draw on your local web page and send the notes to Claude Code."
+    },
+    {
+      "name": "agent-comments",
+      "bucket": "coding-agent-addons",
+      "site": "https://github.com/RatulMaharaj/agent-comments",
+      "line": "Leave comments on your UI for a coding agent to fix."
+    },
+    {
+      "name": "Claude in Chrome",
+      "bucket": "browser-agents",
+      "site": "https://claude.com/chrome",
+      "line": "Claude reads the page you are signed in to, then clicks and types while you decide."
+    },
+    {
+      "name": "Perplexity Comet",
+      "bucket": "browser-agents",
+      "site": "https://www.perplexity.ai/comet",
+      "line": "A web browser with an assistant built in."
+    },
+    {
+      "name": "n8n",
+      "bucket": "agent-frameworks",
+      "site": "https://n8n.io/",
+      "line": "Build automations by joining boxes, with AI steps in between."
+    }
+  ]
+}
