@@ -8,6 +8,7 @@ sidebar_position: 15.9
 authors: [oeid]
 tags: [claude-code, ai, productivity, evals, claude-md]
 draft: true
+image: /img/claude-code/auditing-your-claude-md-before-you-ab-test-it.png
 questions:
   - What does /doctor prompt-audit do in Claude Code?
   - Should I audit my CLAUDE.md or A/B test it?
@@ -30,6 +31,8 @@ They answer different questions:
 
 So use them in that order. Audit first, to find the lines worth a look. Then A/B test the ones you
 aren't sure about.
+
+![Audit your CLAUDE.md, then A/B test it. The audit reads: it finds a rule that names a deleted script, and two files that disagree. The A/B test runs: a test passes with a rule and without it, so the rule is a cut to propose. The example is made up.](/img/claude-code/auditing-your-claude-md-before-you-ab-test-it.png)
 
 I haven't run the audit on my own files yet. This page compares how the two work, not their results.
 
