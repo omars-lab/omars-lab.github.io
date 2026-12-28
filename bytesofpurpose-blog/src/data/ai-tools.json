@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-22",
+  "checked": "2026-12-27",
   "lanes": [
     {
       "id": "skills",
@@ -434,7 +434,9 @@
       "bucket": "agent-apps",
       "site": "https://cursor.com/",
       "line": "A code editor with agents built in.",
-      "icon": "cursor.svg"
+      "icon": "cursor.svg",
+      "note": "Its marketplace served a fake Claude Code extension on Oct 29, 2026. Since removed.",
+      "noteUrl": "https://cursor.com/blog/security-incident-update"
     },
     {
       "name": "Google Antigravity",
@@ -462,7 +464,9 @@
       "bucket": "agent-apps",
       "site": "https://openclaw.ai/",
       "line": "An open source agent that uses a computer, and takes orders by chat.",
-      "icon": "openclaw.svg"
+      "icon": "openclaw.svg",
+      "note": "Its skill store has hosted malicious skills. Read a skill before you add it.",
+      "noteUrl": "https://thehackernews.com/2026/02/researchers-find-341-malicious-clawhub.html"
     },
     {
       "name": "Claude Agent SDK",
@@ -518,7 +522,9 @@
       "bucket": "agent-frameworks",
       "site": "https://learn.microsoft.com/en-us/agent-framework/",
       "line": "Microsoft's framework for agents in .NET and Python.",
-      "icon": "microsoft-agent-framework.svg"
+      "icon": "microsoft-agent-framework.svg",
+      "note": "Bad Python releases in Nov 2026: 1.26.1 and 1.26.2. Use a newer one.",
+      "noteUrl": "https://www.stepsecurity.io/blog/microsoft-agent-framework-pypi-package-compromised"
     },
     {
       "name": "Claude (Anthropic API)",
@@ -537,7 +543,7 @@
     {
       "name": "Gemini API",
       "bucket": "models",
-      "site": "https://ai.google.dev/gemini-api/docs",
+      "site": "https://aistudio.google.com/docs",
       "line": "Google's Gemini models through an API.",
       "icon": "gemini-api.svg"
     },
@@ -560,7 +566,9 @@
       "bucket": "models",
       "site": "https://docs.litellm.ai/",
       "line": "One API in front of 100+ model providers, with keys and budgets.",
-      "icon": "litellm.svg"
+      "icon": "litellm.svg",
+      "note": "Bad releases in 2026: 1.82.7, 1.82.8 and 1.107.0. Use a newer one.",
+      "noteUrl": "https://docs.litellm.ai/blog/security-incident-oct-21-2026"
     },
     {
       "name": "Amazon Bedrock",
@@ -574,7 +582,9 @@
       "bucket": "models",
       "site": "https://huggingface.co/",
       "line": "Where open models and datasets are shared.",
-      "icon": "hugging-face.svg"
+      "icon": "hugging-face.svg",
+      "note": "Break-in in July 2026: replace older tokens.",
+      "noteUrl": "https://huggingface.co/blog/security-incident-july-2026"
     },
     {
       "name": "vLLM",
@@ -639,7 +649,9 @@
       "bucket": "tools-mcp",
       "site": "https://composio.dev/",
       "line": "Connects an agent to a large set of apps.",
-      "icon": "composio.svg"
+      "icon": "composio.svg",
+      "note": "Break-in in May 2026. Replace any older API key.",
+      "noteUrl": "https://composio.dev/blog/composio-may-2026-security-incident"
     },
     {
       "name": "LlamaIndex",
@@ -757,7 +769,9 @@
       "bucket": "agent-memory",
       "site": "https://mem0.ai/",
       "line": "Remembers each user across sessions.",
-      "icon": "mem0.svg"
+      "icon": "mem0.svg",
+      "note": "Some hosted accounts were opened in Dec 2026. Make new API keys.",
+      "noteUrl": "https://mem0.ai/blog/postmortem-december-2026-security-incident"
     },
     {
       "name": "Letta",
@@ -805,7 +819,9 @@
       "bucket": "guardrails",
       "site": "https://guardrailsai.com/hub",
       "line": "A set of checks you can put on a model's output.",
-      "icon": "guardrails-ai.png"
+      "icon": "guardrails-ai.png",
+      "note": "Bad Python release in May 2026: 0.10.1. Use 0.11.0 or newer.",
+      "noteUrl": "https://osv.dev/vulnerability/MAL-2026-3607"
     },
     {
       "name": "Presidio",
@@ -836,13 +852,6 @@
       "icon": "google-model-armor.svg"
     },
     {
-      "name": "LLM Guard",
-      "bucket": "guardrails",
-      "site": "https://protectai.github.io/llm-guard/",
-      "line": "Scanners for prompts and answers.",
-      "icon": "llm-guard.png"
-    },
-    {
       "name": "pgvector",
       "bucket": "vector",
       "site": "https://github.com/pgvector/pgvector",
@@ -853,7 +862,9 @@
       "bucket": "vector",
       "site": "https://qdrant.tech/",
       "line": "A vector search engine written in Rust.",
-      "icon": "qdrant.svg"
+      "icon": "qdrant.svg",
+      "note": "Break-in at its cloud service in Dec 2026. Replace your API keys.",
+      "noteUrl": "https://www.cert24.eu/article.php?item_id=9e7a8d8e2b5ba6a44975&lang=en&report_id=manual-2026-12-05"
     },
     {
       "name": "Chroma",
@@ -881,7 +892,9 @@
       "bucket": "vector",
       "site": "https://milvus.io/",
       "line": "A vector database for very large collections.",
-      "icon": "milvus.svg"
+      "icon": "milvus.svg",
+      "note": "Bad Python client release on Dec 22, 2026: 3.0.6. Use 3.0.7 or newer.",
+      "noteUrl": "https://milvus.io/de/blog/pymilvus-3-0-6-security-advisory.md"
     },
     {
       "name": "LanceDB",
@@ -909,7 +922,9 @@
       "bucket": "agent-sandbox",
       "site": "https://www.daytona.io/",
       "line": "Fast throwaway environments for running AI code.",
-      "icon": "daytona.png"
+      "icon": "daytona.png",
+      "note": "The open source version is no longer maintained. The hosted one is.",
+      "noteUrl": "https://github.com/daytonaio/daytona"
     },
     {
       "name": "Modal",
@@ -951,8 +966,9 @@
       "bucket": "agent-apps",
       "site": "https://geminicli.com/",
       "line": "Google's coding agent for the terminal.",
-      "note": "Being replaced by Google Antigravity",
-      "icon": "gemini-cli.svg"
+      "note": "Closed to personal accounts since June 2026. Google points them to Antigravity.",
+      "icon": "gemini-cli.svg",
+      "noteUrl": "https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals"
     },
     {
       "name": "Google Jules",
@@ -965,8 +981,10 @@
       "name": "Gemini Code Assist",
       "bucket": "agent-apps",
       "site": "https://developers.google.com/gemini-code-assist/docs/use-code-assist-github",
-      "line": "Google's reviewer for pull requests on GitHub.",
-      "icon": "gemini-code-assist.svg"
+      "line": "Google's reviewer for pull requests on GitHub, for companies.",
+      "icon": "gemini-code-assist.svg",
+      "note": "The free version ended in July 2026.",
+      "noteUrl": "https://developers.google.com/gemini-code-assist/docs/deprecations/consumer-code-review"
     },
     {
       "name": "Aider",
@@ -979,15 +997,9 @@
       "bucket": "agent-apps",
       "site": "https://cline.bot/",
       "line": "An open source coding agent.",
-      "note": "Says it is joining Replit",
-      "icon": "cline.svg"
-    },
-    {
-      "name": "Roo Code",
-      "bucket": "agent-apps",
-      "site": "https://docs.roocode.com/",
-      "line": "A coding agent inside VS Code.",
-      "icon": "roo-code.svg"
+      "note": "Joining Replit. Bad command line release in Feb 2026: 2.3.0. Use a newer one.",
+      "icon": "cline.svg",
+      "noteUrl": "https://github.com/advisories/GHSA-9ppg-jx86-fqw7"
     },
     {
       "name": "Devin",
@@ -1004,11 +1016,10 @@
       "icon": "sourcegraph-amp.svg"
     },
     {
-      "name": "Windsurf",
+      "name": "Devin Desktop",
       "bucket": "agent-apps",
-      "site": "https://docs.windsurf.com/",
-      "line": "A code editor with an agent inside.",
-      "note": "Its docs now open Devin Desktop",
+      "site": "https://devin.ai/desktop",
+      "line": "A code editor with an agent inside. It used to be Windsurf.",
       "icon": "windsurf.svg"
     },
     {
@@ -1034,13 +1045,13 @@
     {
       "name": "claude-pr-watch",
       "bucket": "coding-agent-addons",
-      "site": "https://github.com/Serisium/claude-pr-watch",
+      "site": "https://github.com/RobHannay/claude-pr-watch",
       "line": "Tells a running Claude Code session about new PR comments, checks and merges."
     },
     {
       "name": "claude-annotate",
       "bucket": "coding-agent-addons",
-      "site": "https://github.com/csark0812/claude-annotate",
+      "site": "https://github.com/FinalAngel/claude-annotate",
       "line": "Draw on your local web page and send the notes to Claude Code."
     },
     {
@@ -1105,7 +1116,9 @@
       "bucket": "job-design",
       "kind": "skill",
       "site": "https://github.com/superdesigndev/superdesign-skill",
-      "line": "Designs an interface before the code is written."
+      "line": "Designs an interface before the code is written.",
+      "note": "Runs the newest version of its tool each session.",
+      "noteUrl": "https://github.com/superdesigndev/superdesign-skill/blob/HEAD/skills/superdesign/SKILL.md"
     },
     {
       "name": "Figma design system",
@@ -1128,7 +1141,7 @@
       "bucket": "job-design",
       "kind": "mcp",
       "site": "https://github.com/GLips/Figma-Context-MCP",
-      "line": "Gives a coding agent the layout of a Figma file.",
+      "line": "Gives a coding agent the layout of a Figma file. Made by the community.",
       "icon": "mark-figma.svg"
     },
     {
@@ -1286,7 +1299,9 @@
       "kind": "app",
       "site": "https://lovable.dev/",
       "line": "Builds a web app from a chat.",
-      "icon": "mark-lovable-color.svg"
+      "icon": "mark-lovable-color.svg",
+      "note": "Public projects could be read by other users until Apr 2026. Since fixed.",
+      "noteUrl": "https://lovable.dev/blog/our-response-to-the-april-2026-incident"
     },
     {
       "name": "Bolt",
@@ -1371,7 +1386,8 @@
       "kind": "mcp",
       "site": "https://github.com/postmanlabs/postman-mcp-server",
       "line": "Uses your API collections and specs.",
-      "icon": "mark-postman.svg"
+      "icon": "mark-postman.svg",
+      "note": "Bad releases in Nov 2025: 2.4.10 to 2.4.12. Use a newer one.", "noteUrl": "https://blog.postman.com/engineering/shai-hulud-2-0-npm-supply-chain-attack/"
     },
     {
       "name": "Supabase",
@@ -1678,7 +1694,7 @@
       "name": "Sentry MCP",
       "bucket": "job-cloud",
       "kind": "mcp",
-      "site": "https://github.com/getsentry/sentry-mcp",
+      "site": "https://github.com/getsentry/toolkit",
       "line": "Lets an agent look into errors in Sentry.",
       "icon": "mark-sentry.svg"
     },
@@ -1688,7 +1704,9 @@
       "kind": "app",
       "site": "https://vercel.com/",
       "line": "Hosts web apps and agents.",
-      "icon": "mark-vercel.svg"
+      "icon": "mark-vercel.svg",
+      "note": "Some customer settings were exposed in Apr 2026. Replace older keys.",
+      "noteUrl": "https://vercel.com/kb/bulletin/vercel-april-2026-security-incident"
     },
     {
       "name": "Netlify",
@@ -1704,7 +1722,9 @@
       "kind": "app",
       "site": "https://railway.com/",
       "line": "Runs servers, databases and apps.",
-      "icon": "mark-railway.svg"
+      "icon": "mark-railway.svg",
+      "note": "Customer keys were stolen in Oct 2026. Replace any you stored there.",
+      "noteUrl": "https://blog.railway.com/p/incident-report-october-security-incident.md"
     },
     {
       "name": "Render",
@@ -1767,7 +1787,9 @@
       "kind": "mcp",
       "site": "https://github.com/datalayer/jupyter-mcp-server",
       "line": "Lets an agent work in a live notebook.",
-      "icon": "mark-jupyter.svg"
+      "icon": "mark-jupyter.svg",
+      "note": "Don't run it over HTTP: two known flaws had no confirmed fix in Dec 2026.",
+      "noteUrl": "https://github.com/datalayer/jupyter-mcp-server/security/advisories"
     },
     {
       "name": "Hex",
@@ -1787,7 +1809,7 @@
       "name": "Google Colab",
       "bucket": "job-ml",
       "kind": "app",
-      "site": "https://colab.google/",
+      "site": "https://developers.google.com/colab",
       "line": "Free notebooks in the browser.",
       "icon": "mark-googlecolab.svg"
     },
@@ -1856,7 +1878,7 @@
       "bucket": "job-content",
       "kind": "mcp",
       "site": "https://github.com/samuelgursky/davinci-resolve-mcp",
-      "line": "Edits video in DaVinci Resolve Studio.",
+      "line": "Edits video in DaVinci Resolve Studio. Made by the community.",
       "icon": "mark-davinciresolve.svg"
     },
     {
@@ -1872,7 +1894,9 @@
       "kind": "mcp",
       "site": "https://github.com/ahujasid/mcp-for-blender",
       "line": "Builds 3D scenes in Blender. Made by the community.",
-      "icon": "mark-blender.svg"
+      "icon": "mark-blender.svg",
+      "note": "Has a known flaw with a fix still open in Dec 2026.",
+      "noteUrl": "https://github.com/ahujasid/mcp-for-blender/pull/427"
     },
     {
       "name": "Higgsfield",
@@ -1885,7 +1909,7 @@
       "name": "Runway",
       "bucket": "job-content",
       "kind": "app",
-      "site": "https://runwayml.com/",
+      "site": "https://runway.com/",
       "line": "Makes and edits video with AI.",
       "icon": "mark-runway.svg"
     },
@@ -1917,7 +1941,7 @@
       "name": "Google Flow",
       "bucket": "job-content",
       "kind": "app",
-      "site": "https://labs.google/flow/about",
+      "site": "https://flow.google.com/",
       "line": "Google's studio for AI video and pictures.",
       "icon": "mark-google-color.svg"
     },
@@ -1971,7 +1995,9 @@
       "kind": "app",
       "site": "https://suno.com/",
       "line": "Makes songs from a description.",
-      "icon": "mark-suno.svg"
+      "icon": "mark-suno.svg",
+      "note": "55 million accounts were breached in Nov 2025.",
+      "noteUrl": "https://haveibeenpwned.com/api/v3/breaches"
     },
     {
       "name": "Artlist Music",
@@ -2213,7 +2239,9 @@
       "bucket": "job-research",
       "kind": "skill",
       "site": "https://github.com/mvanhorn/last30days-skill",
-      "line": "Searches what people said lately on Reddit, X, YouTube and more."
+      "line": "Searches what people said lately on Reddit, X, YouTube and more.",
+      "note": "Can read your browser cookies, if you agree.",
+      "noteUrl": "https://github.com/mvanhorn/last30days-skill/blob/HEAD/SECURITY.md"
     },
     {
       "name": "Context7",
@@ -2228,7 +2256,9 @@
       "kind": "mcp",
       "site": "https://github.com/firecrawl/firecrawl-mcp-server",
       "line": "Searches the web and turns pages into clean text.",
-      "icon": "mark-firecrawl-color.svg"
+      "icon": "mark-firecrawl-color.svg",
+      "note": "On your own machine, it can read any file you can. The hosted version can't.",
+      "noteUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-85606"
     },
     {
       "name": "Exa MCP",
@@ -2250,7 +2280,7 @@
       "name": "Gemini Notebook",
       "bucket": "job-research",
       "kind": "app",
-      "site": "https://notebooklm.google/",
+      "site": "https://notebook.google/",
       "line": "Answers from your own sources. It used to be NotebookLM.",
       "icon": "mark-notebooklm.svg"
     },
@@ -2336,7 +2366,9 @@
       "kind": "app",
       "site": "https://zapier.com/",
       "line": "Connects your apps and automates the steps.",
-      "icon": "mark-zapier-color.svg"
+      "icon": "mark-zapier-color.svg",
+      "note": "Bad releases of its developer packages in Nov 2025. Building on Zapier? Use the newest.",
+      "noteUrl": "https://osv.dev/vulnerability/MAL-2025-190704"
     },
     {
       "name": "Make",
@@ -2416,16 +2448,8 @@
       "name": "IcePanel MCP",
       "bucket": "job-architecture",
       "kind": "mcp",
-      "site": "https://github.com/IcePanel/mcp-server",
+      "site": "https://docs.icepanel.io/integrations/mcp-server",
       "line": "Connects an agent to your IcePanel model."
-    },
-    {
-      "name": "Mermaid MCP",
-      "bucket": "job-architecture",
-      "kind": "mcp",
-      "site": "https://github.com/hustcc/mcp-mermaid",
-      "line": "Turns text into Mermaid diagrams. Made by the community.",
-      "icon": "mark-mermaid.svg"
     },
     {
       "name": "Eraser",
@@ -2684,7 +2708,7 @@
       "line": "Automates chart reading and market research."
     },
     {
-      "name": "Composer",
+      "name": "Composer by SoFi",
       "bucket": "job-trading",
       "kind": "app",
       "site": "https://www.composer.trade/",
@@ -2715,7 +2739,7 @@
       "name": "OpenBB",
       "bucket": "job-trading",
       "kind": "app",
-      "site": "https://github.com/OpenBB-finance/OpenBB",
+      "site": "https://github.com/openbq-org/OpenBB",
       "line": "Open source market data for analysts and agents."
     },
     {

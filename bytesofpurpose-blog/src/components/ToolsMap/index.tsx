@@ -13,7 +13,7 @@ import styles from './styles.module.css';
 // Bucket icons (glyphs.json) are from Lucide, ISC license. Logos are in static/img/ai-tools.
 
 type Kind = 'skill' | 'mcp' | 'app' | 'tool';
-type Tool = {name: string; bucket: string; site: string; line: string; kind?: string; note?: string; icon?: string};
+type Tool = {name: string; bucket: string; site: string; line: string; kind?: string; note?: string; noteUrl?: string; icon?: string};
 type Bucket = {id: string; name: string; lane: string; what: string; when: string; links: string[]; icon: string};
 type Lane = {id: string; name: string; line: string};
 
@@ -179,7 +179,12 @@ function BucketDetail({bucket, tools, onPick}: {bucket: Bucket; tools: Tool[]; o
                   <div>
                     <a href={t.site}>{t.name}</a>
                     <div>{t.line}</div>
-                    {t.note && <span className={styles.note}>{t.note}</span>}
+                    {t.note && (
+                      <span className={styles.note}>
+                        {t.note}
+                        {t.noteUrl && <> <a href={t.noteUrl} aria-label={`Source for the note on ${t.name}`}>Source</a></>}
+                      </span>
+                    )}
                   </div>
                 </li>
               ))}
