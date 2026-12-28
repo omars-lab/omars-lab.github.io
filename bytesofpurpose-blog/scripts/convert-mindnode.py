@@ -1,69 +1,65 @@
 #!/usr/bin/env python3
-"""Convert a MindNode bundle into Mermaid mindmap text.
+"""Convert a MindNode bundle into Mermaid mindmap text for the <MindMap> component.
 
-A `.mindnode` file is a macOS bundle (a directory). Despite the name, the
-`contents.xml` inside it is an Apple *binary* property list, not XML. This
-script reads that plist and emits Mermaid mindmap syntax
-(https://mermaid.js.org/syntax/mindmap.html) on stdout, and nothing else, so it
-composes cleanly into a pipeline (see the import-mindnode skill).
+The reading is done by the shared reader, read_mindnode.py in the note-manager
+plugin (skill import-mindmaps). It knows the folder, zipped and version 6
+layouts, and stops on a field it does not know. This script only writes the
+text, on stdout and nothing else, so it fits in a pipeline (see the
+import-mindnode skill). It finds the reader where Claude Code installed the
+plugin, or in the folder that MINDNODE_READER_DIR names.
 
-Two shapes of source are handled:
-  - classic bundle : a directory `Foo.mindnode/` containing `contents.xml`
-  - zipped single-file : a `Foo.mindnode` file that is actually a zip archive
-    with `contents.xml` inside (newer MindNode). We try this as a fallback.
-
-Mermaid mindmaps are a single-rooted tree with no cross-links, while a MindNode
-document can hold several disconnected top-level nodes plus arbitrary
-cross-connection arrows. So:
   - one top-level node  -> it becomes the mermaid `root((...))`
   - many top-level nodes -> we synthesize a root (the bundle name, or
-    --root-label) and hang the top-level nodes under it
-  - cross-connections    -> emitted as trailing `%% cross-connection:` comments
-    (mermaid mindmaps cannot draw them; the comments preserve the information
-    for a human or the <MindMap> component to represent another way)
-
-Node titles in MindNode are stored as a small HTML snippet
-(`<p style='...'>Label</p>`); we strip the markup and unescape entities.
+    --root-label) and hang the top-level nodes under it, left to right
+  - a node with a web link -> `[Text](url)`, which <MindMap> makes clickable
+  - cross-connections    -> trailing `%% cross-connection:` comments
+  - notes, tasks and pictures have no place in a mind map: stderr says how many
+    were not written
 
 Usage:
     python3 scripts/convert-mindnode.py <path/to/Bundle.mindnode> [--root-label "..."]
-
-Stdlib only, no third-party dependencies.
 """
 
 import argparse
-import html
-import io
+import json
 import os
-import plistlib
 import re
 import sys
-import zipfile
-from html.parser import HTMLParser
 
 
-class _TextExtractor(HTMLParser):
-    """Collect the visible text out of a MindNode title HTML snippet."""
+def shared_reader():
+    """The note-manager plugin's read_mindnode module, or an error that names the fix."""
+    folder = os.environ.get("MINDNODE_READER_DIR")
+    if not folder:
+        config = os.path.join(os.environ.get("CLAUDE_CONFIG_DIR") or os.path.expanduser("~/.claude"), "plugins")
 
-    def __init__(self):
-        super().__init__()
-        self._parts = []
+        def saved(name):
+            try:
+                with open(os.path.join(config, name), encoding="utf-8") as fh:
+                    return json.load(fh)
+            except (OSError, ValueError):
+                return {}
 
-    def handle_data(self, data):
-        self._parts.append(data)
+        # Where the plugin is installed, then a marketplace that is a folder on this machine.
+        homes = [x["installPath"] for k, v in saved("installed_plugins.json").get("plugins", {}).items()
+                 if k.startswith("note-manager@") for x in v]
+        homes += [os.path.join(m.get("installLocation", ""), "plugins", "note-manager")
+                  for m in saved("known_marketplaces.json").values()]
+        for home in homes:
+            path = os.path.join(home, "skills", "import-mindmaps", "scripts")
+            if os.path.isfile(os.path.join(path, "read_mindnode.py")):
+                folder = path
+                break
+    if not folder or not os.path.isfile(os.path.join(folder, "read_mindnode.py")):
+        raise SystemExit(
+            "error: the shared MindNode reader is missing. Run "
+            "`claude plugin update note-manager@oeid-claude-plugins` (2.25.0 or "
+            "later), or set MINDNODE_READER_DIR to the folder that holds read_mindnode.py."
+        )
+    sys.path.insert(0, folder)
+    import read_mindnode
 
-    def text(self):
-        return "".join(self._parts)
-
-
-def strip_html(snippet):
-    """`<p style='...'>The Starter</p>` -> `The Starter` (entities unescaped)."""
-    if not snippet:
-        return ""
-    parser = _TextExtractor()
-    parser.feed(snippet)
-    parser.close()
-    return html.unescape(parser.text()).strip()
+    return read_mindnode
 
 
 def sanitize_label(text):
@@ -92,131 +88,62 @@ def sanitize_label(text):
     return "".join(replacements.get(ch, ch) for ch in text)
 
 
-def node_location(node):
-    """Parse the `{x, y}` location string into an (x, y) float tuple.
-
-    MindNode stores each node's canvas position as a string like
-    `{-501.478, -3525.546}`. We use x to recover the author's left-to-right
-    reading order for top-level nodes (plist order is arbitrary). Returns
-    (inf, inf) when absent so unpositioned nodes sort to the end stably.
-    """
-    loc = node.get("location")
-    if isinstance(loc, str):
-        nums = re.findall(r"-?\d+(?:\.\d+)?", loc)
-        if len(nums) >= 2:
-            return (float(nums[0]), float(nums[1]))
-    return (float("inf"), float("inf"))
+def web_links(node):
+    return [x["url"] for x in node["links"] if x["url"].startswith(("http://", "https://"))]
 
 
-def node_title(node):
-    title = node.get("title")
-    if isinstance(title, dict):
-        return strip_html(title.get("text", ""))
-    if isinstance(title, str):
-        return strip_html(title)
-    return ""
+def node_text(node):
+    label = sanitize_label(node["text"]) or "(untitled)"
+    web = web_links(node)
+    if not web:
+        return label
+    url = web[0].replace(" ", "%20").replace("(", "%28").replace(")", "%29")
+    return f"[{label}]({url})"
 
 
-def load_mindmap(path):
-    """Return the `mindMap` dict from a .mindnode bundle or zipped file."""
-    if os.path.isdir(path):
-        contents = os.path.join(path, "contents.xml")
-        if not os.path.isfile(contents):
-            raise SystemExit(
-                f"error: {path} is a directory but has no contents.xml; "
-                f"is it a MindNode bundle?"
-            )
-        with open(contents, "rb") as fh:
-            data = plistlib.load(fh)
-    elif zipfile.is_zipfile(path):
-        with zipfile.ZipFile(path) as zf:
-            name = next(
-                (n for n in zf.namelist() if n.endswith("contents.xml")), None
-            )
-            if name is None:
-                raise SystemExit(
-                    f"error: {path} is a zip archive but has no contents.xml "
-                    f"entry; unsupported MindNode format."
-                )
-            data = plistlib.load(io.BytesIO(zf.read(name)))
-    else:
-        raise SystemExit(
-            f"error: {path} is neither a MindNode bundle directory nor a zip "
-            f"archive. Point this at a .mindnode bundle."
-        )
-
-    mindmap = data.get("mindMap")
-    if not isinstance(mindmap, dict):
-        raise SystemExit(
-            f"error: {path} parsed, but has no `mindMap` dictionary. This may "
-            f"be a MindNode format this script does not understand yet."
-        )
-    return mindmap
-
-
-def bundle_name(path):
-    base = os.path.basename(os.path.normpath(path))
-    if base.endswith(".mindnode"):
-        base = base[: -len(".mindnode")]
-    return base or "Mind Map"
-
-
-def emit_tree(nodes, out, depth):
-    """Depth-first emit of nodes as indented mermaid mindmap lines.
-
-    Indentation carries the hierarchy in mermaid; 2 spaces per level. Labels are
-    emitted bare (no shape brackets) so they read as default rounded nodes.
-    """
-    for node in nodes:
-        label = sanitize_label(node_title(node)) or "(untitled)"
-        out.append("  " * depth + label)
-        subs = node.get("subnodes") or []
-        emit_tree(subs, out, depth + 1)
-
-
-def build_mermaid(mindmap, root_label):
-    main_nodes = mindmap.get("mainNodes") or []
-    # Top-level nodes are scattered across the canvas in arbitrary plist order;
-    # recover the author's left-to-right reading order from their x position.
-    main_nodes = sorted(main_nodes, key=lambda n: node_location(n)[0])
+def build_mermaid(inv, root_label):
+    kids = {}
+    for n in inv["nodes"]:
+        kids.setdefault(n["parent"], []).append(n)
+    tops = kids.get(None, [])
     out = ["mindmap"]
 
-    if len(main_nodes) == 1:
-        root = main_nodes[0]
-        out.append("  root((" + sanitize_label(node_title(root)) + "))")
-        emit_tree(root.get("subnodes") or [], out, depth=2)
+    def emit(nodes, depth):
+        for n in nodes:
+            out.append("  " * depth + node_text(n))
+            emit(kids.get(n["id"], []), depth + 1)
+
+    if len(tops) == 1:
+        out.append("  root((" + sanitize_label(tops[0]["text"]) + "))")
+        emit(kids.get(tops[0]["id"], []), 2)
     else:
         out.append("  root((" + sanitize_label(root_label) + "))")
-        emit_tree(main_nodes, out, depth=2)
+        emit(tops, 2)
 
-    # Cross-connections: resolve node ids to labels, emit as comments.
-    id_to_label = {}
-
-    def index(nodes):
-        for n in nodes:
-            nid = n.get("nodeID")
-            if nid:
-                id_to_label[nid] = node_title(n)
-            index(n.get("subnodes") or [])
-
-    index(main_nodes)
-
-    connections = mindmap.get("crossConnections") or []
-    if connections:
+    text = {n["id"]: re.sub(r"\s+", " ", n["text"]).strip() for n in inv["nodes"]}
+    if inv["arrows"]:
         out.append("")
-        for c in connections:
-            start = id_to_label.get(c.get("startNodeID"), "?")
-            end = id_to_label.get(c.get("endNodeID"), "?")
-            label = ""
-            title = c.get("title")
-            if isinstance(title, dict):
-                label = strip_html(title.get("text", ""))
-            arrow = f"{start} --> {end}"
-            if label:
-                arrow = f"{start} -->|{label}| {end}"
-            out.append(f"%% cross-connection: {arrow}")
-
+    for a in inv["arrows"]:
+        start, end = text.get(a["from"], "?"), text.get(a["to"], "?")
+        if a["head"] == "<-":
+            start, end = end, start
+        line = {"<->": "<-->", "--": "---"}.get(a["head"], "-->")
+        label = re.sub(r"\s+", " ", a["label"]).strip()
+        out.append(f"%% cross-connection: {start} {line}" + (f"|{label}|" if label else "") + f" {end}")
     return "\n".join(out) + "\n"
+
+
+def not_written(inv):
+    """What the map holds and a mind map cannot show, for stderr."""
+    nodes = inv["nodes"]
+    counts = {
+        "notes": sum(bool(n["note"]) for n in nodes),
+        "tasks": sum(bool(n["task"]) for n in nodes),
+        "pictures": sum(bool(n["picture"]) for n in nodes),
+        "extra or non-web links": sum(len(n["links"]) - bool(web_links(n)) for n in nodes),
+        "links on an arrow": sum(len(a["links"]) for a in inv["arrows"]),
+    }
+    return ", ".join(f"{v} {k}" for k, v in counts.items() if v)
 
 
 def main(argv=None):
@@ -232,9 +159,15 @@ def main(argv=None):
     )
     args = parser.parse_args(argv)
 
-    mindmap = load_mindmap(args.bundle)
-    root_label = args.root_label or bundle_name(args.bundle)
-    sys.stdout.write(build_mermaid(mindmap, root_label))
+    reader = shared_reader()
+    try:
+        inv = reader.read(args.bundle)
+    except (reader.UnknownFormat, OSError) as err:
+        raise SystemExit(f"error: {err}")
+    sys.stdout.write(build_mermaid(inv, args.root_label or inv["name"]))
+    left = not_written(inv)
+    if left:
+        print(f"not written, because a mind map cannot show them: {left}", file=sys.stderr)
     return 0
 
 
