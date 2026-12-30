@@ -779,6 +779,16 @@ html::-webkit-scrollbar-thumb:hover {
   line-height: 1.55;
 }
 
+/* Let the named, keyboard-focusable region own the horizontal scroll. */
+.markdown [data-table-scroll] {
+  overflow-x: auto;
+}
+.markdown [data-table-scroll] > table {
+  display: table;
+  width: 100%;
+  overflow: visible;
+}
+
 /* Header: the one bold accent. Warm cream tint + a 2px coral underline; the rest
    of the table stays quiet. Left-aligned, slightly tighter tracking, Geist heavier. */
 .markdown table thead {

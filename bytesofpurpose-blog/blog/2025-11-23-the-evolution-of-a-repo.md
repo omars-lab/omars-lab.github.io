@@ -22,6 +22,8 @@ A mature repository isn't just about having tests or documentation. It's about c
 
 The journey from prototype to enterprise-grade can be broken down into five distinct phases. Each phase has its own characteristics, challenges, and requirements for advancement.
 
+<div data-table-scroll="" role="region" aria-label="The Repository Maturity Model" tabIndex="0">
+
 | Phase | Typical Characteristics | Common Issues / Technical Debt | What It Takes to Advance to Next Phase |
 |-------|------------------------|--------------------------------|----------------------------------------|
 | **1. Prototype / Exploration** | • One or two contributors<br/>• Loose, exploratory code<br/>• "utils/" dumping ground<br/>• Minimal docs<br/>• Weak or no structure | • No tests<br/>• Code duplication<br/>• Hard-coded configs<br/>• Inconsistent styles<br/>• High uncertainty about design choices | • Identify core functionality<br/>• Basic repo reorganization<br/>• Add README, setup instructions<br/>• Introduce linting/formatting (Prettier, ESLint, Black, etc.)<br/>• Establish minimal CI (linting, build) |
@@ -29,6 +31,8 @@ The journey from prototype to enterprise-grade can be broken down into five dist
 | **3. Growth / Scaling** | • More contributors<br/>• Enforced coding standards<br/>• CI reliably running tests<br/>• Defined branching strategy (PR reviews, trunk-based, etc.) | • Slow build/test times<br/>• Some tech debt slowing iteration<br/>• Outdated docs<br/>• Legacy code paths that resist refactors | • Improve CI/CD performance<br/>• Decompose monolithic areas<br/>• Add layered testing: unit, integration, e2e<br/>• Invest in internal documentation<br/>• Introduce observability basics (logging structure, error reporting) |
 | **4. Mature Product Codebase** | • Clear architecture (domain-driven, layered, microservices, etc.)<br/>• High test coverage<br/>• Automated CI/CD with quality gates<br/>• Code owners & review guidelines<br/>• Consistent patterns through the repo | • Complexity creep<br/>• Strong conventions, but risk of bureaucracy<br/>• Harder to evolve core abstractions<br/>• Minor legacy pockets | • Periodic architecture reviews<br/>• Intentional refactoring roadmap<br/>• Improve developer experience (local env speed-ups, scaffolding tools)<br/>• Strengthen monitoring and security practices |
 | **5. Enterprise-Grade / Operational Excellence** | • Fully automated releases & rollbacks<br/>• Strong observability<br/>• Security scanning, SAST/DAST, dependency auditing<br/>• Well-defined service boundaries<br/>• Everything documented (design docs, runbooks)<br/>• Predictable development velocity | • Potential over-engineering<br/>• Heavy change management processes<br/>• Strict requirements may slow innovation | • Continuous improvement loops<br/>• Governance balancing innovation & safety<br/>• Sunset strategies for deprecated modules<br/>• Regular dependency modernization efforts |
+
+</div>
 
 ## Evolving Your Repository: A Practical Guide
 
