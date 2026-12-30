@@ -14,7 +14,7 @@ The three moving parts (all already built):
 
 | Piece | Path | Role |
 |-------|------|------|
-| **Converter** | `bytesofpurpose-blog/scripts/convert-mindnode.py` | `.mindnode` bundle -> Mermaid mindmap text on stdout. Python 3 stdlib only. |
+| **Converter** | `bytesofpurpose-blog/scripts/convert-mindnode.py` | `.mindnode` bundle -> Mermaid mindmap text on stdout. It reads the file with the shared reader in the note-manager plugin (`import-mindmaps`, 2.25.0 or later), and stops with the fix when that is missing. |
 | **Component** | `@omars-lab/blog-ui` `<MindMap>` (`packages/blog-ui/src/components/MindMap/`) | Renders that mermaid text as a MindNode-themed inline SVG, with markdown-link nodes as real anchors. Globally registered in MDX (no per-post import). |
 | **Preview CLI** | `bytesofpurpose-blog/scripts/render-mindmap.mjs` | Rasterizes the mind map to `.svg` + `.png` WITHOUT building the blog. The visual-validation half of the loop. |
 
@@ -40,6 +40,9 @@ python3 bytesofpurpose-blog/scripts/convert-mindnode.py "<path>/Foo.mindnode"
 - Cross-connection arrows (mermaid mindmaps cannot draw them) are emitted as trailing
   `%% cross-connection: A --> B` comments. Represent those in prose or as a sibling
   `<FlowDiagram>` if they matter.
+- A node with a web link comes out as `[Text](url)`, so it is clickable. Take a link out if it should not be public.
+- Notes, tasks and pictures cannot be shown in a mind map. The converter says on stderr how many it did not write. To keep
+  them, or to merge several maps into notes, use the `note-manager:import-mindmaps` skill.
 - Top-level nodes are ordered left-to-right by their canvas x-position, so the output reads in
   the author's intended order.
 
@@ -126,9 +129,8 @@ without a site build.
 
 ## Gotchas
 
-- The `.mindnode` `contents.xml` is a binary plist despite the `.xml` name; the converter reads
-  it with `plistlib` (no third-party deps). A newer zipped single-file `.mindnode` is handled
-  as a fallback.
+- The `.mindnode` `contents.xml` is a binary plist despite the `.xml` name; the shared reader
+  handles the folder, zipped and version 6 layouts, and stops on a field it does not know.
 - No em-dashes (U+2014) in node labels or prose; the repo's em-dash hook flags them.
 - Very large maps (hundreds of nodes) render tall in `ltr`; `spread` is more compact but only
   balances top-level branches. For a huge map, consider embedding a focused subtree.

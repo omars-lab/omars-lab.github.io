@@ -5,13 +5,15 @@
 [![Read the blog](https://img.shields.io/website?url=https%3A%2F%2Fblog.bytesofpurpose.com&up_message=online&down_message=offline&label=blog.bytesofpurpose.com)](https://blog.bytesofpurpose.com)
 [![Built with Docusaurus](https://img.shields.io/badge/built%20with-Docusaurus%203-3ECC5F?logo=docusaurus&logoColor=white)](https://docusaurus.io)
 [![Last commit](https://img.shields.io/github/last-commit/omars-lab/omars-lab.github.io)](https://github.com/omars-lab/omars-lab.github.io/commits/master)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](#-license)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A developer blog and documentation site built with Docusaurus, focused on coding challenges, development tools, and technical insights. This repository contains the complete source code, content, and automation tools for the [Bytes of Purpose](https://blog.bytesofpurpose.com) website.
 
-### 👉 [**Read the blog at blog.bytesofpurpose.com**](https://blog.bytesofpurpose.com)
+[![The blog's front page: a workshop with a carved wooden door and tiled windows](docs/media/home.webp)](https://blog.bytesofpurpose.com)
 
-## 🎯 What You'll Find Here
+### [Read the blog at blog.bytesofpurpose.com](https://blog.bytesofpurpose.com)
+
+## What You'll Find Here
 
 This repository serves as both a **developer blog** and a **comprehensive documentation site** covering:
 
@@ -21,7 +23,7 @@ This repository serves as both a **developer blog** and a **comprehensive docume
 - **Project Documentation** - Real-world development experiences
 - **Process & Workflow Insights** - Productivity and development practices
 
-## 🏗️ Repository Structure
+## Repository Structure
 
 The docs are a **topic-based information architecture**: each top-level folder is a
 reader-facing topic (kebab-case, no numeric name prefix — order is set by each
@@ -56,7 +58,7 @@ omars-lab.github.io/
 └── package.json                  # Root package configuration
 ```
 
-## 📁 Key Directories
+## Key Directories
 
 ### `/bytesofpurpose-blog/` - Main Site
 The core Docusaurus application containing all content and configuration.
@@ -92,7 +94,7 @@ Node scripts wired into the build and the `Makefile`:
 ### `/.claude/` - Claude Code Automation
 Skills (the SDLC playbooks), PostToolUse validation hooks, and planning docs.
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 - Node.js (v18 or higher)
@@ -119,7 +121,7 @@ make build
 # The built site will be in bytesofpurpose-blog/build/
 ```
 
-> **📖 For detailed development instructions**, see [DEVELOPMENT.md](docs/DEVELOPMENT.md) which covers:
+> **For detailed development instructions**, see [DEVELOPMENT.md](docs/DEVELOPMENT.md) which covers:
 > - Component development
 > - Storybook setup and usage
 > - Testing
@@ -127,7 +129,7 @@ make build
 > - Troubleshooting
 > - Changelog generation system
 
-## 🛠️ Key Features
+## Key Features
 
 ### Content Management
 - **Draft System** - Content can be marked as draft for work-in-progress
@@ -147,7 +149,7 @@ make build
 - **Content Standards** - Automated frontmatter validation
 - **SEO Optimization** - Structured metadata and sitemap generation
 
-## 📝 Content Philosophy
+## Content Philosophy
 
 ### Documentation vs Blog Posts
 - **Documentation** (`/docs/`) - Durable, reference material for solving specific problems
@@ -160,7 +162,7 @@ make build
 - Links are verified and maintained
 - Content is regularly updated to reflect current best practices
 
-## 🔧 Maintenance & Automation
+## Maintenance & Automation
 
 ### Validation (run from the repo root)
 - **`make validate-links`** - Link hygiene + broken-internal / link-to-draft checks
@@ -171,13 +173,13 @@ make build
 The same checks run automatically as warn-tier PostToolUse hooks while editing
 (see `.claude/settings.json`).
 
-## 🌐 Deployment
+## Deployment
 
 Deployment is run manually with **`make deploy`** (from the repo root): it secret-scans,
 builds the Docusaurus site with the PostHog env, and pushes the static output to the
 `gh-pages` branch, which serves [blog.bytesofpurpose.com](https://blog.bytesofpurpose.com).
 
-## 🤝 Contributing
+## Contributing
 
 This repository welcomes contributions in several areas:
 
@@ -193,24 +195,24 @@ This repository welcomes contributions in several areas:
 4. Test thoroughly (especially for link integrity)
 5. Submit a pull request
 
-> **💡 Developer Guide**: See [DEVELOPMENT.md](docs/DEVELOPMENT.md) for detailed setup, component development, testing, and build instructions. See [NAMING_CONVENTIONS.md](docs/NAMING_CONVENTIONS.md) for changelog entry naming conventions.
+> **Developer Guide**: See [DEVELOPMENT.md](docs/DEVELOPMENT.md) for detailed setup, component development, testing, and build instructions. See [NAMING_CONVENTIONS.md](docs/NAMING_CONVENTIONS.md) for changelog entry naming conventions.
 
-## 📊 Project Status
+## Project Status
 
-- **Live**: ✅ [blog.bytesofpurpose.com](https://blog.bytesofpurpose.com)
+- **Live**: [blog.bytesofpurpose.com](https://blog.bytesofpurpose.com)
 - **Content Coverage**: Comprehensive across the topics above
 - **Validation**: link hygiene + topic-structure checks run on every edit (warn-tier)
 
-## 🔗 Links
+## Links
 
 - **Live Site**: [blog.bytesofpurpose.com](https://blog.bytesofpurpose.com)
 - **GitHub Repository**: [omars-lab/omars-lab.github.io](https://github.com/omars-lab/omars-lab.github.io)
 - **Author**: [Omar Eid](https://www.linkedin.com/in/oeid/)
 
-## 📄 License
+## License
 
 This project is open source and available under the [MIT License](LICENSE).
 
 ---
 
-*Built with ❤️ using Docusaurus and deployed on GitHub Pages*
+*Built with Docusaurus and deployed on GitHub Pages*
