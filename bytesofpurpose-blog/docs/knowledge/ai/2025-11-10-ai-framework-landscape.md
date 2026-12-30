@@ -14,6 +14,8 @@ import TabItem from '@theme/TabItem';
 
 I've been researching the AI framework landscape to understand the different tools, platforms, and libraries available for building GenAI applications. This interactive graph visualization helps explore the relationships, comparisons, and differentiators between various technologies.
 
+For a newer and wider list, sorted by the job each tool does, see my [AI Tools Map](/craft/generative-ai/tools).
+
 <!-- truncate -->
 
 # Navigating the AI Framework Landscape

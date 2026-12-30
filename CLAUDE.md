@@ -203,7 +203,8 @@ in the repo's own design system (the `custom.css` tokens, Fraunces/Geist, brand-
 reads as native, not templated (see `artifact-design` + `implement-with-design-system`). The loop is
 **mock → approve → build → the visual+mobile pass below → showcase**. Worked example: the
 `<DecisionTable>` spec artifact was reviewed and refined (a status-hover tooltip was added from user
-feedback) before a single line of the real component was written. Owning skills: `modify-blog-ui-component`,
+feedback) before a single line of the real component was written. Owning skills: `author-interactive-page`
+(a whole interactive page, start to finish), `modify-blog-ui-component`,
 `maintain-showcase`; the pass that CLOSES the loop is the next convention.
 
 ## ⚠️ Operating convention: every new interactive component gets a visual + mobile pass
