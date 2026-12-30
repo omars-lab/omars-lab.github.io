@@ -253,8 +253,9 @@ This repo froze every doc to an **absolute** slug (the URL-freeze; verify with
 `grep -c '^slug: /'` vs `grep -c '^slug:'` — counts should match), so here *moving a
 file to a new folder reshuffles the sidebar but does NOT change its URL.* Two things
 STILL break a URL even with absolute slugs: (1) **editing a slug's VALUE**, and (2)
-moving a doc whose slug is relative/path-derived. `onBrokenLinks` is `'warn'`, so a
-changed slug value **silently 404s** — no build failure. **The client-redirects plugin
+moving a doc whose slug is relative/path-derived. The production build fails
+(`onBrokenLinks: 'throw'`) when a live page still links to the old address, but a link from
+**another site** 404s with no warning. **The client-redirects plugin
 is installed** (`@docusaurus/plugin-client-redirects`; pin it to the EXACT
 `@docusaurus/core` version, not `^`, or the build throws a version-mismatch error). So
 when a slug VALUE must change, the fix is: add a `{from, to}` entry to the `redirects`
@@ -408,5 +409,5 @@ that back a *filed GitHub issue* go to the separate audit dir
 | Category label unchanged | edited frontmatter, not `_category_.json` | category labels live in `_category_.json`, not the docs |
 | Build fails after label edit | YAML quoting (apostrophe/colon in label) | wrap the value in single quotes; escape inner `'` |
 | Navbar label change not live | editing wrong items array | navbar is `themeConfig.navbar.items` in `docusaurus.config.js` |
-| Moved a doc, URL 404s now | slug was relative/path-derived (so path was in the URL), or you edited the slug value | give the doc an ABSOLUTE `slug: /…` (or restore the old value); an absolute slug pins the URL regardless of folder. No redirects plugin + `onBrokenLinks:'warn'` → a changed slug value 404s silently and needs a manual redirect |
+| Moved a doc, URL 404s now | slug was relative/path-derived (so path was in the URL), or you edited the slug value | give the doc an ABSOLUTE `slug: /…` (or restore the old value); an absolute slug pins the URL regardless of folder. The build fails on our own links to the old address; links from other sites 404 silently, so add a redirect |
 | Re-org didn't reorder sidebar | numeric prefix unchanged | sidebar order = folder/file numeric prefixes; rename the prefix, not just the label |

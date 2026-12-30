@@ -53,7 +53,7 @@ Each is a reusable way of working I reach for when I am in this role:
 These are not five separate jobs so much as one loop pointed at different subjects. I decide what is
 worth knowing, measure it, track it, report on it, and evaluate what it means, and the evaluation
 changes what I measure next. That loop is laid out in full in [a framework for quantifying
-yourself](/a-framework-for-quantifying-yourself), the post this role spun off.
+yourself](/initiatives/a-framework-for-quantifying-yourself), the post this role spun off.
 
 ## Artifacts I produce
 
