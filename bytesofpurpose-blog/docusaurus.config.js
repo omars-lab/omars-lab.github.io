@@ -24,8 +24,10 @@ const rehypePremiumEncrypt = require('./plugins/rehype-premium-encrypt');
     tagline: 'Purposeful code, one byte at a time.',
     url: 'https://blog.bytesofpurpose.com',
     baseUrl: '/',
-    // onBrokenLinks: 'throw',
-    onBrokenLinks: 'warn',
+    // A production build leaves draft pages out, so a live page that links to one is a broken
+    // link. 'warn' let five live pages ship links to an unpublished page (2026-12-29). To fix a
+    // failure: publish the page it names, or take the link out until that page is live.
+    onBrokenLinks: 'throw',
     // Left as 'warn' (the default) on purpose: src/pages/changelog.tsx deliberately
     // SHADOWS the changelog blog-instance's auto-generated index at /changelog (the
     // custom React page is the intended view; the blog plugin only exists to serve
@@ -137,7 +139,7 @@ const rehypePremiumEncrypt = require('./plugins/rehype-premium-encrypt');
     markdown: {
       mermaid: true,
       hooks: {
-        onBrokenMarkdownLinks: 'warn',
+        onBrokenMarkdownLinks: 'throw', // same reason as onBrokenLinks above
       },
     },
     presets: [
