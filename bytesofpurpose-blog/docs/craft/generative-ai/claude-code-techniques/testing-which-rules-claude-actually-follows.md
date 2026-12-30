@@ -233,11 +233,5 @@ the budget is spent.
 
 ## Related
 
-- [Giving Claude Engineering Tenets](/craft/generative-ai/claude-code-techniques/giving-claude-engineering-tenets):
-  the kind of `CLAUDE.md` this page tests.
-- [Testing a Hook in a Throwaway Session](/craft/generative-ai/claude-code-techniques/testing-a-hook-in-a-throwaway-session):
-  the same idea for a hook.
-- [Looking at the Source, Not the Score](/craft/generative-ai/claude-code-techniques/looking-at-the-source-not-the-score):
-  why a passing number needs a look at what it counted.
 - [Claude Code Techniques](/craft/generative-ai/claude-code-techniques): the other pages in this set.
 - This page goes with a tip in my "How I Used Claude Today" series on LinkedIn.
